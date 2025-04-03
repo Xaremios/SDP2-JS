@@ -1,54 +1,30 @@
-# React + TypeScript + Vite
+# SDP2 - React Gent Groep 8
+## Groepsleden
+| Git gebruikersnaam | Naam           | Email                            |
+|:-------------------|:---------------|:---------------------------------|
+| dencall            | Deniz Callens  | deniz.callens@student.hogent.be  |
+| maxeAdams          | Maxe Adams     | maxe.adams@student.hogent.be     |
+| Alex-Emanuel       | Alex Emanuel   | alex.emanuel@student.hogent.be   |
+| BrittEmanuel2001   | Britt Emanuel  | britt.emanuel@student.hogent.be  |
+| Milly-HoGent       | Emilia Daelman | emilia.daelman@student.hogent.be |
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Environment Configuration (`.env`)
 
-Currently, two official plugins are available:
+This frontend application requires a configuration file to specify the location of its corresponding backend API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Instructions:**
 
-## Expanding the ESLint configuration
+1.  Create a file named `.env` in the **root directory** of this frontend project (e.g., alongside `package.json`).
+2.  Add the following content to the `.env` file:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    ```dotenv
+    # The base URL for the backend API
+    VITE_API_URL=http://localhost:9000/api
+    ```
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+**Explanation:**
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+*   `VITE_API_URL`: This variable tells the frontend application where to send API requests. The default value `http://localhost:9000/api` assumes your backend service ([2025-nodejs-gent8](https://github.com/HoGentProjectenII/2025-nodejs-gent8)) is running locally on port 9000.
+*   **Adjust the URL:** If your backend runs on a different port or address, update the value accordingly.
+*   **`VITE_` Prefix:** Vite (the build tool used in this project) requires environment variables that need to be exposed to the client-side code to be prefixed with `VITE_`. Variables without this prefix will not be accessible in your frontend JavaScript/TypeScript.
+*   **`.gitignore`:** The `.env` file is listed in the `.gitignore` file and should **not** be committed to version control. This prevents accidental exposure of potentially sensitive configuration details.
