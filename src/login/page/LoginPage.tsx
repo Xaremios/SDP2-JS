@@ -44,7 +44,7 @@ export function LoginPage() {
         <div className="w-full max-w-md">
           <h1 className="text-2xl font-bold mb-6 text-center">%%Sign In</h1>
           {showExpiredMessage && (
-            <div
+            <div data-cy='expired_label_error'
               className="mb-4 p-3 bg-yellow-100 text-yellow-800 border border-yellow-300 rounded text-center">
               %%Your session has expired. Please log in again.
             </div>
