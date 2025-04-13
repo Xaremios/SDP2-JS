@@ -40,6 +40,11 @@ axios.interceptors.response.use(
   },
 );
 
+export async function getAll(url: string) {
+  const { data } = await axios.get(url);
+  return data.items;
+}
+
 export async function getById(url: string) {
   const {data} = await axios.get(url);
   return data;
