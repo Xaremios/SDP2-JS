@@ -60,7 +60,7 @@ export function DataTable<TData, TValue>({
                 data-state={row.getIsSelected() && 'selected'}
                 onClick={(e) => {
                   navigate('/sites/' + row.id);
-                    e.stopPropagation()
+                  e.stopPropagation();
                 }}
               >
                 {row.getVisibleCells().map((cell) => (
