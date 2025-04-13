@@ -4,8 +4,9 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import stylistic from '@stylistic/eslint-plugin';
+import pluginCypress from 'eslint-plugin-cypress/flat';
 
-export default tseslint.config(
+const tsConfig = tseslint.config(
   { ignores: ['dist', 'src/components/ui/**'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -54,3 +55,8 @@ export default tseslint.config(
     },
   },
 )
+
+export default [
+  pluginCypress.configs.recommended,
+  ...tsConfig,
+];
