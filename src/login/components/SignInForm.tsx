@@ -52,9 +52,12 @@ export function SignInForm() {
             <FormItem>
               <FormLabel>%%Email</FormLabel>
               <FormControl>
-                <Input placeholder="%%name@example.org" {...field} />
+                <Input 
+                  placeholder="%%name@example.org" 
+                  {...field} 
+                  data-cy='email_input'/>
               </FormControl>
-              <FormMessage />
+              <FormMessage data-cy="email_error"/>
             </FormItem>
           )}
         />
@@ -68,20 +71,22 @@ export function SignInForm() {
                 <PasswordInput
                   autoComplete="current-password"
                   {...field}
+                  data-cy='password_input'
                 />
               </FormControl>
-              <FormMessage />
+              <FormMessage data-cy="password_error"/>
             </FormItem>
           )}
         />
 
         {error && (
-          <div className="text-red-600 text-sm p-2 bg-red-100 border border-red-400 rounded">
+          <div className="text-red-600 text-sm p-2 bg-red-100 border border-red-400 rounded" 
+            data-cy='label_input_error'>
             {'%%Login failed. Please check credentials.'}
           </div>
         )}
 
-        <Button className="cursor-pointer" type="submit" disabled={loading}>
+        <Button className="cursor-pointer" type="submit" disabled={loading} data-cy='submit_btn'>
           {loading ? '%%Logging in...' : '%%Submit'}
         </Button>
       </form>
