@@ -15,12 +15,16 @@ import {
 } from '@/components/ui/table';
 import { useNavigate } from 'react-router-dom';
 
-interface DataTableProps<TData, TValue> {
+interface HasId {
+  id: number | string;
+}
+
+interface DataTableProps<TData extends HasId, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends HasId, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
@@ -56,10 +60,10 @@ export function DataTable<TData, TValue>({
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
-                key={row.id}
+                key={row.original.id}
                 data-state={row.getIsSelected() && 'selected'}
                 onClick={(e) => {
-                  navigate('/sites/' + row.id);
+                  navigate('/sites/' + row.original.id);
                   e.stopPropagation();
                 }}
               >

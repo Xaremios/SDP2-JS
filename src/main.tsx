@@ -8,6 +8,7 @@ import {Layout} from '@/Layout.tsx';
 import PrivateRoute from '@/components/PrivateRoute.tsx';
 import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
+import SiteDetails from './site/page/SiteDetails.tsx';
 
 const router = createBrowserRouter([
   {
@@ -40,11 +41,27 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <App />,
+                element: <SiteDetails />,
               },
               {
                 path: 'edit',
                 element: <AddOrEditSite />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/machines',
+        element: <PrivateRoute />,
+        children: [
+          {
+            path: ':id',
+            element: <PrivateRoute />,
+            children: [
+              {
+                index: true,
+                element: <App />,
               },
             ],
           },
