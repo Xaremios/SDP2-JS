@@ -18,13 +18,13 @@ import { productionStatus } from '@/utils/productionStatus.ts';
 export default function SiteDetails() {
 
   const { id } = useParams();
-  console.log("URL param id:", id);
+  console.log('URL param id:', id);
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
   const { 
     data: site, 
     isLoading: isLoadingSites, 
-    error: errorSites 
+    error: errorSites, 
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
   /*
@@ -35,7 +35,7 @@ export default function SiteDetails() {
   } = useSWR<Machine[]>('machines', getAll);
   const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
 
-  const allMachinesRunning = MACHINE_DATA.every(machine => machine.status === machineStatus.RUNNING);
+  const allMachinesRunning = MACHINE_DATA.every((machine) => machine.status === machineStatus.RUNNING);
   const [search, setSearch] = useState<string>('');
   const [isActive, setIsActive] = useState<boolean>(true);
   const [productionStatusFilter, setProductionStatusFilter] = useState<string>('all');
@@ -50,14 +50,14 @@ export default function SiteDetails() {
           : m.productionstatus === productionStatusFilter;
         return matchesSearch && matchesActive && matchesPStatus;
       }),
-    [search, isActive, productionStatusFilter, MACHINE_DATA]
+    [search, isActive, productionStatusFilter],
   );
 
   return (
     <div className="container">
       <AsyncData 
-          loading={isLoadingSites} 
-          error={errorSites}
+        loading={isLoadingSites} 
+        error={errorSites}
       >
         <div className="flex">
           {/* Sidebar */}
@@ -86,7 +86,7 @@ export default function SiteDetails() {
 
             <div className="w-full h-50 bg-gray-300 flex items-center justify-center text-gray-500">
               <img
-                src="../../../public/vite.svg" // Vervang dit met de juiste afbeelding URL
+                src="../../../vite.svg" // Vervang dit met de juiste afbeelding URL
                 alt="Description of image"
                 className="w-full h-full object-cover"
               />
@@ -98,7 +98,9 @@ export default function SiteDetails() {
                 <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center text-sm font-bold">
                   {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
                 </div>
-                <p className="text-sm font-semibold text-gray-600">{site?.responsible?.firstname} {site?.responsible?.lastname}</p>
+                <p className="text-sm font-semibold text-gray-600">
+                  {site?.responsible?.firstname} {site?.responsible?.lastname}
+                </p>
               </div>
             </div>
 
@@ -109,43 +111,43 @@ export default function SiteDetails() {
 
           {/* Main content - table */}
           <div className="flex-1 bg-gray-50 p-10">
-              <div className="mb-4 flex items-center justify-between space-x-3">
-                <div className="flex items-center space-x-2">
-                  <label htmlFor="active-switch" className="text-sm font-semibold">%%Actief:</label>
-                  <Switch
-                    id="active-switch"
-                    checked={isActive}
-                    onCheckedChange={() => setIsActive((prev) => !prev)}
-                  />
-                </div>
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Zoek machines..."
-                  className="w-full p-2 border rounded"
+            <div className="mb-4 flex items-center justify-between space-x-3">
+              <div className="flex items-center space-x-2">
+                <label htmlFor="active-switch" className="text-sm font-semibold">%%Actief:</label>
+                <Switch
+                  id="active-switch"
+                  checked={isActive}
+                  onCheckedChange={() => setIsActive((prev) => !prev)}
                 />
-                <div className="flex items-center space-x-2">
-                  <label htmlFor="status-filter" className="text-sm font-semibold">%%Productiestatus:</label>
-                  <select
-                    id="production-status-filter"
-                    value={productionStatusFilter}
-                    onChange={(e) => setProductionStatusFilter(e.target.value)}
-                    className="w-full p-2 border rounded mt-2"
-                  >
-                    <option value="all">%%Alle</option>
-                    {Object.keys(productionStatus).map((status) => (
-                      <option key={status} value={productionStatus[status as keyof typeof productionStatus]}>
-                        {productionStatus[status as keyof typeof productionStatus]}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
-              <DataTable 
-                columns={columns} 
-                data={filteredMachines}
-                /*saveMachine={saveMachine}*/ />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Zoek machines..."
+                className="w-full p-2 border rounded"
+              />
+              <div className="flex items-center space-x-2">
+                <label htmlFor="status-filter" className="text-sm font-semibold">%%Productiestatus:</label>
+                <select
+                  id="production-status-filter"
+                  value={productionStatusFilter}
+                  onChange={(e) => setProductionStatusFilter(e.target.value)}
+                  className="w-full p-2 border rounded mt-2"
+                >
+                  <option value="all">%%Alle</option>
+                  {Object.keys(productionStatus).map((status) => (
+                    <option key={status} value={productionStatus[status as keyof typeof productionStatus]}>
+                      {productionStatus[status as keyof typeof productionStatus]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <DataTable 
+              columns={columns} 
+              data={filteredMachines}
+              /*saveMachine={saveMachine}*/ />
           </div>
         </div>
       </AsyncData>

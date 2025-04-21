@@ -9,14 +9,14 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { DataTableHeader } from '../GeneralTable/TableHeader';
+import { EmptyState } from '../GeneralTable/EmptyState';
 import { useNavigate } from 'react-router-dom';
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
+// Interfaces
+// ==========
 interface HasId {
   id: number | string;
 }
@@ -26,41 +26,30 @@ interface DataTableProps<TData extends HasId, TValue> {
   data: TData[]
 }
 
+// DataTable
+// =========
 export function DataTable<TData extends HasId, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
+
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
+
   const navigate = useNavigate();
 
   return (
     <div className="rounded-md border">
-      <div className="px-4 py-2 text-xl font-semibold border-b">%%Machines</div>
+      <div className="px-4 py-2 text-xl font-semibold border-b">
+        %%Machines
+      </div>
       <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                return (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
-                  </TableHead>
-                );
-              })}
-            </TableRow>
-          ))}
-        </TableHeader>
+        <DataTableHeader headerGroups={table.getHeaderGroups()} />
         <TableBody>
-          {table.getRowModel().rows?.length ? (
+          {table.getRowModel().rows?.length > 0 ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.original.id}
@@ -78,18 +67,8 @@ export function DataTable<TData extends HasId, TValue>({
                 ))}
               </TableRow>
             ))
-          ) : (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center">
-                <Alert>
-                  <AlertTitle>Heads up!</AlertTitle>
-                  <AlertDescription>
-                    %%No results.
-                  </AlertDescription>
-                </Alert>
-              </TableCell>
-            </TableRow>
-          )}
+          ) : (<EmptyState colSpan={columns.length} />)
+          }
         </TableBody>
       </Table>
     </div>
