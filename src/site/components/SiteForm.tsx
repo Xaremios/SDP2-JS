@@ -31,34 +31,36 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { useNavigate } from 'react-router';
+import { TriggerWithArgs } from 'swr/mutation';
 import { Site } from '@/types/site';
 
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Username must be at least 2 characters.',
   }),
-  responsible: z.number({
+  responsible_id: z.number({
     required_error: 'Please select a responsible',
   }),
   street: z.string({
     required_error: 'Required field',
   }),
-  streetnumber: z.string({
+  streetnumber: z.number({
     required_error: 'Required field',
   }),
-  box: z.string({
-    required_error: 'Required field',
-  }),
-  zipcode: z.string({
+  box: z.string().optional(),
+  zipcode: z.number({
     required_error: 'Required field',
   }),
   city: z.string({
     required_error: 'Required field',
   }),
+  country: z.string({
+    required_error: 'Required field',
+  }),
 });
 
 const EMPTY_SITE = {
-  id: undefined,
+  id: -1,
   active: true,
   name: undefined,
   box: undefined,
@@ -67,12 +69,12 @@ const EMPTY_SITE = {
   street: undefined,
   streetnumber: undefined,
   zipcode: undefined,
-
+  responsible: undefined,
 };
 
 type propsType = {
-  site: Site,
-  saveSite: void,
+  site: typeof EMPTY_SITE | Site | undefined,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number }>,
 };
 
 export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
@@ -87,11 +89,18 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
+      name: site.name,
+      city: site.city,
+      responsible_id: site.responsible?.id,
+      street: site.street,
+      zipcode: site.zipcode,
+      box: site.box ?? undefined,
+      streetnumber: site.streetnumber,
+      country: site.country,
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     await saveSite({
       id: site?.id,
       ...values,
@@ -119,7 +128,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
         ></FormField>
         <FormField
           control={form.control}
-          name="responsible"
+          name="responsible_id"
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>%%Responsible</FormLabel>
@@ -157,7 +166,8 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                             value={responsible.firstname + ' ' + responsible.lastname}
                             key={responsible.id}
                             onSelect={() => {
-                              form.setValue('responsible', responsible.id);
+                              console.log(responsible.id);
+                              form.setValue('responsible_id', responsible.id);
                             }}
                           >
                             {responsible.firstname + ' ' + responsible.lastname}
@@ -244,6 +254,20 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             </FormItem>
           )}
         ></FormField>
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>%%Country</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+
         <Button type="submit">Submit</Button>
       </form>
     </Form>
