@@ -15,7 +15,7 @@ export default function Error({ error }: ErrorProps) {
         logout();
       }, 5000);
       return (
-        <div className='alert alert-danger'>
+        <div className='alert alert-danger' data-cy='expired-token-error'>
           <h4 className='alert-heading'>Oops, er ging iets mis!</h4>
           <p>{customErrorMessage}</p>
         </div>
@@ -41,7 +41,7 @@ export default function Error({ error }: ErrorProps) {
 
   if (error) {
     return (
-      <div className='alert alert-danger'>
+      <div className='alert alert-danger' data-cy='generic-error-message'>
         <h4 className='alert-heading'>An unexpected error occured</h4>
         {error.message || JSON.stringify(error)}
       </div>

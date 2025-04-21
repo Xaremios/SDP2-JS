@@ -62,7 +62,7 @@ export default function SiteDetails() {
         <div className="flex">
           {/* Sidebar */}
           <div className="w-1/3 bg-gray-500 p-10">
-            <button
+            <button data-cy="go-back-button"
               onClick={() => window.history.back()}
               className="text-sm text-blue-600 hover:underline"
             > ← %%Ga terug </button>
@@ -70,14 +70,14 @@ export default function SiteDetails() {
             <div className="flex items-center">
               <h2 className="text-2xl font-bold">{site?.name}</h2>
               <div className={`w-4 h-4 rounded-full mr-2 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
-              <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
+              <Link data-cy="edit-site-button" to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
                 <Button variant='outline' size='icon'>
                   <FilePenIcon />
                 </Button>
               </Link>
             </div>
 
-            <div className="text-sm text-gray-700">
+            <div className="text-sm text-gray-700" data-cy="site-address">
               <p>
                 {site?.street} {site?.streetnumber}
                 {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
@@ -85,7 +85,7 @@ export default function SiteDetails() {
             </div>
 
             <div className="w-full h-50 bg-gray-300 flex items-center justify-center text-gray-500">
-              <img
+              <img data-cy="site-image"
                 src="../../../vite.svg" // Vervang dit met de juiste afbeelding URL
                 alt="Description of image"
                 className="w-full h-full object-cover"
@@ -93,7 +93,7 @@ export default function SiteDetails() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-gray-600">%%Verantwoordelijke</h3>
+              <h3 className="text-sm font-semibold text-gray-600" data-cy="responsible-heading">%%Verantwoordelijke</h3>
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center text-sm font-bold">
                   {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
@@ -104,18 +104,20 @@ export default function SiteDetails() {
               </div>
             </div>
 
-            <button className="bg-blue-600 text-white hover:bg-blue-700 transition">
+            <button data-cy="consult-maintenance-button" 
+                    className="bg-blue-600 text-white hover:bg-blue-700 transition">
               %%Onderhouden raadplegen
             </button>
           </div>
 
           {/* Main content - table */}
-          <div className="flex-1 bg-gray-50 p-10">
+          <div className="flex-1 bg-gray-50 p-10" data-cy="machines-section">
             <div className="mb-4 flex items-center justify-between space-x-3">
               <div className="flex items-center space-x-2">
                 <label htmlFor="active-switch" className="text-sm font-semibold">%%Actief:</label>
                 <Switch
                   id="active-switch"
+                  data-cy="active-switch"
                   checked={isActive}
                   onCheckedChange={() => setIsActive((prev) => !prev)}
                 />
@@ -124,6 +126,7 @@ export default function SiteDetails() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                data-cy="search-input"
                 placeholder="Zoek machines..."
                 className="w-full p-2 border rounded"
               />
@@ -131,6 +134,7 @@ export default function SiteDetails() {
                 <label htmlFor="status-filter" className="text-sm font-semibold">%%Productiestatus:</label>
                 <select
                   id="production-status-filter"
+                  id="production-status-filter" data-cy="status-filter-select"
                   value={productionStatusFilter}
                   onChange={(e) => setProductionStatusFilter(e.target.value)}
                   className="w-full p-2 border rounded mt-2"

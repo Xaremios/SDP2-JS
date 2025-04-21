@@ -42,13 +42,13 @@ export function DataTable<TData extends HasId, TValue>({
   const navigate = useNavigate();
 
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border" data-cy="machines-table">
       <div className="px-4 py-2 text-xl font-semibold border-b">
         %%Machines
       </div>
       <Table>
         <DataTableHeader headerGroups={table.getHeaderGroups()} />
-        <TableBody>
+        <TableBody data-cy="machines-table-body">
           {table.getRowModel().rows?.length > 0 ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
