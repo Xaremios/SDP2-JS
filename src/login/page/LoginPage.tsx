@@ -5,6 +5,7 @@ import {useAuth} from '@/contexts/auth.ts';
 import {BounceLoader} from 'react-spinners';
 import DelawareLogo from '../../assets/images/Delaware.svg';
 import LoginSplash from '../../assets/images/LoginSplash.png';
+import { Greeting } from '../components/Greeting';
 
 export function LoginPage() {
   const {isAuthed, ready} = useAuth();
