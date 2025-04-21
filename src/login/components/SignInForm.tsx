@@ -87,7 +87,7 @@ export function SignInForm() {
         )}
 
         <Button className="cursor-pointer" type="submit" disabled={loading} data-cy='submit_btn'>
-          {loading ? '%%Logging in...' : '%%Log in'}
+          {loading ? '%%Logging in...' : '%%Submit'}
         </Button>
       </form>
     </Form>
