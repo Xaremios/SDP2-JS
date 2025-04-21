@@ -3,6 +3,7 @@ import {useNavigate, useLocation} from 'react-router-dom';
 import {SignInForm} from '@/login/components/SignInForm.tsx';
 import {useAuth} from '@/contexts/auth.ts';
 import {BounceLoader} from 'react-spinners';
+import {Greeting} from "@/login/components/Greeting.tsx";
 
 export function LoginPage() {
   const {isAuthed, ready} = useAuth();
@@ -42,7 +43,8 @@ export function LoginPage() {
       <title>%%Login</title>
       <div className="container mx-auto p-4 flex justify-center items-center min-h-screen">
         <div className="w-full max-w-md">
-          <h1 className="text-2xl font-bold mb-6 text-center">%%Sign In</h1>
+          <p>%%Enter your details</p>
+          <Greeting/>
           {showExpiredMessage && (
             <div data-cy='expired_label_error'
               className="mb-4 p-3 bg-yellow-100 text-yellow-800 border border-yellow-300 rounded text-center">
