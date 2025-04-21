@@ -30,6 +30,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useNavigate } from 'react-router';
+import { Site } from '@/types/site';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -55,7 +57,27 @@ const formSchema = z.object({
   }),
 });
 
-export default function SiteForm() {
+const EMPTY_SITE = {
+  id: undefined,
+  active: true,
+  name: undefined,
+  box: undefined,
+  city: undefined,
+  country: undefined,
+  street: undefined,
+  streetnumber: undefined,
+  zipcode: undefined,
+
+};
+
+type propsType = {
+  site: Site,
+  saveSite: void,
+};
+
+export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
+  const navigate = useNavigate();
+
   const {
     data: users = [],
   } = useSWR<User[]>('users', getAll);
@@ -70,7 +92,13 @@ export default function SiteForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    await saveSite({
+      id: site?.id,
+      ...values,
+    }, {
+      throwOnError: false,
+      onSuccess: () => navigate('/transactions'),
+    });
   }
 
   return (
