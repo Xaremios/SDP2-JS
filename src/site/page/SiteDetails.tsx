@@ -105,7 +105,7 @@ export default function SiteDetails() {
             </div>
 
             <button data-cy="consult-maintenance-button" 
-                    className="bg-blue-600 text-white hover:bg-blue-700 transition">
+              className="bg-blue-600 text-white hover:bg-blue-700 transition">
               %%Onderhouden raadplegen
             </button>
           </div>

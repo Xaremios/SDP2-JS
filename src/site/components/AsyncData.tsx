@@ -3,7 +3,7 @@ import Error from './Error';
 
 interface AsyncDataProps {
   loading: boolean;
-  error: any;
+  error: never;
   children: React.ReactNode;
 }
 
