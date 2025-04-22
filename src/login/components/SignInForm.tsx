@@ -16,7 +16,7 @@ import {useNavigate} from 'react-router';
 import {useAuth} from '@/contexts/auth.ts';
 
 const formSchema = z.object({
-  email: z.string().email({message: '%%Invalid email'}),
+  email: z.string().email({message: '%%Invalid email address'}),
   password: z.string().min(1, { message: '%%Password cannot be empty' }),
 });
 
@@ -44,20 +44,21 @@ export function SignInForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>%%Email</FormLabel>
+              <FormLabel className="text-gray-700 font-medium">%%Email</FormLabel>
               <FormControl>
-                <Input 
-                  placeholder="%%name@example.org" 
-                  {...field} 
-                  data-cy='email_input'/>
+                <Input
+                  {...field}
+                  data-cy='email_input'
+                  className={'h-11'}
+                />
               </FormControl>
-              <FormMessage data-cy="email_error"/>
+              <FormMessage className="text-xs text-red-600" data-cy="email_error"/>
             </FormItem>
           )}
         />
@@ -66,7 +67,7 @@ export function SignInForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>%%Password</FormLabel>
+              <FormLabel className="text-gray-700 font-medium">%%Password</FormLabel>
               <FormControl>
                 <PasswordInput
                   autoComplete="current-password"
@@ -74,20 +75,26 @@ export function SignInForm() {
                   data-cy='password_input'
                 />
               </FormControl>
-              <FormMessage data-cy="password_error"/>
+              <FormMessage className="text-xs text-red-600" data-cy="password_error"/>
             </FormItem>
           )}
         />
 
         {error && (
-          <div className="text-red-600 text-sm p-2 bg-red-100 border border-red-400 rounded" 
+          <div className="text-red-600 text-sm text-center pt-2"
             data-cy='label_input_error'>
-            {'%%Login failed. Please check credentials.'}
+            %%Incorrect email and password combination.<br/>
+            %%Please try again
           </div>
         )}
 
-        <Button className="cursor-pointer" type="submit" disabled={loading} data-cy='submit_btn'>
-          {loading ? '%%Logging in...' : '%%Submit'}
+        <Button
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold p-6 rounded-full cursor-pointer
+          text-lg"
+          type="submit"
+          disabled={loading}
+          data-cy='submit_btn'>
+          {loading ? '%%Logging in...' : '%%Log in'}
         </Button>
       </form>
     </Form>
