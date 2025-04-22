@@ -53,10 +53,7 @@ export function DataTable<TData extends HasId, TValue>({
 
   const toggleActiveFilter = (checked: boolean) => {
     setColumnFilters((prev) => {
-      // Verwijder de bestaande 'active' filter
       const withoutActive = prev.filter((f) => f.id !== 'active');
-      
-      // Voeg de nieuwe filter toe (true of false, afhankelijk van de switch)
       if (checked) return [...withoutActive, { id: 'active', value: true }];
       else return [...withoutActive, { id: 'active', value: false }];
     });
@@ -78,16 +75,19 @@ export function DataTable<TData extends HasId, TValue>({
         />
       </div>
       <div className="rounded-md border">
+        <div className="px-4 py-2 text-xl font-semibold border-b">
+          %%Sites
+        </div>
         <Table>
           <DataTableHeader headerGroups={table.getHeaderGroups()} />
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
-                  key={row.id}
+                  key={row.original.id}
                   data-state={row.getIsSelected() && 'selected'}
                   onClick={(e) => {
-                    navigate('/sites/' + row.id);
+                    navigate('/sites/' + row.original.id);
                     e.stopPropagation();
                   }}
                 >
