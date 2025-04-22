@@ -36,6 +36,10 @@ const router = createBrowserRouter([
             element: <SitesOverview />,
           },
           {
+            path: 'new',
+            element: <AddOrEditSite />,
+          },
+          {
             path: ':id',
             element: <PrivateRoute />,
             children: [

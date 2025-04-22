@@ -40,6 +40,14 @@ axios.interceptors.response.use(
   },
 );
 
+export async function save(url: string, { arg: { id, ...data } }: {arg: { id: number }}) {
+  await axios({
+    method: id ? 'PUT' : 'POST',
+    url: `${url}/${id ?? ''}`,
+    data,
+  });
+}
+
 export async function getAll(url: string) {
   const { data } = await axios.get(url);
   return data.items;

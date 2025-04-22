@@ -30,32 +30,57 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useNavigate } from 'react-router';
+import { TriggerWithArgs } from 'swr/mutation';
+import { Site } from '@/types/site';
+import { Link } from 'react-router-dom';
 
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Username must be at least 2 characters.',
   }),
-  responsible: z.number({
+  responsible_id: z.number({
     required_error: 'Please select a responsible',
   }),
   street: z.string({
     required_error: 'Required field',
   }),
-  streetnumber: z.string({
+  streetnumber: z.number({
     required_error: 'Required field',
   }),
-  box: z.string({
-    required_error: 'Required field',
-  }),
-  zipcode: z.string({
+  box: z.string().optional(),
+  zipcode: z.number({
     required_error: 'Required field',
   }),
   city: z.string({
     required_error: 'Required field',
   }),
+  country: z.string({
+    required_error: 'Required field',
+  }),
 });
 
-export default function SiteForm() {
+const EMPTY_SITE = {
+  id: -1,
+  active: true,
+  name: undefined,
+  box: undefined,
+  city: undefined,
+  country: undefined,
+  street: undefined,
+  streetnumber: undefined,
+  zipcode: undefined,
+  responsible: undefined,
+};
+
+type propsType = {
+  site: typeof EMPTY_SITE | Site | undefined,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number }>,
+};
+
+export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
+  const navigate = useNavigate();
+
   const {
     data: users = [],
   } = useSWR<User[]>('users', getAll);
@@ -65,12 +90,25 @@ export default function SiteForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
+      name: site.name,
+      city: site.city,
+      responsible_id: site.responsible?.id,
+      street: site.street,
+      zipcode: site.zipcode,
+      box: site.box ?? undefined,
+      streetnumber: site.streetnumber,
+      country: site.country,
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    await saveSite({
+      id: site?.id,
+      ...values,
+    }, {
+      throwOnError: false,
+      onSuccess: () => navigate('/transactions'),
+    });
   }
 
   return (
@@ -91,7 +129,7 @@ export default function SiteForm() {
         ></FormField>
         <FormField
           control={form.control}
-          name="responsible"
+          name="responsible_id"
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel>%%Responsible</FormLabel>
@@ -129,7 +167,8 @@ export default function SiteForm() {
                             value={responsible.firstname + ' ' + responsible.lastname}
                             key={responsible.id}
                             onSelect={() => {
-                              form.setValue('responsible', responsible.id);
+                              console.log(responsible.id);
+                              form.setValue('responsible_id', responsible.id);
                             }}
                           >
                             {responsible.firstname + ' ' + responsible.lastname}
@@ -216,6 +255,22 @@ export default function SiteForm() {
             </FormItem>
           )}
         ></FormField>
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>%%Country</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        ></FormField>
+        <Button>
+          <Link to={'/sites'}>Cancel</Link>
+        </Button>
         <Button type="submit">Submit</Button>
       </form>
     </Form>
