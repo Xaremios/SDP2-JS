@@ -35,7 +35,9 @@ export function DataTable<TData extends HasId, TValue>({
   data,
 }: DataTableProps<TData, TValue>) {
 
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([
+    { id: 'active', value: true },
+  ]);
 
   const table = useReactTable({
     data,
@@ -72,6 +74,7 @@ export function DataTable<TData extends HasId, TValue>({
         <Input
           placeholder="Filter"
           onChange={(e) => table.setGlobalFilter(String(e.target.value))}
+          data-cy="site_search_input"
         />
       </div>
       <div className="rounded-md border">
@@ -90,6 +93,7 @@ export function DataTable<TData extends HasId, TValue>({
                     navigate('/sites/' + row.original.id);
                     e.stopPropagation();
                   }}
+                  data-cy="site"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>

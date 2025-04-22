@@ -5,7 +5,7 @@ export function EmptyState({ colSpan }: { colSpan: number }) {
   return (
     <TableRow>
       <TableCell colSpan={colSpan} className="h-24 text-center">
-        <Alert>
+        <Alert data-cy="no_transactions_message">
           <AlertTitle>Heads up!</AlertTitle>
           <AlertDescription>%%No results.</AlertDescription>
         </Alert>

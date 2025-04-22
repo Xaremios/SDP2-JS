@@ -8,6 +8,7 @@ export const columns: ColumnDef<Site>[] = [
   {
     accessorKey: 'name',
     header: '%%name',
+    cell: (info) => <span data-cy="site_name">{info.getValue() as string}</span>,
   },
   {
     accessorFn: (row) => row.street + ' ' + row.streetnumber + ', ' + row.zipcode + ' ' + row.city,
