@@ -34,37 +34,38 @@ export default function SiteDetails() {
   const allMachinesRunning = MACHINE_DATA.every((machine) => machine.status === machineStatus.RUNNING);
 
   return (
-    <div className="container">
+    <div className="container w-auto">
       <AsyncData 
         loading={isLoadingSites} 
         error={errorSites}
       >
-        <div className="flex">
+        <div className="flex flex-col lg:flex-row">
           {/* Sidebar */}
-          <div className="w-1/3 bg-gray-500 p-10">
+          <div className="w-full lg:min-w-1/3 bg-white p-6 lg:p-10 text-left">
             <button
               onClick={() => window.history.back()}
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
             > ← %%Ga terug </button>
 
-            <div className="flex items-center">
-              <h2 className="text-2xl font-bold">{site?.name}</h2>
-              <div className={`w-4 h-4 rounded-full mr-2 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
+            <div className="flex items-center pb-6">
+              <h2 className="text-3xl font-bold">{site?.name}</h2>
+              <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
+                ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
               <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
-                <Button variant='outline' size='icon'>
+                <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
                   <FilePenIcon />
                 </Button>
               </Link>
             </div>
 
-            <div className="text-sm text-gray-700">
+            <div className="text-sm text-gray-400 italic pb-8">
               <p>
                 {site?.street} {site?.streetnumber}
                 {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
               </p>
             </div>
 
-            <div className="w-full h-50 bg-gray-300 flex items-center justify-center text-gray-500">
+            <div className="w-full h-80 bg-gray-300 flex items-center justify-center text-gray-500">
               <img
                 src="../../../vite.svg" // Vervang dit met de juiste afbeelding URL
                 alt="Description of image"
@@ -73,24 +74,24 @@ export default function SiteDetails() {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-gray-600">%%Verantwoordelijke</h3>
+              <h3 className="text-sm text-gray-700 pt-8 font-normal">%%Verantwoordelijke:</h3>
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center text-sm font-bold">
+                <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
+                  justify-center text-sm font-medium p-5 my-2 mr-3">
                   {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
                 </div>
-                <p className="text-sm font-semibold text-gray-600">
+                <p className="text-sm font-bold text-gray-600">
                   {site?.responsible?.firstname} {site?.responsible?.lastname}
                 </p>
               </div>
             </div>
-
-            <button className="bg-blue-600 text-white hover:bg-blue-700 transition">
+            <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8">
               %%Onderhouden raadplegen
-            </button>
+            </Button>
           </div>
 
           {/* Main content - table */}
-          <div className="flex-1 bg-gray-50 p-10">
+          <div className="w-fit bg-gray-50 p-6 lg:p-10 ">
             <DataTable 
               columns={columns} 
               data={MACHINE_DATA}
