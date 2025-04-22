@@ -31,5 +31,15 @@ export const columns: ColumnDef<Site>[] = [
       );
     },
   },
-
+  {
+    id: 'active',
+    accessorFn: (row) => row.active,
+    filterFn: (row, columnId, filterValue) => {
+      if (filterValue === undefined) return true;
+      return row.getValue(columnId) === filterValue;
+    },
+    cell: () => null,
+    header: '',
+    enableHiding: true,
+  },
 ];

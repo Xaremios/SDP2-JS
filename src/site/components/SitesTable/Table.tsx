@@ -11,14 +11,15 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { DataTableHeader } from '../GeneralTable/TableHeader';
+import { EmptyState } from '../GeneralTable/EmptyState';
+
 import { useNavigate } from 'react-router-dom';
 import * as React from 'react';
-
-import { Input } from '@/components/ui/input';
 
 interface HasId {
   id: number | string;
@@ -33,23 +34,44 @@ export function DataTable<TData extends HasId, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
+
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    onColumnFiltersChange: setColumnFilters,
     getFilteredRowModel: getFilteredRowModel(),
+    onColumnFiltersChange: setColumnFilters,
     globalFilterFn: 'includesString',
     state: {
       columnFilters,
     },
   });
+
   const navigate = useNavigate();
+
+  const toggleActiveFilter = (checked: boolean) => {
+    setColumnFilters((prev) => {
+      // Verwijder de bestaande 'active' filter
+      const withoutActive = prev.filter((f) => f.id !== 'active');
+      
+      // Voeg de nieuwe filter toe (true of false, afhankelijk van de switch)
+      if (checked) return [...withoutActive, { id: 'active', value: true }];
+      else return [...withoutActive, { id: 'active', value: false }];
+    });
+  };
 
   return (
     <>
       <div className="flex items-center py-4">
+        <div className="flex items-center space-x-2">
+          <span className="text-sm">%%Actief: </span>
+          <Switch
+            checked={!!columnFilters.find((f) => f.id === 'active' && f.value === true)}
+            onCheckedChange={toggleActiveFilter} // Gebruik de toggle functie hier
+          />
+        </div>
         <Input
           placeholder="Filter"
           onChange={(e) => table.setGlobalFilter(String(e.target.value))}
@@ -57,24 +79,7 @@ export function DataTable<TData extends HasId, TValue>({
       </div>
       <div className="rounded-md border">
         <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
-                  return (
-                    <TableHead key={header.id}>
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                    </TableHead>
-                  );
-                })}
-              </TableRow>
-            ))}
-          </TableHeader>
+          <DataTableHeader headerGroups={table.getHeaderGroups()} />
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
@@ -93,13 +98,8 @@ export function DataTable<TData extends HasId, TValue>({
                   ))}
                 </TableRow>
               ))
-            ) : (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center">
-                  No results.
-                </TableCell>
-              </TableRow>
-            )}
+            ) : (<EmptyState colSpan={columns.length} />)
+            }
           </TableBody>
         </Table>
       </div>

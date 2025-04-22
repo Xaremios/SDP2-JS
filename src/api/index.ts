@@ -63,6 +63,7 @@ export const post = async <T>(url: string, {arg}: { arg: T }) => {
   return data;
 };
 
+/*
 export const save = async <T extends { id?: number }>(
   url: string,
   { arg: { id, ...data } }: { arg: T }
@@ -72,4 +73,4 @@ export const save = async <T extends { id?: number }>(
     url: id ? `${url}/${id}` : url,
     data,
   });
-};
+};*/
