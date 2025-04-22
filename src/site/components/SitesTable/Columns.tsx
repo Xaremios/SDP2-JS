@@ -24,7 +24,11 @@ export const columns: ColumnDef<Site>[] = [
       const site = row.original;
 
       return (
-        <Button variant='outline' size='icon'>
+        <Button 
+          variant='outline' 
+          size='icon'
+          data-cy='site_edit_btn'
+        >
           <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
             <FilePenIcon />
           </Link>

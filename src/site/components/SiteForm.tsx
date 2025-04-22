@@ -121,7 +121,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Name</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="name_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -268,10 +268,10 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             </FormItem>
           )}
         ></FormField>
-        <Button>
+        <Button data-cy="cancel_edit">
           <Link to={'/sites'}>Cancel</Link>
         </Button>
-        <Button type="submit">Submit</Button>
+        <Button type="submit" data-cy="confirm_site">Submit</Button>
       </form>
     </Form>
   );
