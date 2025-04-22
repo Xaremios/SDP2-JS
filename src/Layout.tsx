@@ -7,7 +7,7 @@ export function Layout() {
   // making it so the AuthProvider is rendered within the Router context
   // which is required as AuthProvider uses `useNavigate()`
     <AuthProvider>
-      <main className="container mx-auto">
+      <main className="container">
         <Outlet />
       </main>
     </AuthProvider>
