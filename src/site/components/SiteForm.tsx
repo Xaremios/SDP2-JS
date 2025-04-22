@@ -33,6 +33,7 @@ import {
 import { useNavigate } from 'react-router';
 import { TriggerWithArgs } from 'swr/mutation';
 import { Site } from '@/types/site';
+import { Link } from 'react-router-dom';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -267,7 +268,9 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             </FormItem>
           )}
         ></FormField>
-
+        <Button>
+          <Link to={'/sites'}>Cancel</Link>
+        </Button>
         <Button type="submit">Submit</Button>
       </form>
     </Form>

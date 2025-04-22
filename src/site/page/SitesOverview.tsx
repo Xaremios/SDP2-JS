@@ -13,6 +13,7 @@ export default function SitesOverview() {
 
   return (
     <div className="container mx-auto py-10">
+      <h1>%%Overzicht sites</h1>
       <Button><Link to={'/sites/new'}>Add site</Link></Button>
       <DataTable columns={columns} data={sites} />
     </div>
