@@ -45,11 +45,11 @@ const formSchema = z.object({
   street: z.string({
     required_error: 'Required field',
   }),
-  streetnumber: z.number({
+  streetnumber: z.coerce.number({
     required_error: 'Required field',
   }),
   box: z.string().optional(),
-  zipcode: z.number({
+  zipcode: z.coerce.number({
     required_error: 'Required field',
   }),
   city: z.string({
@@ -107,7 +107,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
       ...values,
     }, {
       throwOnError: false,
-      onSuccess: () => navigate('/transactions'),
+      onSuccess: () => navigate('/sites'),
     });
   }
 
@@ -139,6 +139,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                     <Button
                       variant="outline"
                       role="combobox"
+                      data-cy="responsible_combobox"
                       className={cn(
                         'w-[200px] justify-between',
                         !field.value && 'text-muted-foreground',
@@ -164,6 +165,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                       <CommandGroup>
                         {responsibles.map((responsible) => (
                           <CommandItem
+                            data-cy="responsible_option"
                             value={responsible.firstname + ' ' + responsible.lastname}
                             key={responsible.id}
                             onSelect={() => {
@@ -197,7 +199,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Street</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="street_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -210,7 +212,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Nr</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="streetnumber_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -223,7 +225,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Box</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="box_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -236,7 +238,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Zipcode</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="zipcode_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -249,7 +251,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%City</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="city_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -262,7 +264,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Country</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} data-cy="country_input"/>
               </FormControl>
               <FormMessage />
             </FormItem>
