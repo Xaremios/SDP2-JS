@@ -22,13 +22,25 @@ export default function AddOrEditSite() {
 
   return (
     <>
-      {id ? <><h1>Edit site</h1><h2>{site?.name}</h2></> : <><h1>Add site</h1><h2>Vul onderstaande gegevens in</h2></>}
-      <AsyncData error={siteError || saveError} loading={siteLoading}>
-        <SiteForm
-          site={site}
-          saveSite={saveSite}
-        />
-      </AsyncData>
+      <div className="container w-auto fullheight">
+        <div 
+          className="relative h-lvh w-lvw p-6 lg:p-18 bg-gray-50"
+          style={{
+            backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
+            backgroundSize: '50% 100%',
+            backgroundPosition: 'right center',
+            backgroundRepeat: 'no-repeat',
+          }}>
+          {id ? <><h1 className="text-3xl font-bold text-left mb-7">Edit site</h1></> :
+            <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1></>}
+          <AsyncData error={siteError || saveError} loading={siteLoading}>
+            <SiteForm
+              site={site}
+              saveSite={saveSite}
+            />
+          </AsyncData>
+        </div>
+      </div>
     </>
-  );
+  );  
 }
