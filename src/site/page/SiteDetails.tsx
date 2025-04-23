@@ -1,24 +1,19 @@
-import { useState, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../components/MachinesTable/Table';
 import { columns } from '../components/MachinesTable/Columns';
 import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import { FilePenIcon } from 'lucide-react';
 
-import AsyncData from '../components/AsyncData.tsx';
+import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById } from '@/api';
-import MACHINE_DATA from '../../api/mock_data.ts';
-import { productionStatus } from '@/utils/productionStatus.ts';
-/*import { Machine } from '@/types/machine';*/
+import { getById, getAll } from '@/api';
+import { Machine } from '@/types/machine';
 
 export default function SiteDetails() {
 
   const { id } = useParams();
-  console.log('URL param id:', id);
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
   const { 
@@ -27,130 +22,79 @@ export default function SiteDetails() {
     error: errorSites, 
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
-  /*
   const {
     data: machines = [],
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<Machine[]>('machines', getAll);
-  const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
+  } = useSWR<Machine[]>(`/machines/sites/${id}`, getAll);
 
-  const allMachinesRunning = MACHINE_DATA.every((machine) => machine.status === machineStatus.RUNNING);
-  const [search, setSearch] = useState<string>('');
-  const [isActive, setIsActive] = useState<boolean>(true);
-  const [productionStatusFilter, setProductionStatusFilter] = useState<string>('all');
+  /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
 
-  const filteredMachines = useMemo(
-    () =>
-      MACHINE_DATA.filter((m) => {
-        const matchesSearch = m.name.toLowerCase().includes(search.toLowerCase());
-        const matchesActive = isActive ? m.status === machineStatus.RUNNING : m.status !== machineStatus.RUNNING;
-        const matchesPStatus = productionStatusFilter === 'all'
-          ? true
-          : m.productionstatus === productionStatusFilter;
-        return matchesSearch && matchesActive && matchesPStatus;
-      }),
-    [search, isActive, productionStatusFilter],
-  );
+  const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
 
   return (
-    <div className="container">
+    <div className="container w-auto fullheight">
       <AsyncData 
-        loading={isLoadingSites} 
-        error={errorSites}
+        loading={isLoadingSites || isLoadingMachines}
+        error={errorSites || errorMachines}
       >
-        <div className="flex">
+        <div className="flex flex-col lg:flex-row h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-1/3 bg-gray-500 p-10">
-            <button data-cy="go-back-button"
+          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white p-6 lg:p-10 text-left">
+            <button
+            data-cy="go-back-button"
               onClick={() => window.history.back()}
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
             > ← %%Ga terug </button>
 
-            <div className="flex items-center">
-              <h2 className="text-2xl font-bold">{site?.name}</h2>
-              <div className={`w-4 h-4 rounded-full mr-2 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
-              <Link data-cy="edit-site-button" to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
-                <Button variant='outline' size='icon'>
+            <div className="flex items-center pb-6">
+              <h2 className="text-3xl font-bold">{site?.name}</h2>
+              <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
+                ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
+              <Link data-cy="edit-site-button to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
+                <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
                   <FilePenIcon />
                 </Button>
               </Link>
             </div>
 
-            <div className="text-sm text-gray-700" data-cy="site-address">
+            <div className="text-sm text-gray-400 italic pb-8" data-cy="site-address">
               <p>
                 {site?.street} {site?.streetnumber}
                 {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
               </p>
             </div>
 
-            <div className="w-full h-50 bg-gray-300 flex items-center justify-center text-gray-500">
+            <div className="w-full h-80 bg-gray-300 flex items-center justify-center text-gray-500">
               <img data-cy="site-image"
-                src="../../../vite.svg" // Vervang dit met de juiste afbeelding URL
+                src="../../../src/assets/images/site-placeholder.jpg"
                 alt="Description of image"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-gray-600" data-cy="responsible-heading">%%Verantwoordelijke</h3>
+              <h3 className="text-sm text-gray-700 pt-8 font-normal" data-cy="responsible-heading">%%Verantwoordelijke:</h3>
               <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center text-sm font-bold">
+                <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
+                  justify-center text-sm font-medium p-5 my-2 mr-3">
                   {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
                 </div>
-                <p className="text-sm font-semibold text-gray-600">
+                <p className="text-sm font-bold text-gray-600">
                   {site?.responsible?.firstname} {site?.responsible?.lastname}
                 </p>
               </div>
             </div>
-
-            <button data-cy="consult-maintenance-button" 
-              className="bg-blue-600 text-white hover:bg-blue-700 transition">
+            <Button data-cy="consult-maintenance-button" className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8">
               %%Onderhouden raadplegen
-            </button>
+            </Button>
           </div>
 
           {/* Main content - table */}
-          <div className="flex-1 bg-gray-50 p-10" data-cy="machines-section">
-            <div className="mb-4 flex items-center justify-between space-x-3">
-              <div className="flex items-center space-x-2">
-                <label htmlFor="active-switch" className="text-sm font-semibold">%%Actief:</label>
-                <Switch
-                  id="active-switch"
-                  data-cy="active-switch"
-                  checked={isActive}
-                  onCheckedChange={() => setIsActive((prev) => !prev)}
-                />
-              </div>
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                data-cy="search-input"
-                placeholder="Zoek machines..."
-                className="w-full p-2 border rounded"
-              />
-              <div className="flex items-center space-x-2">
-                <label htmlFor="status-filter" className="text-sm font-semibold">%%Productiestatus:</label>
-                <select
-                  id="production-status-filter"
-                  id="production-status-filter" data-cy="status-filter-select"
-                  value={productionStatusFilter}
-                  onChange={(e) => setProductionStatusFilter(e.target.value)}
-                  className="w-full p-2 border rounded mt-2"
-                >
-                  <option value="all">%%Alle</option>
-                  {Object.keys(productionStatus).map((status) => (
-                    <option key={status} value={productionStatus[status as keyof typeof productionStatus]}>
-                      {productionStatus[status as keyof typeof productionStatus]}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+          <div className="w-full bg-gray-50 p-6 lg:p-10 h-auto">
             <DataTable 
               columns={columns} 
-              data={filteredMachines}
+              data={machines}
               /*saveMachine={saveMachine}*/ />
           </div>
         </div>

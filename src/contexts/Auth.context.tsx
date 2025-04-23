@@ -29,18 +29,33 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
+interface UserContextType {
+  user: User | null | undefined;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
+}
+
+export const UserContext = createContext<UserContextType>({
+  user: null,
+  setUser: () => {},
+});
+
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(JWT_TOKEN_KEY));
   const navigate = useNavigate();
 
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+
   const {
     data: user, // The fetched user data
     isLoading: userLoading, // True while fetching user data
     error: userError, // Any error during user fetch
     mutate: mutateUser, // Function to trigger a manual refetch of user data
-  } = useSWR<User | null>(token ? 'users/me' : null, api.getById);
+  } = useSWR<User | null>(token ? 'users/me' : null, api.getById, {
+    onSuccess: (u) => setCurrentUser(u),
+    onError: () => setCurrentUser(null),
+  });
 
   const {
     trigger: doLogin, // Function to initiate the login API call
@@ -85,7 +100,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     // Clear the user data in SWR cache without refetching (optimistic update)
     mutateUser(null, false);
     navigate('/login?sessionExpired=true', { replace: true });
-  }, [mutateUser]);
+  }, [mutateUser, navigate]);
 
   useEffect(() => {
     const handleTokenExpired = () => {
@@ -103,7 +118,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   }, [logout]);
 
   // useMemo prevents recalculating the context value on every render unless dependencies change.
-  const value: AuthContextType = useMemo(
+  const authValue: AuthContextType = useMemo(
     () => ({
       token,
       user,
@@ -118,5 +133,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     [token, user, loginError, userError, loginLoading, userLoading, login, logout, mutateUser],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <UserContext.Provider value={{ user: currentUser, setUser: setCurrentUser }}>
+      <AuthContext.Provider value={authValue}>{children}</AuthContext.Provider>
+    </UserContext.Provider>
+  );
 };

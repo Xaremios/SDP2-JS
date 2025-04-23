@@ -14,7 +14,7 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command';
-import { cn } from '@/lib/utils';
+import { cn, hasRole } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -30,194 +30,281 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useNavigate } from 'react-router';
+import { TriggerWithArgs } from 'swr/mutation';
+import { Site } from '@/types/site';
+import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { UserContext } from '@/contexts/Auth.context';
 
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Username must be at least 2 characters.',
   }),
-  responsible: z.number({
+  responsible_id: z.number({
     required_error: 'Please select a responsible',
   }),
   street: z.string({
     required_error: 'Required field',
   }),
-  streetnumber: z.string({
+  streetnumber: z.number({
     required_error: 'Required field',
   }),
-  box: z.string({
-    required_error: 'Required field',
-  }),
-  zipcode: z.string({
+  box: z.string().optional(),
+  zipcode: z.number({
     required_error: 'Required field',
   }),
   city: z.string({
     required_error: 'Required field',
   }),
+  country: z.string({
+    required_error: 'Required field',
+  }),
 });
 
-export default function SiteForm() {
-  const {
-    data: users = [],
-  } = useSWR<User[]>('users', getAll);
+const EMPTY_SITE = {
+  id: undefined,
+  active: true,
+  name: undefined,
+  box: undefined,
+  city: undefined,
+  country: undefined,
+  street: undefined,
+  streetnumber: undefined,
+  zipcode: undefined,
+  responsible: undefined,
+};
 
-  const responsibles = users.filter((user) => user.role == 'RESPONSIBLE');
+type propsType = {
+  site: typeof EMPTY_SITE | Site | undefined,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number | undefined }>,
+};
+
+export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
+  const navigate = useNavigate();
+
+  const { user } = useContext(UserContext);
+
+  const {
+    data: responsibles = [],
+  } = useSWR<User[]>('users?role=responsible', getAll);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
+      name: site.name,
+      city: site.city,
+      responsible_id: site.responsible?.id,
+      street: site.street,
+      zipcode: site.zipcode,
+      box: site.box ?? undefined,
+      streetnumber: site.streetnumber,
+      country: site.country,
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  if (hasRole(user, 'RESPONSIBLE')) {
+    form.setValue('responsible_id', user?.id ?? 0);
+  }
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    await saveSite({
+      id: site?.id,
+      ...values,
+    }, {
+      throwOnError: false,
+      onSuccess: () => navigate('/sites'),
+    });
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%Name</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <FormField
-          control={form.control}
-          name="responsible"
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <FormLabel>%%Responsible</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
+      <div className="bg-white p-6 rounded-lg shadow-md lg:w-[70%]">
+        <div className="mb-6">
+          <h2 className="text-1xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+        </div>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="flex gap-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem className="w-1/2">
+                  <FormLabel>%%Name*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
-                    <Button
-                      variant="outline"
-                      role="combobox"
-                      className={cn(
-                        'w-[200px] justify-between',
-                        !field.value && 'text-muted-foreground',
-                      )}
-                    >
-                      {field.value
-                        ? responsibles.find(
-                          (responsible) => responsible.id === field.value,
-                        )?.firstname
-                        : 'Select responsible'}
-                      <ChevronsUpDown className="opacity-50" />
-                    </Button>
+                    <Input {...field} />
                   </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-[200px] p-0">
-                  <Command>
-                    <CommandInput
-                      placeholder="Search User..."
-                      className="h-9"
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+            <FormField
+              control={form.control}
+              name="responsible_id"
+              render={({ field }) => (
+                <FormItem className="flex flex-col w-1/2">
+                  <FormLabel>%%Responsible*<span className="text-red-500">*</span></FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="outline"
+                          role="combobox"
+                          className={cn(
+                            'w-full justify-between',
+                            !field.value && 'text-muted-foreground',
+                          )}
+                        >
+                          {field.value
+                            ? responsibles.find(
+                              (responsible) => responsible.id === field.value,
+                            )?.firstname
+                            : 'Select responsible'}
+                          <ChevronsUpDown className="opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-full p-0">
+                      <Command>
+                        <CommandInput
+                          placeholder="Search User..."
+                          className="h-9"
+                        />
+                        <CommandList>
+                          <CommandEmpty>No User found.</CommandEmpty>
+                          <CommandGroup>
+                            {responsibles.map((responsible) => (
+                              <CommandItem
+                                value={responsible.firstname + ' ' + responsible.lastname}
+                                key={responsible.id}
+                                onSelect={() => {
+                                  console.log(responsible.id);
+                                  form.setValue('responsible_id', responsible.id);
+                                }}
+                              >
+                                {responsible.firstname + ' ' + responsible.lastname}
+                                <Check
+                                  className={cn(
+                                    'ml-auto',
+                                    responsible.id === field.value
+                                      ? 'opacity-100'
+                                      : 'opacity-0',
+                                  )}
+                                />
+                              </CommandItem>
+                            ))}
+                          </CommandGroup>
+                        </CommandList>
+                      </Command>
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )} />
+          </div>
+          <div className="flex gap-4 mt-4">
+            <FormField
+              control={form.control}
+              name="street"
+              render={({ field }) => (
+                <FormItem className="w-1/2">
+                  <FormLabel>%%Street*<span className="text-red-500">*</span></FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+            <FormField
+              control={form.control}
+              name="streetnumber"
+              render={({ field }) => (
+                <FormItem className="w-1/4">
+                  <FormLabel>%%Nr*<span className="text-red-500">*</span></FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      {...field}
+                      onChange={(event) => field.onChange(+event.target.value)}
                     />
-                    <CommandList>
-                      <CommandEmpty>No User found.</CommandEmpty>
-                      <CommandGroup>
-                        {responsibles.map((responsible) => (
-                          <CommandItem
-                            value={responsible.firstname + ' ' + responsible.lastname}
-                            key={responsible.id}
-                            onSelect={() => {
-                              form.setValue('responsible', responsible.id);
-                            }}
-                          >
-                            {responsible.firstname + ' ' + responsible.lastname}
-                            <Check
-                              className={cn(
-                                'ml-auto',
-                                responsible.id === field.value
-                                  ? 'opacity-100'
-                                  : 'opacity-0',
-                              )}
-                            />
-                          </CommandItem>
-                        ))}
-                      </CommandGroup>
-                    </CommandList>
-                  </Command>
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )} />
-        <FormField
-          control={form.control}
-          name="street"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%Street</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <FormField
-          control={form.control}
-          name="streetnumber"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%Nr</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <FormField
-          control={form.control}
-          name="box"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%Box</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <FormField
-          control={form.control}
-          name="zipcode"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%Zipcode</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <FormField
-          control={form.control}
-          name="city"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>%%City</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        ></FormField>
-        <Button type="submit">Submit</Button>
-      </form>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+            <FormField
+              control={form.control}
+              name="box"
+              render={({ field }) => (
+                <FormItem className="w-1/4">
+                  <FormLabel>%%Box</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+          </div>
+          <div className="flex gap-4 mt-4">
+            <FormField
+              control={form.control}
+              name="zipcode"
+              render={({ field }) => (
+                <FormItem className="w-1/5">
+                  <FormLabel>%%Zipcode*<span className="text-red-500">*</span></FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      {...field}
+                      onChange={(event) => field.onChange(+event.target.value)}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+            <FormField
+              control={form.control}
+              name="city"
+              render={({ field }) => (
+                <FormItem className="w-1/4">
+                  <FormLabel>%%City*<span className="text-red-500">*</span></FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+            <FormField
+              control={form.control}
+              name="country"
+              render={({ field }) => (
+                <FormItem className="w-1/4">
+                  <FormLabel>%%Country*<span className="text-red-500">*</span></FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
+          </div>
+          <div className="flex justify-end mt-10">
+            <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
+              <Link to={'/sites'}>Cancel</Link>
+            </Button>
+            <Button
+              type="submit"
+              className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
+            >
+              Submit
+            </Button>
+          </div>
+        </form>
+      </div>
     </Form>
   );
 }
