@@ -25,7 +25,7 @@ export const columns: ColumnDef<Machine>[] = [
     },
   },
   {
-    accessorFn: (row) => row.site.name,
+    accessorFn: (row) => row.site?.name,
     header: '%%locatie',
   },
   {
