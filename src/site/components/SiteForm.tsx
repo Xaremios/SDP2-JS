@@ -210,7 +210,11 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Nr</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input
+                  type="number"
+                  {...field}
+                  onChange={(event) => field.onChange(+event.target.value)}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -236,7 +240,11 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
             <FormItem>
               <FormLabel>%%Zipcode</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input
+                  type="number"
+                  {...field}
+                  onChange={(event) => field.onChange(+event.target.value)}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
