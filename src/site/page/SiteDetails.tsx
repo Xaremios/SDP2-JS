@@ -34,14 +34,14 @@ export default function SiteDetails() {
   const allMachinesRunning = MACHINE_DATA.every((machine) => machine.status === machineStatus.RUNNING);
 
   return (
-    <div className="container w-auto">
+    <div className="container w-auto fullheight">
       <AsyncData 
         loading={isLoadingSites} 
         error={errorSites}
       >
-        <div className="flex flex-col lg:flex-row">
+        <div className="flex flex-col lg:flex-row h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-full lg:min-w-1/3 bg-white p-6 lg:p-10 text-left">
+          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white p-6 lg:p-10 text-left">
             <button
               onClick={() => window.history.back()}
               className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
@@ -91,7 +91,7 @@ export default function SiteDetails() {
           </div>
 
           {/* Main content - table */}
-          <div className="w-fit bg-gray-50 p-6 lg:p-10 ">
+          <div className="w-full bg-gray-50 p-6 lg:p-10 h-auto">
             <DataTable 
               columns={columns} 
               data={MACHINE_DATA}
