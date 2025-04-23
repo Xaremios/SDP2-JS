@@ -14,7 +14,7 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command';
-import { cn } from '@/lib/utils';
+import { cn, hasRole } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -34,6 +34,8 @@ import { useNavigate } from 'react-router';
 import { TriggerWithArgs } from 'swr/mutation';
 import { Site } from '@/types/site';
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { UserContext } from '@/contexts/Auth.context';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -61,7 +63,7 @@ const formSchema = z.object({
 });
 
 const EMPTY_SITE = {
-  id: -1,
+  id: undefined,
   active: true,
   name: undefined,
   box: undefined,
@@ -75,17 +77,17 @@ const EMPTY_SITE = {
 
 type propsType = {
   site: typeof EMPTY_SITE | Site | undefined,
-  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number }>,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number | undefined }>,
 };
 
 export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
   const navigate = useNavigate();
 
-  const {
-    data: users = [],
-  } = useSWR<User[]>('users', getAll);
+  const { user } = useContext(UserContext);
 
-  const responsibles = users.filter((user) => user.role == 'RESPONSIBLE');
+  const {
+    data: responsibles = [],
+  } = useSWR<User[]>('users?role=responsible', getAll);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -101,13 +103,17 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
     },
   });
 
+  if (hasRole(user, 'RESPONSIBLE')) {
+    form.setValue('responsible_id', user?.id ?? 0);
+  }
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     await saveSite({
       id: site?.id,
       ...values,
     }, {
       throwOnError: false,
-      onSuccess: () => navigate('/transactions'),
+      onSuccess: () => navigate('/sites'),
     });
   }
 
@@ -124,7 +130,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="name"
               render={({ field }) => (
                 <FormItem className="w-1/2">
-                  <FormLabel>%%Name<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Name*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -137,7 +143,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="responsible_id"
               render={({ field }) => (
                 <FormItem className="flex flex-col w-1/2">
-                  <FormLabel>%%Responsible<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Responsible*<span className="text-red-500">*</span></FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -202,7 +208,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="street"
               render={({ field }) => (
                 <FormItem className="w-1/2">
-                  <FormLabel>%%Street<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Street*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -215,9 +221,13 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="streetnumber"
               render={({ field }) => (
                 <FormItem className="w-1/4">
-                  <FormLabel>%%Nr<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Nr*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input
+                      type="number"
+                      {...field}
+                      onChange={(event) => field.onChange(+event.target.value)}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -243,9 +253,13 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="zipcode"
               render={({ field }) => (
                 <FormItem className="w-1/5">
-                  <FormLabel>%%Zipcode<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Zipcode*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input
+                      type="number"
+                      {...field}
+                      onChange={(event) => field.onChange(+event.target.value)}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -256,7 +270,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="city"
               render={({ field }) => (
                 <FormItem className="w-1/4">
-                  <FormLabel>%%City<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%City*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -269,7 +283,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="country"
               render={({ field }) => (
                 <FormItem className="w-1/4">
-                  <FormLabel>%%Country<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Country*<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>

@@ -15,7 +15,7 @@ export default function AddOrEditSite() {
     isLoading: siteLoading,
   } = useSWR<Site>(id ? `sites/${id}` : null, getById);
 
-  const { trigger: saveSite } = useSWRMutation(
+  const { trigger: saveSite, error: saveError } = useSWRMutation(
     'sites',
     save,
   );
@@ -31,8 +31,8 @@ export default function AddOrEditSite() {
             backgroundPosition: 'right center',
             backgroundRepeat: 'no-repeat',
           }}>
-  
-          <h1 className="text-3xl font-bold text-left mb-7">Add Site</h1>
+          {id ? <><h1 className="text-3xl font-bold text-left mb-7">Edit site</h1><h2>{site?.name}</h2></> :
+           <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1><h2>Vul onderstaande gegevens in</h2></>}
           <AsyncData error={siteError} loading={siteLoading}>
             <SiteForm
               site={site}

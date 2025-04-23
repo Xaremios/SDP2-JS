@@ -1,5 +1,5 @@
 export enum productionStatus {
-  HEALTHY = 'healthy',
-  NEEDS_MAINTENANCE = 'needsMaintenance',
-  FAILING = 'failing',
+  HEALTHY = 'HEALTHY',
+  NEEDS_MAINTENANCE = 'NEEDS_MAINTENANCE',
+  FAILING = 'FAILING',
 };
