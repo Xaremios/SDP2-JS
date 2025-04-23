@@ -6,6 +6,9 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import {LoginPage} from '@/login/page/LoginPage.tsx';
 import {Layout} from '@/Layout.tsx';
 import PrivateRoute from '@/components/PrivateRoute.tsx';
+import SitesOverview from '@/site/page/SitesOverview.tsx';
+import AddOrEditSite from './site/page/AddOrEditSite.tsx';
+import React from 'react';
 
 const router = createBrowserRouter([
   {
@@ -23,6 +26,34 @@ const router = createBrowserRouter([
       {
         path: '/login',
         element: <LoginPage />,
+      },
+      {
+        path: '/sites',
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <SitesOverview />,
+          },
+          {
+            path: 'new',
+            element: <AddOrEditSite />,
+          },
+          {
+            path: ':id',
+            element: <PrivateRoute />,
+            children: [
+              {
+                index: true,
+                element: <App />,
+              },
+              {
+                path: 'edit',
+                element: <AddOrEditSite />,
+              },
+            ],
+          },
+        ],
       },
     ],
   },

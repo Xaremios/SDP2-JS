@@ -36,7 +36,7 @@ export function SignInForm() {
     const loggedIn = await login(values.email, values.password);
 
     if (loggedIn) {
-      navigate('/', { replace: true }); // Use replace: true to prevent going back to login page
+      navigate('/sites', { replace: true }); // Use replace: true to prevent going back to login page
     } else {
       // Error state is handled by the context error state and displayed below
     }
