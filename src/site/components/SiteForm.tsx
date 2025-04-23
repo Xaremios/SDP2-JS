@@ -107,7 +107,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
       ...values,
     }, {
       throwOnError: false,
-      onSuccess: () => navigate('/transactions'),
+      onSuccess: () => navigate('/sites'),
     });
   }
 
