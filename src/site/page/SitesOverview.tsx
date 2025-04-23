@@ -22,7 +22,9 @@ export default function SitesOverview() {
   return (
     <div className="container mx-auto py-10">
       <h1>%%Overzicht sites</h1>
-      {hasRole(user, 'MANAGER') && (<Button><Link to={'/sites/new'}>Add site</Link></Button>)}
+      {(hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR')) && (
+        <Button><Link to={'/sites/new'}>Add site</Link></Button>
+      )}
       <AsyncData error={sitesError} loading={sitesLoading}>
         <DataTable columns={columns} data={sites} />
       </AsyncData>

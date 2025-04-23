@@ -61,7 +61,7 @@ const formSchema = z.object({
 });
 
 const EMPTY_SITE = {
-  id: -1,
+  id: undefined,
   active: true,
   name: undefined,
   box: undefined,
@@ -75,7 +75,7 @@ const EMPTY_SITE = {
 
 type propsType = {
   site: typeof EMPTY_SITE | Site | undefined,
-  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number }>,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number | undefined }>,
 };
 
 export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {

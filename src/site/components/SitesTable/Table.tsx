@@ -36,7 +36,7 @@ export function DataTable<TData, TValue>({
   const { user } = React.useContext(UserContext);
 
   const columnVisibility = React.useMemo(() => ({
-    edit: hasRole(user, 'MANAGER'),
+    edit: hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR'),
   }), [user]);
 
   const table = useReactTable({
