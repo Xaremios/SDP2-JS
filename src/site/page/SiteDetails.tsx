@@ -51,7 +51,7 @@ export default function SiteDetails() {
               <h2 className="text-3xl font-bold">{site?.name}</h2>
               <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
                 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
-              <Link data-cy="edit-site-button to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
+              <Link data-cy="edit-site-button" to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
                 <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
                   <FilePenIcon />
                 </Button>
