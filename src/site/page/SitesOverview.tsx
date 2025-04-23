@@ -10,7 +10,6 @@ export default function SitesOverview() {
   } = useSWR<Site[]>('sites', getAll);
 
   return (
-    
     <div className="container w-auto fullheight">
       <div className="h-lvh w-lvw p-6 lg:p-18 bg-gray-50">
         <DataTable columns={columns} data={sites} />

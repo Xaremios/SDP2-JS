@@ -22,13 +22,25 @@ export default function AddOrEditSite() {
 
   return (
     <>
-      <h1>Add Site</h1>
-      <AsyncData error={siteError} loading={siteLoading}>
-        <SiteForm
-          site={site}
-          saveSite={saveSite}
-        />
-      </AsyncData>
+      <div className="container w-auto fullheight">
+        <div 
+          className="relative h-lvh w-lvw p-6 lg:p-18 bg-gray-50"
+          style={{
+            backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
+            backgroundSize: '50% 100%',
+            backgroundPosition: 'right center',
+            backgroundRepeat: 'no-repeat',
+          }}>
+  
+          <h1 className="text-3xl font-bold text-left mb-7">Add Site</h1>
+          <AsyncData error={siteError} loading={siteLoading}>
+            <SiteForm
+              site={site}
+              saveSite={saveSite}
+            />
+          </AsyncData>
+        </div>
+      </div>
     </>
-  );
+  );  
 }

@@ -73,7 +73,7 @@ export function DataTable<TData extends HasId, TValue>({
         <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
           <h1 className="text-3xl font-bold">%%Overzicht sites</h1>
           <Link to="/sites/new">
-            <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700">
+            <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">      
               <PlusIcon></PlusIcon>
             </Button>
           </Link>
