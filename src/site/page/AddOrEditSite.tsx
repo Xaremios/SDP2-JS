@@ -32,8 +32,8 @@ export default function AddOrEditSite() {
             backgroundRepeat: 'no-repeat',
           }}>
           {id ? <><h1 className="text-3xl font-bold text-left mb-7">Edit site</h1><h2>{site?.name}</h2></> :
-           <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1><h2>Vul onderstaande gegevens in</h2></>}
-          <AsyncData error={siteError} loading={siteLoading}>
+            <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1><h2>Vul onderstaande gegevens in</h2></>}
+          <AsyncData error={siteError || saveError} loading={siteLoading}>
             <SiteForm
               site={site}
               saveSite={saveSite}
