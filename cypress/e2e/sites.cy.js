@@ -85,8 +85,6 @@ describe('Sites list', () => {
     cy.get('table tbody tr').should('have.length', 1);
   });
 
-  /* NOT IMPLEMENTED YET!!!!
-  ==========================
   it('should show a loading indicator for a very slow response', () => {
     cy.intercept(
       'GET',
@@ -103,10 +101,7 @@ describe('Sites list', () => {
     cy.wait('@slowResponse');
     cy.get('[data-cy=loader]').should('not.exist');
   });
-  */
-
-  /* NOT IMPLEMENTED YET!!!!
-  ==========================
+  
   it('should show an error if the API call fails', () => {
     cy.intercept(
       'GET',
@@ -120,5 +115,5 @@ describe('Sites list', () => {
     );
     cy.visit('http://localhost:5173/sites');
     cy.get('[data-cy=axios_error_message').should('exist');
-  });*/
+  });
 })
