@@ -17,6 +17,8 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { DataTableHeader } from '../GeneralTable/TableHeader';
 import { EmptyState } from '../GeneralTable/EmptyState';
+import { UserContext } from '@/contexts/Auth.context';
+import { hasRole } from '@/lib/utils';
 
 import { useNavigate } from 'react-router-dom';
 import * as React from 'react';
@@ -39,6 +41,12 @@ export function DataTable<TData extends HasId, TValue>({
     { id: 'active', value: true },
   ]);
 
+  const { user } = React.useContext(UserContext);
+
+  const columnVisibility = React.useMemo(() => ({
+    edit: hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR') || hasRole(user, 'RESPONSIBLE'),
+  }), [user]);
+
   const table = useReactTable({
     data,
     columns,
@@ -48,6 +56,9 @@ export function DataTable<TData extends HasId, TValue>({
     globalFilterFn: 'includesString',
     state: {
       columnFilters,
+    },
+    initialState: {
+      columnVisibility,
     },
   });
 
@@ -87,6 +98,7 @@ export function DataTable<TData extends HasId, TValue>({
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.original.id}
+                  className='group hover:bg-muted'
                   data-state={row.getIsSelected() && 'selected'}
                   onClick={(e) => {
                     navigate('/sites/' + row.original.id);

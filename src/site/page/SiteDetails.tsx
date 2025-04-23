@@ -8,9 +8,8 @@ import { FilePenIcon } from 'lucide-react';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById } from '@/api';
-import MACHINE_DATA from '../../api/mock_data.ts';
-/*import { Machine } from '@/types/machine';*/
+import { getById, getAll } from '@/api';
+import { Machine } from '@/types/machine';
 
 export default function SiteDetails() {
 
@@ -23,21 +22,21 @@ export default function SiteDetails() {
     error: errorSites, 
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
-  /*
   const {
     data: machines = [],
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<Machine[]>('machines', getAll);
-  const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
+  } = useSWR<Machine[]>(`/machines/sites/${id}`, getAll);
 
-  const allMachinesRunning = MACHINE_DATA.every((machine) => machine.status === machineStatus.RUNNING);
+  /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
+
+  const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
 
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
-        loading={isLoadingSites} 
-        error={errorSites}
+        loading={isLoadingSites || isLoadingMachines}
+        error={errorSites || errorMachines}
       >
         <div className="flex flex-col lg:flex-row h-lvh w-lvw">
           {/* Sidebar */}
@@ -94,7 +93,7 @@ export default function SiteDetails() {
           <div className="w-full bg-gray-50 p-6 lg:p-10 h-auto">
             <DataTable 
               columns={columns} 
-              data={MACHINE_DATA}
+              data={machines}
               /*saveMachine={saveMachine}*/ />
           </div>
         </div>
