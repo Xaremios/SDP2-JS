@@ -22,7 +22,7 @@ export default function AddOrEditSite() {
 
   return (
     <>
-      <h1>Add Site</h1>
+      {id ? <><h1>Edit site</h1><h2>{site?.name}</h2></> : <><h1>Add site</h1><h2>Vul onderstaande gegevens in</h2></>}
       <AsyncData error={siteError} loading={siteLoading}>
         <SiteForm
           site={site}

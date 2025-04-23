@@ -3,6 +3,9 @@ import {useNavigate, useLocation} from 'react-router-dom';
 import {SignInForm} from '@/login/components/SignInForm.tsx';
 import {useAuth} from '@/contexts/auth.ts';
 import {BounceLoader} from 'react-spinners';
+import DelawareLogo from '../../assets/images/Delaware.svg';
+import LoginSplash from '../../assets/images/LoginSplash.png';
+import { Greeting } from '../components/Greeting';
 
 export function LoginPage() {
   const {isAuthed, ready} = useAuth();
@@ -28,7 +31,7 @@ export function LoginPage() {
 
       navigate(redirectTo, {replace: true});
     }
-  }, [ready, isAuthed, navigate, location.search]);
+  }, [ready, isAuthed, navigate, location.search, location.pathname]);
 
   // While checking auth status, show loading OR if logged in, the useEffect above will trigger navigation
   // and in the meanwhile show loading
@@ -40,16 +43,31 @@ export function LoginPage() {
   return (
     <>
       <title>%%Login</title>
-      <div className="container mx-auto p-4 flex justify-center items-center min-h-screen">
-        <div className="w-full max-w-md">
-          <h1 className="text-2xl font-bold mb-6 text-center">%%Sign In</h1>
-          {showExpiredMessage && (
-            <div data-cy='expired_label_error'
-              className="mb-4 p-3 bg-yellow-100 text-yellow-800 border border-yellow-300 rounded text-center">
-              %%Your session has expired. Please log in again.
-            </div>
-          )}
-          <SignInForm/>
+      <div className="flex min-h-screen">
+        <div
+          className="hidden md:block md:w-1/2 bg-cover bg-center relative overflow-hidden"
+          style={{ backgroundImage: `url(${LoginSplash})` }}
+        >
+        </div>
+
+        <div className="w-full md:w-1/2 flex flex-col items-center justify-center p-8 md:p-16 bg-white">
+          <div className="w-full max-w-sm mb-10 flex justify-end">
+            <img src={DelawareLogo} alt="Delaware Logo" className="h-8" />
+          </div>
+
+          <div className="w-full max-w-sm">
+            <p className="text-gray-500 text-m mb-1 text-left">%%Enter your details</p>
+            <h1 className="text-3xl font-bold mb-8 text-left">
+              <Greeting/>
+            </h1>
+            {showExpiredMessage && (
+              <div data-cy='expired_label_error'
+                className="mb-4 p-3 bg-yellow-100 text-yellow-800 border border-yellow-300 rounded text-center">
+                %%Your session has expired. Please log in again.
+              </div>
+            )}
+            <SignInForm/>
+          </div>
         </div>
       </div>
     </>
