@@ -44,7 +44,9 @@ export function DataTable<TData extends HasId, TValue>({
   data,
 }: DataTableProps<TData, TValue>) {
 
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([
+    { id: 'active', value: true },
+  ]);
 
   const table = useReactTable({
     data,

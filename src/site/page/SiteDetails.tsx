@@ -6,7 +6,7 @@ import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { FilePenIcon } from 'lucide-react';
 
-import AsyncData from '../components/AsyncData.tsx';
+import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
 import { getById } from '@/api';
 import MACHINE_DATA from '../../api/mock_data.ts';
