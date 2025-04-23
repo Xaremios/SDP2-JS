@@ -3,7 +3,6 @@ import { ColumnDef } from '@tanstack/react-table';
 import { Button } from '@/components/ui/button';
 import { FilePenIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 export const columns: ColumnDef<Site>[] = [
   {
     accessorKey: 'name',

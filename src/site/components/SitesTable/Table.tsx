@@ -19,6 +19,8 @@ import { useNavigate } from 'react-router-dom';
 import * as React from 'react';
 
 import { Input } from '@/components/ui/input';
+import { UserContext } from '@/contexts/Auth.context';
+import { hasRole } from '@/lib/utils';
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
@@ -30,6 +32,13 @@ export function DataTable<TData, TValue>({
   data,
 }: DataTableProps<TData, TValue>) {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+
+  const { user } = React.useContext(UserContext);
+
+  const columnVisibility = React.useMemo(() => ({
+    edit: hasRole(user, 'MANAGER'),
+  }), [user]);
+
   const table = useReactTable({
     data,
     columns,
@@ -39,6 +48,9 @@ export function DataTable<TData, TValue>({
     globalFilterFn: 'includesString',
     state: {
       columnFilters,
+    },
+    initialState: {
+      columnVisibility,
     },
   });
   const navigate = useNavigate();
