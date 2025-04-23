@@ -67,7 +67,7 @@ export default function SiteDetails() {
 
             <div className="w-full h-80 bg-gray-300 flex items-center justify-center text-gray-500">
               <img
-                src="../../../vite.svg" // Vervang dit met de juiste afbeelding URL
+                src="../../../src/assets/images/site-placeholder.jpg"
                 alt="Description of image"
                 className="w-full h-full object-cover"
               />
