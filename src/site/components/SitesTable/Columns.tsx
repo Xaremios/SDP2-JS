@@ -8,7 +8,11 @@ export const columns: ColumnDef<Site>[] = [
   {
     accessorKey: 'name',
     header: '%%name',
-  },
+    cell: ({ getValue }) => {
+      const name = getValue() as string;
+      return <span className="font-bold">{name}</span>;
+    },
+  },   
   {
     accessorFn: (row) => row.street + ' ' + row.streetnumber + ', ' + row.zipcode + ' ' + row.city,
     header: '%%address',
@@ -16,21 +20,46 @@ export const columns: ColumnDef<Site>[] = [
   {
     accessorFn: (row) => row.responsible.firstname + ' ' + row.responsible.lastname,
     header: '%%responsible',
-  },
+    cell: ({ row }) => {
+      const { firstname, lastname } = row.original.responsible;
+      const initials = `${firstname[0] ?? ''}${lastname[0] ?? ''}`.toUpperCase();
+      const fullName = `${firstname} ${lastname}`;
+  
+      return (
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center 
+          justify-center text-sm bg-red-700">
+            {initials}
+          </div>
+          <span>{fullName}</span>
+        </div>
+      );
+    },
+  },  
   {
     id: 'edit',
     cell: ({ row }) => {
       const site = row.original;
-
+  
       return (
-        <Button variant='outline' size='icon'>
-          <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
-            <FilePenIcon />
-          </Link>
-        </Button>
+        <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={`
+              opacity-0 group-hover:opacity-100 transition-opacity
+              cursor-pointer w-10 h-10 
+              bg-transparent hover:bg-blue-100 
+              text-blue-600 hover:text-blue-700
+              flex items-center justify-center
+            `}
+          >
+            <FilePenIcon className="w-10 h-10" />
+          </Button>
+        </Link>
       );
     },
-  },
+  },  
   {
     id: 'active',
     accessorFn: (row) => row.active,
