@@ -36,7 +36,7 @@ export function DataTable<TData, TValue>({
   const { user } = React.useContext(UserContext);
 
   const columnVisibility = React.useMemo(() => ({
-    edit: hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR'),
+    edit: hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR') || hasRole(user, 'RESPONSIBLE'),
   }), [user]);
 
   const table = useReactTable({
@@ -64,6 +64,9 @@ export function DataTable<TData, TValue>({
         />
       </div>
       <div className="rounded-md border">
+        <div>
+          %%Sites
+        </div>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -87,6 +90,7 @@ export function DataTable<TData, TValue>({
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
+                  className='group hover:bg-muted'
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
                   onClick={(e) => {
