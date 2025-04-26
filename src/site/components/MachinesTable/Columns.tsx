@@ -1,8 +1,8 @@
 import { Machine } from '@/types/machine';
 import { ColumnDef } from '@tanstack/react-table';
-import { Switch } from '@/components/ui/switch';
 import { machineStatus } from '../../../utils/machineStatus';
 import { productionStatus } from '@/utils/productionStatus';
+import { CirclePlay , CirclePause } from 'lucide-react';
 
 export const columns: ColumnDef<Machine>[] = [
   {
@@ -87,18 +87,28 @@ export const columns: ColumnDef<Machine>[] = [
         if (saveMachine) saveMachine(machine.id, newStatus);
       };*/
 
+      const isRunning = machine.status === machineStatus.RUNNING;
+
       return (
-        <div className='flex items-center justify-center'>
-          <Switch
-            checked={machine.status === machineStatus.RUNNING}
-            /*onCheckedChange={handleToggle}*/
+        <div className="flex items-center justify-center">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              // handleToggle();
+            }}
             className={`
-              block lg:hidden lg:group-hover:block 
-              data-[state=checked]:bg-green-500 bg-gray-300 
+              block lg:hidden lg:group-hover:block
               transition-colors cursor-pointer
+              w-10 h-10 rounded-full
+              flex items-center justify-center
             `}
-            onClick={(e) => e.stopPropagation()}
-          />
+          >
+            {isRunning ? (
+              <CirclePause />
+            ) : (
+              <CirclePlay />
+            )}
+          </button>
         </div>
       );
     },
