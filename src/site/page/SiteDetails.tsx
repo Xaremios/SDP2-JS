@@ -38,10 +38,17 @@ export default function SiteDetails() {
         loading={isLoadingSites || isLoadingMachines}
         error={errorSites || errorMachines}
       >
-        <div className="flex flex-col lg:flex-row lg:h-lvh w-lvw">
+        <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
           <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
-
+            <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300 
+              flex items-center justify-center text-gray-500">
+              <img
+                src="../../../src/assets/images/site-placeholder.jpg"
+                alt="Description of image"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
               <button
                 onClick={() => window.history.back()}
@@ -66,36 +73,28 @@ export default function SiteDetails() {
                 </p>
               </div>
             </div>
-
-            <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300 
-              flex items-center justify-center text-gray-500">
-              <img
-                src="../../../src/assets/images/site-placeholder.jpg"
-                alt="Description of image"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="order-3 lg:order-3 p-10 lg:p-0">
-              <h3 className="text-sm text-gray-700 lg:pt-8 font-normal">%%Verantwoordelijke:</h3>
-              <div className="flex items-center space-x-2 bg-gray-100 lg:bg-transparent p-4 py-3 lg:p-0 mt-4 lg:mt-0 
-                rounded-xl lg:rounded-none">
-                <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
+            <div className="order-3 lg:order-3 p-10 lg:p-0 flex flex-col md:flex-row lg:flex-col">
+              <div className="md:mr-auto lg:mr-0">
+                <h3 className="text-sm text-gray-700 lg:pt-8 font-normal">%%Verantwoordelijke:</h3>
+                <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
+                rounded-xl md:rounded-none">
+                  <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
                   justify-center text-sm font-medium p-5 my-2 mr-3">
-                  {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
+                    {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
+                  </div>
+                  <p className="text-sm font-bold text-gray-600">
+                    {site?.responsible?.firstname} {site?.responsible?.lastname}
+                  </p>
                 </div>
-                <p className="text-sm font-bold text-gray-600">
-                  {site?.responsible?.firstname} {site?.responsible?.lastname}
-                </p>
               </div>
-              <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full lg:w-1/2">
+              <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
                 %%Onderhouden raadplegen
               </Button>
             </div>
           </div>
 
           {/* Main content - table */}
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-auto lg:pb-10 pb-30">
+          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
             <DataTable 
               columns={columns} 
               data={machines}
