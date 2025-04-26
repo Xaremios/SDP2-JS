@@ -95,7 +95,7 @@ export default function SiteDetails() {
           </div>
 
           {/* Main content - table */}
-          <div className="w-full overflow-x-auto bg-gray-50 p-6 lg:p-10 h-auto">
+          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-auto lg:pb-10 pb-30">
             <DataTable 
               columns={columns} 
               data={machines}
