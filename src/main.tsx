@@ -9,6 +9,7 @@ import PrivateRoute from '@/components/PrivateRoute.tsx';
 import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
+import React from 'react';
 
 const router = createBrowserRouter([
   {
@@ -77,6 +78,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <RouterProvider router={router}/>
   </StrictMode>,
 );

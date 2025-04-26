@@ -1,7 +1,7 @@
 export enum machineStatus {
-  RUNNING = 'running',
-  STOPPED_AUTO = 'stoppedAuto',
-  STOPPED_MANUAL = 'stoppedManual',
-  STARTABLE = 'startable',
-  IN_MAINTENANCE = 'inMaintenance',
+  RUNNING = 'RUNNING',
+  STOPPED_AUTO = 'STOPPED_AUTO',
+  STOPPED_MANUAL = 'STOPPED_MANUAL',
+  STARTABLE = 'STARTABLE',
+  IN_MAINTENANCE = 'IN_MAINTENANCE',
 }

@@ -3,13 +3,15 @@ import { ColumnDef } from '@tanstack/react-table';
 import { Button } from '@/components/ui/button';
 import { FilePenIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 export const columns: ColumnDef<Site>[] = [
   {
     accessorKey: 'name',
     header: '%%name',
-    cell: (info) => <span data-cy="site_name">{info.getValue() as string}</span>,
-  },
+    cell: ({ getValue }) => {
+      const name = getValue() as string;
+      return <span className="font-bold" data-cy="site_name">{name}</span>;
+    },
+  },   
   {
     accessorFn: (row) => row.street + ' ' + row.streetnumber + ', ' + row.zipcode + ' ' + row.city,
     header: '%%address',
@@ -17,25 +19,47 @@ export const columns: ColumnDef<Site>[] = [
   {
     accessorFn: (row) => row.responsible.firstname + ' ' + row.responsible.lastname,
     header: '%%responsible',
-  },
+    cell: ({ row }) => {
+      const { firstname, lastname } = row.original.responsible;
+      const initials = `${firstname[0] ?? ''}${lastname[0] ?? ''}`.toUpperCase();
+      const fullName = `${firstname} ${lastname}`;
+  
+      return (
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center 
+          justify-center text-sm bg-red-700">
+            {initials}
+          </div>
+          <span>{fullName}</span>
+        </div>
+      );
+    },
+  },  
   {
     id: 'edit',
     cell: ({ row }) => {
       const site = row.original;
-
-      return (
-        <Button 
-          variant='outline' 
-          size='icon'
-          data-cy='site_edit_btn'
-        >
-          <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
-            <FilePenIcon />
-          </Link>
-        </Button>
+  
+      return (        
+        <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={`
+              opacity-0 group-hover:opacity-100 transition-opacity
+              cursor-pointer w-10 h-10 
+              bg-transparent hover:bg-blue-100 
+              text-blue-600 hover:text-blue-700
+              flex items-center justify-center
+            `}
+            data-cy='site_edit_btn'
+          >
+            <FilePenIcon className="w-10 h-10"/>
+          </Button>
+        </Link>
       );
     },
-  },
+  },  
   {
     id: 'active',
     accessorFn: (row) => row.active,

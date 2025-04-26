@@ -11,7 +11,7 @@ export function DataTableHeader<TData>({ headerGroups }: TableHeaderProps<TData>
       {headerGroups.map((headerGroup) => (
         <TableRow key={headerGroup.id}>
           {headerGroup.headers.map((header) => (
-            <TableHead key={header.id}>
+            <TableHead className="pl-8 uppercase text-xs text-gray-400" key={header.id}>
               {header.isPlaceholder
                 ? null
                 : flexRender(
