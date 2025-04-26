@@ -83,11 +83,14 @@ export function DataTable<TData extends HasId, TValue>({
       <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
         <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
           <h1 className="text-3xl font-bold">%%Overzicht sites</h1>
-          <Link to="/sites/new">
-            <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">      
-              <PlusIcon></PlusIcon>
-            </Button>
-          </Link>
+          {(hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR') || hasRole(user, 'RESPONSIBLE')) && (
+            <Link to="/sites/new">
+              <Button data-cy="site_add_btn" 
+                className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">      
+                <PlusIcon></PlusIcon>
+              </Button>
+            </Link>
+          )}
         </div>
         <div className="flex items-center justify-center lg:justify-end gap-4 mt-8 lg:mt-0 w-full">
           <div className="flex items-center space-x-2">

@@ -178,6 +178,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                               <CommandItem
                                 value={responsible.firstname + ' ' + responsible.lastname}
                                 key={responsible.id}
+                                data-cy="responsible_option"
                                 onSelect={() => {
                                   console.log(responsible.id);
                                   form.setValue('responsible_id', responsible.id);

@@ -2,9 +2,9 @@ describe('Add or edit site', () => {
 
   beforeEach(() => {
     cy.login('admin@example.com', 'kaas');
+    cy.visit('http://localhost:5173/sites');
     cy.url().should('include', '/sites'); 
     cy.get('h1').should('exist');
-    cy.visit('http://localhost:5173/sites');
   });
 
   it('should go back', () => {
@@ -20,6 +20,7 @@ describe('Add or edit site', () => {
     // CORRECT
     cy.get('[data-cy=responsible_combobox]').click();
     cy.get('[data-cy=responsible_option]').eq(0).click();
+    cy.get('body').click(0, 0);
     cy.get('[data-cy=street_input]').type('Main Street');
     cy.get('[data-cy=streetnumber_input]').type('123');
     cy.get('[data-cy=box_input]').type('A');
@@ -36,6 +37,7 @@ describe('Add or edit site', () => {
   it('should show error when no responsible is selected', () => {
     cy.get('[data-cy=site_add_btn]').eq(0).click();
     cy.get('[data-cy=responsible_combobox]').click();
+    cy.get('body').click(0, 0);
 
     // CORRECT
     cy.get('[data-cy=name_input]').type('new name');
@@ -60,6 +62,7 @@ describe('Add or edit site', () => {
     cy.get('[data-cy=name_input]').type('new name');
     cy.get('[data-cy=responsible_combobox]').click();
     cy.get('[data-cy=responsible_option]').eq(0).click();
+    cy.get('body').click(0, 0);
     cy.get('[data-cy=box_input]').type('A');
     cy.get('[data-cy=streetnumber_input]').type('123');
     cy.get('[data-cy=zipcode_input]').type('1000');
@@ -92,6 +95,7 @@ describe('Add or edit site', () => {
     cy.get('[data-cy=name_input]').type('new name');
     cy.get('[data-cy=responsible_combobox]').click();
     cy.get('[data-cy=responsible_option]').eq(0).click();
+    cy.get('body').click(0, 0);
     cy.get('[data-cy=street_input]').type('Main Street');
     cy.get('[data-cy=box_input]').type('A');
     cy.get('[data-cy=city_input]').type('Brussels');
@@ -112,14 +116,13 @@ describe('Add or edit site', () => {
   });
 
   it('should add a site', () => {
-    const mockSiteId = 1;
-
     cy.get('[data-cy=site_add_btn]').eq(0).click();
 
-    cy.get('[data-cy=name_input]').type('new name');
+    cy.get('[data-cy=name_input]').type('abcdefg');
 
     cy.get('[data-cy=responsible_combobox]').click();
     cy.get('[data-cy=responsible_option]').eq(0).click();
+    cy.get('body').click(0, 0);
 
     cy.get('[data-cy=street_input]').type('Main Street');
     cy.get('[data-cy=streetnumber_input]').type('123');
@@ -129,17 +132,14 @@ describe('Add or edit site', () => {
     cy.get('[data-cy=country_input]').type('Belgium');
 
     cy.intercept('POST', '/api/sites', (req) => {
-      req.body = {
-        ...req.body,
-        id: mockSiteId,
-      };
+      const { id, ...rest } = req.body;
+      req.body = { ...rest };
       return req.continue();
     }).as('postSite');
 
     cy.get('[data-cy=confirm_site]').click();
-    cy.wait('@postSite').its('request.body').should('include', { id: mockSiteId });
-
-    cy.get('[data-cy=site_name]').eq(0).contains('new name');
+    cy.wait('@postSite').its('request.body').should('include', { name: 'abcdefg' });
+    cy.get('[data-cy=site_name]').last().contains('abcdefg');
   });
 
   it('should edit a site', () => {
