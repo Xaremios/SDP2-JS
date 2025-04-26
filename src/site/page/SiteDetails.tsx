@@ -38,33 +38,37 @@ export default function SiteDetails() {
         loading={isLoadingSites || isLoadingMachines}
         error={errorSites || errorMachines}
       >
-        <div className="flex flex-col lg:flex-row h-lvh w-lvw">
+        <div className="flex flex-col lg:flex-row lg:h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white p-6 lg:p-10 text-left">
-            <button
-              onClick={() => window.history.back()}
-              className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-            > ← %%Ga terug </button>
+          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
 
-            <div className="flex items-center pb-6">
-              <h2 className="text-3xl font-bold">{site?.name}</h2>
-              <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
+            <div className="order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
+              <button
+                onClick={() => window.history.back()}
+                className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
+              > ← %%Ga terug </button>
+
+              <div className="flex items-center pb-3 lg:pb-6">
+                <h2 className="text-3xl font-bold">{site?.name}</h2>
+                <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
                 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
-              <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
-                <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
-                  <FilePenIcon />
-                </Button>
-              </Link>
+                <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
+                  <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
+                    <FilePenIcon />
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="text-sm text-gray-400 italic lg:pb-8">
+                <p>
+                  {site?.street} {site?.streetnumber}
+                  {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
+                </p>
+              </div>
             </div>
 
-            <div className="text-sm text-gray-400 italic pb-8">
-              <p>
-                {site?.street} {site?.streetnumber}
-                {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
-              </p>
-            </div>
-
-            <div className="w-full h-80 bg-gray-300 flex items-center justify-center text-gray-500">
+            <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300 
+              flex items-center justify-center text-gray-500">
               <img
                 src="../../../src/assets/images/site-placeholder.jpg"
                 alt="Description of image"
@@ -72,9 +76,10 @@ export default function SiteDetails() {
               />
             </div>
 
-            <div>
-              <h3 className="text-sm text-gray-700 pt-8 font-normal">%%Verantwoordelijke:</h3>
-              <div className="flex items-center space-x-2">
+            <div className="order-3 lg:order-3 p-10 lg:p-0">
+              <h3 className="text-sm text-gray-700 lg:pt-8 font-normal">%%Verantwoordelijke:</h3>
+              <div className="flex items-center space-x-2 bg-gray-100 lg:bg-transparent p-4 py-3 lg:p-0 mt-4 lg:mt-0 
+                rounded-xl lg:rounded-none">
                 <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
                   justify-center text-sm font-medium p-5 my-2 mr-3">
                   {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
@@ -83,10 +88,10 @@ export default function SiteDetails() {
                   {site?.responsible?.firstname} {site?.responsible?.lastname}
                 </p>
               </div>
+              <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full lg:w-1/2">
+                %%Onderhouden raadplegen
+              </Button>
             </div>
-            <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8">
-              %%Onderhouden raadplegen
-            </Button>
           </div>
 
           {/* Main content - table */}
