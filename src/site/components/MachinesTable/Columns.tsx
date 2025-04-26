@@ -92,9 +92,11 @@ export const columns: ColumnDef<Machine>[] = [
           <Switch
             checked={machine.status === machineStatus.RUNNING}
             /*onCheckedChange={handleToggle}*/
-            className={
-              'group-hover:block hidden data-[state=checked]:bg-green-500 bg-gray-300 transition-colors cursor-pointer'
-            }
+            className={`
+              block lg:hidden lg:group-hover:block 
+              data-[state=checked]:bg-green-500 bg-gray-300 
+              transition-colors cursor-pointer
+            `}
             onClick={(e) => e.stopPropagation()}
           />
         </div>
