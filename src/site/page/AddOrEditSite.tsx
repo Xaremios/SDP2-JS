@@ -27,7 +27,7 @@ export default function AddOrEditSite() {
           className="relative h-lvh w-lvw p-6 lg:p-18 bg-gray-50"
           style={{
             backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
-            backgroundSize: '50% 100%',
+            backgroundSize: 'contain',
             backgroundPosition: 'right center',
             backgroundRepeat: 'no-repeat',
           }}>
