@@ -75,8 +75,8 @@ export function DataTable<TData extends HasId, TValue>({
   return (
     <>
       {/* Filters */}
-      <div className="flex items-center py-4 space-x-9 flex-col lg:flex-row mb-7">
-        <div className="flex items-center space-x-2">
+      <div className="flex flex-wrap items-center gap-y-4 gap-x-6 py-4 mb-7 w-full">
+        <div className="flex items-center space-x-2 flex-1 xl:flex-0">
           <span className="text-sm">%%Actief: </span>
           <Switch
             checked={!!columnFilters.find((f) => f.id === 'active' && f.value === true)}
@@ -84,7 +84,7 @@ export function DataTable<TData extends HasId, TValue>({
             className="data-[state=checked]:bg-blue-500 bg-gray-300 transition-colors cursor-pointer"
           />
         </div>
-        <div className="relative w-full max-w-sm">
+        <div className="relative w-3xs max-w-sm">
           <Input
             placeholder="Filter"
             onChange={(e) => table.setGlobalFilter(String(e.target.value))}
@@ -93,7 +93,7 @@ export function DataTable<TData extends HasId, TValue>({
           />
           <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 flex-1 xl:flex-0">
           <span className="text-sm">%%Status: </span>
           <select
             value={(columnFilters.find((f) => f.id === 'status')?.value as string) || ''}
@@ -150,7 +150,7 @@ export function DataTable<TData extends HasId, TValue>({
         <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
           %%Machines
         </div>
-        <Table className="mb-4">
+        <Table className="mb-4 overflow-x-auto">
           <DataTableHeader headerGroups={table.getHeaderGroups()} />
           <TableBody>
             {table.getRowModel().rows?.length > 0 ? (
