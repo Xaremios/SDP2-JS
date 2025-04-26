@@ -42,7 +42,7 @@ export const columns: ColumnDef<Machine>[] = [
     },
   },
   {
-    accessorKey: 'name',
+    accessorKey: 'code',
     header: '%%machine',
   },
   {
@@ -69,7 +69,10 @@ export const columns: ColumnDef<Machine>[] = [
     },
   },
   {
-    accessorFn: (row) => row.site?.name,
+    accessorFn: (row) => {
+      console.log(row);
+      return row.Site?.name;
+    },
     header: '%%locatie',
   },
   {
