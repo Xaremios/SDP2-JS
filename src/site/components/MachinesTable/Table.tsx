@@ -82,6 +82,7 @@ export function DataTable<TData extends HasId, TValue>({
             checked={!!columnFilters.find((f) => f.id === 'active' && f.value === true)}
             onCheckedChange={toggleActiveFilter}
             className="data-[state=checked]:bg-blue-500 bg-gray-300 transition-colors cursor-pointer"
+            data-cy="active-switch"
           />
         </div>
         <div className="relative w-full max-w-sm">
@@ -90,6 +91,7 @@ export function DataTable<TData extends HasId, TValue>({
             onChange={(e) => table.setGlobalFilter(String(e.target.value))}
             className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500 
               focus:ring-0 rounded-none pr-10"
+            data-cy="search-input"
           />
           <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
         </div>
@@ -134,6 +136,7 @@ export function DataTable<TData extends HasId, TValue>({
               [&>option]:text-black
               focus:text-black
             `}
+            data-cy="status-filter-select"
           >
             <option value="">%%Alle statussen</option>
             {productionStatusOptions.map((status) => (
@@ -152,7 +155,7 @@ export function DataTable<TData extends HasId, TValue>({
         </div>
         <Table className="mb-4">
           <DataTableHeader headerGroups={table.getHeaderGroups()} />
-          <TableBody>
+          <TableBody data-cy="table-body">
             {table.getRowModel().rows?.length > 0 ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow

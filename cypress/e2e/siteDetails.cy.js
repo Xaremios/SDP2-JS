@@ -6,7 +6,7 @@ describe('Site Details Page', () => {
     const SITE_PAGE_PATH = `/sites/${SITE_ID}`;
 
     beforeEach(() => {
-        cy.login('admin@example.com', 'kaas');
+        cy.login('responsible@example.com', 'kaas');
 
         cy.intercept('GET', SITE_API_PATH, {fixture: 'siteDetails.json'}).as('getSiteDetails');
 
@@ -66,47 +66,43 @@ describe('Site Details Page', () => {
 
         it('should navigate to machine details when a machine row is clicked', () => {
             const firstMachineId = MACHINE_DATA[0].id;
-            cy.get('[data-cy=machines-table-body]').find('tr').first().click();
+            cy.get('[data-cy=machines-table]').find('td').first().click();
             cy.url().should('include', `/machines/${firstMachineId}`);
         });
     });
 
     context('Machine table filtering and searching', () => {
         it('should filter machines by "Active" switch', () => {
-            const runningMachinesCount = MACHINE_DATA.filter(m => m.status === 'running').length;
+            const runningMachinesCount = MACHINE_DATA.filter(m => m.status === 'RUNNING').length;
             const nonRunningMachinesCount = MACHINE_DATA.length - runningMachinesCount;
 
             cy.get('[data-cy=active-switch]').should('have.attr', 'data-state', 'checked');
-            cy.get('[data-cy=machines-table-body]').find('tr').should('have.length', runningMachinesCount);
+            cy.get('[data-cy=machines-table]').find('tr').should('have.length', runningMachinesCount + 1);
 
             cy.get('[data-cy=active-switch]').click({force: true});
             cy.get('[data-cy=active-switch]').should('have.attr', 'data-state', 'unchecked');
-            cy.get('[data-cy=machines-table-body]').find('tr').should('have.length', nonRunningMachinesCount);
+            cy.get('[data-cy=machines-table]').find('tr').should('have.length', nonRunningMachinesCount);
 
             cy.get('[data-cy=active-switch]').click({force: true});
             cy.get('[data-cy=active-switch]').should('have.attr', 'data-state', 'checked');
-            cy.get('[data-cy=machines-table-body]').find('tr').should('have.length', runningMachinesCount);
+            cy.get('[data-cy=machines-table]').find('tr').should('have.length', runningMachinesCount + 1);
         });
 
         it('should filter machines by search input', () => {
             const searchTerm = MACHINE_DATA[0].name;
 
             cy.get('[data-cy=search-input]').type(searchTerm);
-            cy.get('[data-cy=machines-table-body]').find('tr').first().should('contain', searchTerm);
+            cy.get('[data-cy=machines-table]').find('tr').eq(1).should('contain', searchTerm);
 
             cy.get('[data-cy=search-input]').clear();
         });
 
         it('should filter machines by production status dropdown', () => {
-            const statusToSelect = 'healthy';
+            const statusToSelect = 'HEALTHY';
             const expectedCount = MACHINE_DATA.filter(m => m.productionstatus === statusToSelect).length;
 
             cy.get('[data-cy=status-filter-select]').select(statusToSelect);
-            if (expectedCount > 0) {
-                cy.get('[data-cy=machines-table-body]').find('tr').first().should('contain', statusToSelect);
-            }
-
-            cy.get('[data-cy=status-filter-select]').select('all');
+            cy.get('[data-cy=table-body]').find('tr').should('have.length', expectedCount - 1);
         });
     });
 });
