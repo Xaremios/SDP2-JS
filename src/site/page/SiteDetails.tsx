@@ -42,7 +42,7 @@ export default function SiteDetails() {
           {/* Sidebar */}
           <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white p-6 lg:p-10 text-left">
             <button
-            data-cy="go-back-button"
+              data-cy="go-back-button"
               onClick={() => window.history.back()}
               className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
             > ← %%Ga terug </button>
@@ -74,7 +74,8 @@ export default function SiteDetails() {
             </div>
 
             <div>
-              <h3 className="text-sm text-gray-700 pt-8 font-normal" data-cy="responsible-heading">%%Verantwoordelijke:</h3>
+              <h3 className="text-sm text-gray-700 pt-8 font-normal"
+                data-cy="responsible-heading">%%Verantwoordelijke:</h3>
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
                   justify-center text-sm font-medium p-5 my-2 mr-3">
