@@ -24,7 +24,7 @@ export default function AddOrEditSite() {
     <>
       <div className="container w-auto fullheight">
         <div 
-          className="relative h-lvh w-lvw p-6 lg:p-18 bg-gray-50"
+          className="relative h-lvh w-lvw p-6 mb-20 lg:p-18 bg-gray-50"
           style={{
             backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
             backgroundSize: 'contain',
