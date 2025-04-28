@@ -8,7 +8,7 @@ import { FilePenIcon } from 'lucide-react';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById, getAll, getAllWithCount } from '@/api';
+import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
 import { useState } from 'react';
 
