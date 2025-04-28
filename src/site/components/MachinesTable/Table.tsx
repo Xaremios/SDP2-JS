@@ -1,10 +1,13 @@
 import {
   ColumnDef,
   ColumnFiltersState,
+  PaginationState,
+  OnChangeFn,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
   useReactTable,
+  getPaginationRowModel,
 } from '@tanstack/react-table';
 
 import {
@@ -17,6 +20,7 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { DataTableHeader } from '../GeneralTable/TableHeader';
 import { EmptyState } from '../GeneralTable/EmptyState';
+import { Button } from '@/components/ui/button';
 
 import { machineStatus } from '../../../utils/machineStatus';
 import { productionStatus } from '../../../utils/productionStatus';
@@ -35,6 +39,9 @@ interface HasId {
 interface DataTableProps<TData extends HasId, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
+  pageCount: number;
+  pagination: PaginationState
+  onPaginationChange: OnChangeFn<PaginationState>
 }
 
 // DataTable
@@ -42,6 +49,10 @@ interface DataTableProps<TData extends HasId, TValue> {
 export function DataTable<TData extends HasId, TValue>({
   columns,
   data,
+  pageCount,
+  pagination,
+  onPaginationChange,
+
 }: DataTableProps<TData, TValue>) {
 
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([
@@ -53,10 +64,15 @@ export function DataTable<TData extends HasId, TValue>({
     columns,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    manualPagination: true,
+    pageCount,
     onColumnFiltersChange: setColumnFilters,
+    onPaginationChange,
     globalFilterFn: 'includesString',
     state: {
       columnFilters,
+      pagination,
     },
   });
 
@@ -146,35 +162,57 @@ export function DataTable<TData extends HasId, TValue>({
       </div>
       
       {/* Table */}
-      <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
-        <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
-          %%Machines
+      <div>
+        <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
+          <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
+            %%Machines
+          </div>
+          <Table className="mb-4">
+            <DataTableHeader headerGroups={table.getHeaderGroups()} />
+            <TableBody>
+              {table.getPaginationRowModel().rows?.length > 0 ? (
+                table.getPaginationRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.original.id}
+                    className="group hover:bg-gray-100 h-14 cursor-pointer"
+                    data-state={row.getIsSelected() && 'selected'}
+                    onClick={(e) => {
+                      navigate('/machines/' + row.original.id);
+                      e.stopPropagation();
+                    }}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="pl-8 text-left">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (<EmptyState colSpan={columns.length} />)
+              }
+            </TableBody>
+          </Table>
         </div>
-        <Table className="mb-4">
-          <DataTableHeader headerGroups={table.getHeaderGroups()} />
-          <TableBody>
-            {table.getRowModel().rows?.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.original.id}
-                  className="group hover:bg-gray-100 h-14 cursor-pointer"
-                  data-state={row.getIsSelected() && 'selected'}
-                  onClick={(e) => {
-                    navigate('/machines/' + row.original.id);
-                    e.stopPropagation();
-                  }}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="pl-8 text-left">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (<EmptyState colSpan={columns.length} />)
-            }
-          </TableBody>
-        </Table>
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            %%Previous
+          </Button>
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+          >
+            %%Next
+          </Button>
+        </div>
       </div>
     </>
   );
