@@ -10,7 +10,7 @@ import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
 import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function SiteDetails() {
 
@@ -45,6 +45,27 @@ export default function SiteDetails() {
   // this should be an api call. right now this would need fetching of every single machine, which is not recommended
   // GET /api/site/1/machine/allRunning
   const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
+  
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Sync pagination state to URL params
+  useEffect(() => {
+    setSearchParams({
+      page: (pageIndex + 1).toString(),
+      amount: pageSize.toString(),
+    });
+  }, [pageIndex, pageSize, setSearchParams]);
+
+  // Sync pagination state when opening the page
+  useEffect(() => {
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    const amountParam = parseInt(searchParams.get('amount') || '1', 10);
+
+    setPagination({
+      pageIndex: pageParam - 1,
+      pageSize: amountParam,
+    });
+  }, []);
 
   return (
     <div className="container w-auto fullheight">

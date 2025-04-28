@@ -195,20 +195,22 @@ export function DataTable<TData extends HasId, TValue>({
         </div>
         <div className="flex items-center justify-end space-x-2 py-4">
           <Button
+            className="cursor-pointer"
             variant="outline"
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            %%Previous
           </Button>
           <Button
+            className="cursor-pointer"
             variant="outline"
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            %%Next
           </Button>
         </div>
       </div>

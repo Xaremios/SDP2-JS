@@ -4,9 +4,9 @@ import useSWR from 'swr';
 import { getAllWithCount } from '@/api';
 import { Site } from '@/types/site';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
 import { hasRole } from '@/lib/utils';
 
@@ -28,6 +28,27 @@ export default function SitesOverview() {
   const pageCount = Math.ceil(totalCount / pageSize);
 
   const { user } = useContext(UserContext);
+  
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Sync pagination state to URL params
+  useEffect(() => {
+    setSearchParams({
+      page: (pageIndex + 1).toString(),
+      amount: pageSize.toString(),
+    });
+  }, [pageIndex, pageSize, setSearchParams]);
+
+  // Sync pagination state when opening the page
+  useEffect(() => {
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    const amountParam = parseInt(searchParams.get('amount') || '10', 10);
+
+    setPagination({
+      pageIndex: pageParam - 1,
+      pageSize: amountParam,
+    });
+  }, []);
 
   return (
     <div className="container w-auto fullheight">
