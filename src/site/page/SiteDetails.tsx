@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import {useParams, useSearchParams} from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../components/MachinesTable/Table';
 import { columns } from '../components/MachinesTable/Columns';
