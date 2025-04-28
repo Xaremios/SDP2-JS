@@ -54,7 +54,7 @@ export function DataTable<TData extends HasId, TValue>({
     { id: 'active', value: true },
   ]);
 
-    console.log(data);
+  console.log(data);
 
   const { user } = React.useContext(UserContext);
 
