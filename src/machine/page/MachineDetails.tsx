@@ -4,6 +4,7 @@ import AsyncData from '@/components/AsyncData.tsx';
 import { getById, save } from '@/api';
 import { Button } from '@/components/ui/button';
 import useSWRMutation from 'swr/mutation';
+import { Info } from 'lucide-react';
 
 export default function MachineDetails() {
 
@@ -193,9 +194,8 @@ export default function MachineDetails() {
           </div>
           {/* Image, info and cta maintenance */}
           <div className="xl:p-20 xl:pt-0 w-full bg-gray-50 h-full lg:pb-10 pb-30">
-            {/* Image */}
-            <div className="order-1 lg:order-2 w-full h-80 lg:h-[55%] xl:pr-[25%]
-              flex items-center justify-center text-gray-500">
+            {/* Image + Maintenance */} 
+            <div className="order-1 lg:order-2 w-full h-80 lg:h-[55%] xl:pr-[10%] relative">
               {machine?.image ? (
                 <img
                   src={imageUrl ?? ''}
@@ -203,8 +203,31 @@ export default function MachineDetails() {
                   className="w-full h-full object-cover bg-amber-400"
                 />
               ) : (
-                <div className="w-full h-full text-sm bg-gray-500 italic">Geen afbeelding beschikbaar</div>
+                <div className="w-full h-full text-sm bg-gray-500 italic flex items-center justify-center">
+                  Geen afbeelding beschikbaar
+                </div>
               )}
+
+              {/* Maintenance */}
+              <div className="absolute top-50 right-0 rounded-xl z-10 
+                text-left mt-15 p-7 flex flex-col bg-white w-65">
+                <div className="flex gap-4 mb-4">
+                  <Info className="w-12 h-12 text-gray-500" />
+                  <h2 className="font-bold text-2xl mr-2">Onderhoud nodig?</h2>
+                </div>
+                <p className="mb-7">
+                  De machine heeft het laatste onderhoud gekregen <span 
+                    className="font-bold">???</span> dagen geleden.
+                </p>
+                <Button disabled={machine?.status === 'RUNNING'}
+                  className="text-md cursor-pointer bg-blue-500 hover:bg-blue-400 w-full mb-3">
+                  %%Onderhoud aanvragen
+                </Button>
+                <Button
+                  className="text-sm font-bold underline text-black bg-transparent 
+                hover:underline hover:bg-transparent cursor-pointer pb-3 w-full"
+                >%%Laatste onderhoud bekijken </Button>
+              </div>
             </div>
             
             {/* Info */}
