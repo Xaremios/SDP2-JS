@@ -2,6 +2,7 @@ import {useParams} from 'react-router-dom';
 import useSWR from 'swr';
 import AsyncData from '@/components/AsyncData.tsx';
 import { getById } from '@/api';
+import { Button } from '@/components/ui/button';
 
 export default function MachineDetails() {
 
@@ -50,8 +51,8 @@ export default function MachineDetails() {
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
-            <div className="order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
+          <div className="w-full lg:w-[40%] min-w-1/2 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
+            <div className="flex-1 order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
               <button
                 onClick={() => window.history.back()}
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
@@ -61,8 +62,8 @@ export default function MachineDetails() {
               <div className="flex items-center pb-6">
                 <h2 className="text-3xl font-bold">{machine?.name}</h2>
                 <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
-                ${machine?.status === 'RUNNING' && machine?.productionstatus === 'HEALTHY' 
-      ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                  ${machine?.status === 'RUNNING' && machine?.productionstatus === 
+                  'HEALTHY' ? 'bg-green-500' : 'bg-red-500'}`}></div>
               </div>
               <h3 className="text-sm text-gray-700 pt-6 font-normal">%%Technieker:</h3>
               <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
@@ -84,11 +85,11 @@ export default function MachineDetails() {
 
               {/* Overall information */}
               <div className="mt-6 text-sm">
-                <div className="grid grid-cols-2 gap-x-4">
+                <div className="grid grid-cols-2">
                   <span className="font-bold">Site:</span>
                   <span>{machine?.Site?.name || '—'}</span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                <div className="grid grid-cols-2 pb-4">
                   <span className="font-bold">Locatie:</span>
                   <p>
                     {machine?.Site?.street ? 
@@ -100,7 +101,7 @@ export default function MachineDetails() {
                       : '—'}
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-x-4">
+                <div className="grid grid-cols-2">
                   <span className="font-bold">Status:</span>
                   <span className="flex items-center">
                     <span className={`w-3 h-3 rounded-full mr-2 
@@ -111,8 +112,7 @@ export default function MachineDetails() {
                     </span>
                   </span>
                 </div>
-
-                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                <div className="grid grid-cols-2 pb-4">
                   <span className="font-bold">Productiestatus:</span>
                   <span className="flex items-center">
                     <span className={`w-3 h-3 rounded-full mr-2 
@@ -124,21 +124,35 @@ export default function MachineDetails() {
                     </span>
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                <div className="grid grid-cols-2 pb-4">
                   <span className="font-bold">Uptime:</span>
                   <span className="text-red-500 font-bold">
                     {machine?.last_downtime ? formatUptime(machine.last_downtime) : '—'}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-x-4">
+                <div className="grid grid-cols-2">
                   <span className="font-bold">Laatste onderhoud:</span>
                   <span>{machine?.lastMaintenanceDate || '—'}</span>
                 </div>
                 <hr className="my-8 border-t border-gray-200" />
               </div>
+              {/* Start / Stop machine */}
+              <div className="flex justify-between items-center gap-6 w-full">
+                <Button disabled={machine?.status === 'RUNNING'} 
+                  className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1">
+                  %%Starten
+                </Button>
+                <Button disabled={machine?.status !== 'RUNNING'} 
+                  className="text-md cursor-pointer bg-red-500 hover:bg-red-400 flex-1">
+                  %%Stoppen
+                </Button>
+              </div>
             </div>
           </div>
           {/* Image, info and cta maintenance */}
+          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
+            
+          </div>
         </div>
       </AsyncData>
     </div>
