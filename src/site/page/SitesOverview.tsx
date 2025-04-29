@@ -1,12 +1,12 @@
 import { columns } from '../components/SitesTable/Columns';
 import { DataTable } from '../components/SitesTable/Table';
 import useSWR from 'swr';
-import { getAll } from '@/api';
+import { getAllWithCount } from '@/api';
 import { Site } from '@/types/site';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
 import { hasRole } from '@/lib/utils';
 import { useDebounce } from 'use-debounce';
@@ -18,13 +18,47 @@ export default function SitesOverview() {
 
   const [debouncedFilterString] = useDebounce(filterString, 300);
 
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+  const { pageIndex, pageSize } = pagination;
+
   const {
-    data: sites = [],
+    data,
     error: sitesError,
     isLoading: sitesLoading,
-  } = useSWR<Site[]>(`sites?filterActive=${filterActive}&filterString=${debouncedFilterString}`, getAll);
+  } = useSWR<{ items: Site[]; totalCount: number }>(
+    `sites?filterActive=${filterActive}&filterString=${debouncedFilterString}&page=${pageIndex + 1}&amount=${pageSize}`,
+    getAllWithCount,
+  );
+
+  const sites: Site[] = data?.items ?? [];
+  const totalCount: number = data?.totalCount ?? 0;
+  const pageCount = Math.ceil(totalCount / pageSize);
 
   const { user } = useContext(UserContext);
+  
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Sync pagination state to URL params
+  useEffect(() => {
+    setSearchParams({
+      page: (pageIndex + 1).toString(),
+      amount: pageSize.toString(),
+    });
+  }, [pageIndex, pageSize, setSearchParams]);
+
+  // Sync pagination state when opening the page
+  useEffect(() => {
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    const amountParam = parseInt(searchParams.get('amount') || '10', 10);
+
+    setPagination({
+      pageIndex: pageParam - 1,
+      pageSize: amountParam,
+    });
+  }, [searchParams]);
 
   return (
     <div className="container w-auto fullheight">
@@ -42,6 +76,9 @@ export default function SitesOverview() {
           <DataTable
             columns={columns}
             data={sites}
+            pageCount={pageCount}
+            pagination={pagination}
+            onPaginationChange={setPagination}
           />
         </AsyncData>
       </div>

@@ -2,9 +2,13 @@ import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
+  getPaginationRowModel,
+  OnChangeFn,
+  PaginationState,
   useReactTable,
 } from '@tanstack/react-table';
+
+import { Button } from '@/components/ui/button';
 
 import {
   Table,
@@ -27,11 +31,17 @@ interface HasId {
 interface DataTableProps<TData extends HasId, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
+  pageCount: number;
+  pagination: PaginationState
+  onPaginationChange: OnChangeFn<PaginationState>
 }
 
 export function DataTable<TData extends HasId, TValue>({
   columns,
   data,
+  pageCount,
+  pagination,
+  onPaginationChange,
 }: DataTableProps<TData, TValue>) {
   const { user } = React.useContext(UserContext);
 
@@ -43,8 +53,14 @@ export function DataTable<TData extends HasId, TValue>({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    manualPagination: true,
+    pageCount,
+    onPaginationChange,
     globalFilterFn: 'includesString',
+    state: {
+      pagination,
+    },
     initialState: {
       columnVisibility,
     },
@@ -54,17 +70,17 @@ export function DataTable<TData extends HasId, TValue>({
 
   return (
     <>
-      {/* Table */}
-      <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
-        <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
-          %%Sites
-        </div>
-        <Table className="mb-4">
-          <DataTableHeader headerGroups={table.getHeaderGroups()} />
-          <TableBody>
-            {
-              table.getRowModel().rows?.length ? (
-                table.getRowModel().rows.map((row) => (
+      <div>
+        {/* Table */}
+        <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
+          <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
+            %%Sites
+          </div>
+          <Table className="mb-4">
+            <DataTableHeader headerGroups={table.getHeaderGroups()} />
+            <TableBody>
+              {table.getPaginationRowModel().rows?.length ? (
+                table.getPaginationRowModel().rows.map((row) => (
                   <TableRow
                     key={row.original.id}
                     className="group hover:bg-gray-100 h-14 cursor-pointer"
@@ -82,9 +98,30 @@ export function DataTable<TData extends HasId, TValue>({
                   </TableRow>
                 ))
               ) : (<EmptyState colSpan={columns.length} />)
-            }
-          </TableBody>
-        </Table>
+              }
+            </TableBody>
+          </Table>
+        </div>
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            %%Previous
+          </Button>
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+          >
+            %%Next
+          </Button>
+        </div>
       </div>
     </>
   );

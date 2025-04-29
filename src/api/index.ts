@@ -53,6 +53,11 @@ export async function getAll(url: string) {
   return data.items;
 }
 
+export async function getAllWithCount(url: string) {
+  const { data } = await axios.get(url);
+  return data;
+}
+
 export async function getById(url: string) {
   const {data} = await axios.get(url);
   return data;
