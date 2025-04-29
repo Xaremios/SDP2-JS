@@ -5,17 +5,26 @@ import { columns } from '../components/MachinesTable/Columns';
 import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { FilePenIcon } from 'lucide-react';
+import { useDebounce } from 'use-debounce';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
 import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
 import { useEffect, useState } from 'react';
+import { DataTableFilters } from '../components/MachinesTable/DataTableFilters';
 
 export default function SiteDetails() {
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
+
+  const [filterActive, setFilterActive] = useState<boolean>(true);
+  const [filterString, setFilterString] = useState<string>('');
+  const [filterStatus, setFilterStatus] = useState<string>('');
+  const [filterProductionStatus, setFilterProductionStatus] = useState<string>('');
+
+  const [debouncedFilterString] = useDebounce(filterString, 300);
 
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -33,7 +42,9 @@ export default function SiteDetails() {
     data,
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<{items: Machine[], totalCount: number}>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
+  } = useSWR<{items: Machine[], totalCount: number}>(
+    `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedFilterString}&
+filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${pageIndex + 1}&amount=${pageSize}`,
     getAllWithCount);
 
   const machines: Machine[] = data?.items ?? [];
@@ -70,8 +81,8 @@ export default function SiteDetails() {
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
-        loading={isLoadingSites || isLoadingMachines}
-        error={errorSites || errorMachines}
+        loading={isLoadingSites}
+        error={errorSites}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -130,13 +141,26 @@ export default function SiteDetails() {
 
           {/* Main content - table */}
           <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
-            <DataTable 
-              columns={columns} 
-              data={machines}
-              pageCount={pageCount}
-              pagination={pagination}
-              onPaginationChange={setPagination}
-              /*saveMachine={saveMachine}*/ />
+            <DataTableFilters
+              filterActive={filterActive}
+              filterProductionStatus={filterProductionStatus}
+              filterStatus={filterStatus}
+              filterString={filterString}
+              onFilterActiveChange={setFilterActive}
+              onFilterProductionStatusChange={setFilterProductionStatus}
+              onFilterStatusChange={setFilterStatus}
+              onFilterStringChange={setFilterString}
+            />
+            <AsyncData loading={isLoadingMachines} error={errorMachines}>
+              <DataTable
+                columns={columns}
+                data={machines}
+                pageCount={pageCount}
+                pagination={pagination}
+                onPaginationChange={setPagination}
+              /*saveMachine={saveMachine}*/
+              />
+            </AsyncData>
           </div>
         </div>
       </AsyncData>
