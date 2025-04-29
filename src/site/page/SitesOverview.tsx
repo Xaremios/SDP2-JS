@@ -48,7 +48,7 @@ export default function SitesOverview() {
       pageIndex: pageParam - 1,
       pageSize: amountParam,
     });
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="container w-auto fullheight">

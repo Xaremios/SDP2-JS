@@ -59,13 +59,13 @@ export default function SiteDetails() {
   // Sync pagination state when opening the page
   useEffect(() => {
     const pageParam = parseInt(searchParams.get('page') || '1', 10);
-    const amountParam = parseInt(searchParams.get('amount') || '1', 10);
+    const amountParam = parseInt(searchParams.get('amount') || '10', 10);
 
     setPagination({
       pageIndex: pageParam - 1,
       pageSize: amountParam,
     });
-  }, []);
+  }, [searchParams]);
 
   return (
     <div className="container w-auto fullheight">
