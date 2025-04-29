@@ -14,6 +14,34 @@ export default function MachineDetails() {
     error: errorMachine, 
   } = useSWR(numericId ? `machines/${id}` : null, getById);
 
+  function formatUptime(lastDowntime: string): string {
+    const last = new Date(lastDowntime);
+    const now = new Date();
+  
+    const uptime = now.getTime() - last.getTime();
+    if (isNaN(uptime) || uptime < 0) return '—';
+  
+    const totalMinutes = Math.floor(uptime / 1000 / 60);
+    const days = Math.floor(totalMinutes / (60 * 24));
+    const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+    const minutes = totalMinutes % 60;
+  
+    return `${days}d ${hours}u ${minutes}m`;
+  }
+
+  const statusColors: Record<string, string> = {
+    RUNNING: 'text-green-500 bg-green-500',
+    STOPPED_AUTO: 'text-red-500 bg-red-500',
+    STOPPED_MANUAL: 'text-red-500 bg-red-500',
+    STARTABLE: 'text-blue-500 bg-blue-500',
+  };
+  
+  const productionStatusColors: Record<string, string> = {
+    HEALTHY: 'text-green-500 bg-green-500',
+    NEEDS_MAINTENANCE: 'text-blue-500 bg-blue-500',
+    FAILING: 'text-red-500 bg-red-500',
+  };
+  
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
@@ -29,25 +57,84 @@ export default function MachineDetails() {
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
               > ← %%Ga terug </button>
 
-              <div className="flex items-center pb-3 lg:pb-6">
+              {/* Title + technician */}
+              <div className="flex items-center pb-6">
                 <h2 className="text-3xl font-bold">{machine?.name}</h2>
                 <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
-                ${machine?.name ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                ${machine?.status === 'RUNNING' && machine?.productionstatus === 'HEALTHY' 
+      ? 'bg-green-500' : 'bg-red-500'}`}></div>
               </div>
-            </div>
-            <div className="order-3 lg:order-3 p-10 lg:p-0 flex flex-col md:flex-row lg:flex-col">
-              <div className="md:mr-auto lg:mr-0">
-                <h3 className="text-sm text-gray-700 lg:pt-8 font-normal">%%Technieker:</h3>
-                <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
-                rounded-xl md:rounded-none">
-                  <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
-                  justify-center text-sm font-medium p-5 my-2 mr-3">
-                    {machine?.User?.firstname?.charAt(0)}.{machine?.User?.lastname?.charAt(0)}.
-                  </div>
-                  <p className="text-sm font-bold text-gray-600">
-                    {machine?.User?.firstname} {machine?.User?.lastname}
+              <h3 className="text-sm text-gray-700 pt-6 font-normal">%%Technieker:</h3>
+              <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
+                                rounded-xl md:rounded-none">
+                <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
+                                  justify-center text-sm font-medium p-5 my-2 mr-3">
+                  {machine?.User?.firstname?.charAt(0)}.{machine?.User?.lastname?.charAt(0)}.
+                </div>
+                <p className="text-sm font-bold text-gray-600">
+                  {machine?.User?.firstname} {machine?.User?.lastname}
+                </p>
+              </div>
+
+              {/* Code */}
+              <hr className="my-6 border-t border-gray-200" />
+              <p className="text-sm text-gray-400">
+                <span className="font-bold">%%Code</span>: {machine?.code}
+              </p>
+
+              {/* Overall information */}
+              <div className="mt-6 text-sm">
+                <div className="grid grid-cols-2 gap-x-4">
+                  <span className="font-bold">Site:</span>
+                  <span>{machine?.Site?.name || '—'}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                  <span className="font-bold">Locatie:</span>
+                  <p>
+                    {machine?.Site?.street ? 
+                      `${machine?.Site?.street ?? ''} 
+                      ${machine?.Site?.streetnumber ?? ''} 
+                      ${machine?.Site?.box ? ` Bus ${machine?.Site?.box}` : ''}, 
+                      ${machine?.Site?.zipcode ?? ''} 
+                      ${machine?.Site?.city ?? ''}`.trim()
+                      : '—'}
                   </p>
                 </div>
+                <div className="grid grid-cols-2 gap-x-4">
+                  <span className="font-bold">Status:</span>
+                  <span className="flex items-center">
+                    <span className={`w-3 h-3 rounded-full mr-2 
+                      ${statusColors[machine?.status ?? '']?.split(' ')[1] || 'bg-gray-300'}`}></span>
+                    <span className={`font-bold 
+                      ${statusColors[machine?.status ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
+                      {machine?.status || '—'}
+                    </span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                  <span className="font-bold">Productiestatus:</span>
+                  <span className="flex items-center">
+                    <span className={`w-3 h-3 rounded-full mr-2 
+                      ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[1] || 'bg-gray-300'}`}>
+                    </span>
+                    <span className={`font-bold 
+                      ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
+                      {machine?.productionstatus || '—'}
+                    </span>
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-4 pb-4">
+                  <span className="font-bold">Uptime:</span>
+                  <span className="text-red-500 font-bold">
+                    {machine?.last_downtime ? formatUptime(machine.last_downtime) : '—'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-4">
+                  <span className="font-bold">Laatste onderhoud:</span>
+                  <span>{machine?.lastMaintenanceDate || '—'}</span>
+                </div>
+                <hr className="my-8 border-t border-gray-200" />
               </div>
             </div>
           </div>
