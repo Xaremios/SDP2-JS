@@ -8,12 +8,12 @@ import { Input } from '@/components/ui/input';
 type DataTableFiltersProps = {
   filterActive: boolean
   filterString: string
-    filterStatus: string,
-    filterProductionStatus: string
+  filterStatus: string,
+  filterProductionStatus: string
   onFilterActiveChange: (updater: boolean) => void
   onFilterStringChange: (updater: string) => void
-onFilterStatusChange: (updater: string) => void
-    onFilterProductionStatusChange: (updater: string) => void
+  onFilterStatusChange: (updater: string) => void
+  onFilterProductionStatusChange: (updater: string) => void
 };
 
 export function DataTableFilters({
