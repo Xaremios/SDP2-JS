@@ -51,7 +51,7 @@ export default function MachineDetails() {
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-full lg:w-[40%] min-w-1/2 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
+          <div className="w-full lg:w-[40%] min-w-1/2 xl:min-w-1/4 bg-white lg:p-20 lg:pr-15 text-left flex flex-col">
             <div className="flex-1 order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
               <button
                 onClick={() => window.history.back()}
@@ -137,7 +137,7 @@ export default function MachineDetails() {
                 <hr className="my-8 border-t border-gray-200" />
               </div>
               {/* Start / Stop machine */}
-              <div className="flex justify-between items-center gap-6 w-full">
+              <div className="flex justify-between items-center gap-6 w-full pb-20">
                 <Button disabled={machine?.status === 'RUNNING'} 
                   className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1">
                   %%Starten
@@ -150,8 +150,21 @@ export default function MachineDetails() {
             </div>
           </div>
           {/* Image, info and cta maintenance */}
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
-            
+          <div className="xl:p-20 xl:pt-0 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
+            {/* Image */}
+            <div className="order-1 lg:order-2 w-full h-80 lg:h-[55%] xl:pr-[25%]
+              flex items-center justify-center text-gray-500">
+              <img
+                src="../../../src/assets/images/site-placeholder.jpg"
+                alt="Description of image"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            {/* Info */}
+            <div className="text-left mt-15 px-15">
+              <p className="font-bold mb-4">%%Productinfo:</p>
+              <p>{machine.productinfo}</p>
+            </div>
           </div>
         </div>
       </AsyncData>
