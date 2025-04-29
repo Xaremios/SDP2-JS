@@ -1,0 +1,183 @@
+import {
+  ColumnDef,
+  ColumnFiltersState,
+  PaginationState,
+  OnChangeFn,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  useReactTable,
+  getPaginationRowModel,
+} from '@tanstack/react-table';
+
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableRow,
+} from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { DataTableHeader } from '../GeneralTable/TableHeader';
+import { EmptyState } from '../GeneralTable/EmptyState';
+import { Button } from '@/components/ui/button';
+
+import { useNavigate } from 'react-router-dom';
+import * as React from 'react';
+
+import { SearchIcon } from 'lucide-react';
+import { maintenanceStatus } from '@/utils/maintenanceStatus';
+
+// Interfaces
+// ==========
+interface HasId {
+  id: number | string;
+}
+
+interface DataTableProps<TData extends HasId, TValue> {
+  columns: ColumnDef<TData, TValue>[]
+  data: TData[]
+  pageCount: number;
+  pagination: PaginationState
+  onPaginationChange: OnChangeFn<PaginationState>
+}
+
+// DataTable
+// =========
+export function DataTable<TData extends HasId, TValue>({
+  columns,
+  data,
+  pageCount,
+  pagination,
+  onPaginationChange,
+
+}: DataTableProps<TData, TValue>) {
+
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([
+    { id: 'active', value: true },
+  ]);
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    manualPagination: true,
+    pageCount,
+    onColumnFiltersChange: setColumnFilters,
+    onPaginationChange,
+    globalFilterFn: 'includesString',
+    state: {
+      columnFilters,
+      pagination,
+    },
+  });
+
+  const navigate = useNavigate();
+
+  const statusOptions = Object.values(maintenanceStatus);
+
+  return (
+    <>
+      {/* Filters */}
+      <div className="flex flex-col lg:flex-row flex-wrap lg:items-center gap-4 py-4 mb-7 w-full">
+
+        {/* Active + Search together md and up */}
+        <div className="flex flex-row md:items-center gap-4 w-full lg:w-auto">
+          {/* Search */}
+          <div className="relative w-full lg:w-60">
+            <Input
+              placeholder="Filter"
+              onChange={(e) => table.setGlobalFilter(String(e.target.value))}
+              className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500 
+                        focus:ring-0 rounded-none pr-10"
+            />
+            <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 
+                                  pointer-events-none" />
+          </div>
+        </div>
+
+        {/* Status + Productionstatus together md and up */}
+        <div className="flex flex-col md:flex-row md:items-center gap-4 w-full lg:w-auto">
+          {/* Status filter */}
+          <div className="flex items-center space-x-2 w-full lg:w-auto">
+            <span className="text-sm">%%Status: </span>
+            <select
+              value={(columnFilters.find((f) => f.id === 'status')?.value as string) || ''}
+              onChange={(e) => {
+                const value = e.target.value;
+                setColumnFilters((prev) => [
+                  ...prev.filter((f) => f.id !== 'status'),
+                  ...(value ? [{ id: 'status', value }] : []),
+                ]);
+              }}
+              className="border rounded px-2 py-2 bg-white cursor-pointer text-gray-400 [&>option]:text-black 
+                      focus:text-black w-full lg:w-auto"
+            >
+              <option value="">%%Alle statussen</option>
+              {statusOptions.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      {/* Table */}
+      <div>
+        <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
+          <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
+            %%Onderhouden
+          </div>
+          <Table className="mb-4 overflow-x-auto">
+            <DataTableHeader headerGroups={table.getHeaderGroups()} />
+            <TableBody>
+              {table.getPaginationRowModel().rows?.length > 0 ? (
+                table.getPaginationRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.original.id}
+                    className="group hover:bg-gray-100 h-14 cursor-pointer"
+                    data-state={row.getIsSelected() && 'selected'}
+                    onClick={(e) => {
+                      navigate('/maintenances/' + row.original.id);
+                      e.stopPropagation();
+                    }}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="pl-8 text-left">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (<EmptyState colSpan={columns.length} />)
+              }
+            </TableBody>
+          </Table>
+        </div>
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+          >
+            %%Previous
+          </Button>
+          <Button
+            className="cursor-pointer"
+            variant="outline"
+            size="sm"
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+          >
+            %%Next
+          </Button>
+        </div>
+      </div>
+    </>
+  );
+}
