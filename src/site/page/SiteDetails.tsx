@@ -135,9 +135,6 @@ export default function SiteDetails() {
                   </p>
                 </div>
               </div>
-              <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
-                %%Onderhouden raadplegen
-              </Button>
             </div>
           </div>
 
