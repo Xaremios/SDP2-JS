@@ -8,6 +8,7 @@ import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FilePenIcon } from 'lucide-react';
+import { useDebounce } from 'use-debounce';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
@@ -15,11 +16,22 @@ import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
 import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
+import { DataTableFilters } from '../components/MachinesTable/DataTableFilters';
+import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 
 export default function SiteDetails() {
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
+
+  const [filterActive, setFilterActive] = useState<boolean>(true);
+  const [filterString, setFilterString] = useState<string>('');
+  const [filterStatus, setFilterStatus] = useState<string>('');
+  const [filterProductionStatus, setFilterProductionStatus] = useState<string>('');
+  const [filterMaintenanceStatus, setFilterMaintenanceStatus] = useState<string>('');
+  const [filterLatest, setFilterLatest] = useState<boolean>(false);
+
+  const [debouncedFilterString] = useDebounce(filterString, 300);
 
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -37,7 +49,8 @@ export default function SiteDetails() {
     data: machineData,
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<{items: Machine[], totalCount: number}>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
+  } = useSWR<{items: Machine[], totalCount: number}>(
+    `/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
     getAllWithCount);
 
   const {
@@ -45,8 +58,8 @@ export default function SiteDetails() {
     isLoading: isLoadingMaintenances,
     error: errorMaintenances,
   } = useSWR<{items: Maintenance[], 
-    totalCount: number}>(`/sites/${id}/maintenances?page=${pageIndex + 1}&amount=${pageSize}&filterLatest=false`,
-    getAllWithCount);
+    totalCount: number}>(`/sites/${id}/maintenances?filterLatest=${filterLatest}&filterString=${debouncedFilterString}&
+status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, getAllWithCount);
 
   const machines: Machine[] = machineData?.items ?? [];
   const maintenances: Maintenance[] = maintenanceData?.items ?? [];
@@ -83,8 +96,8 @@ export default function SiteDetails() {
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
-        loading={isLoadingSites || isLoadingMachines || isLoadingMaintenances}
-        error={errorSites || errorMachines || errorMaintenances}
+        loading={isLoadingSites}
+        error={errorSites}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -148,24 +161,47 @@ export default function SiteDetails() {
 
               {/* Machines Tab Content */}
               <TabsContent value="machines">
-                <MachineTable 
-                  columns={machineColumns} 
-                  data={machines}
-                  pageCount={pageCount}
-                  pagination={pagination}
-                  onPaginationChange={setPagination}
+                <DataTableFilters
+                  filterActive={filterActive}
+                  filterProductionStatus={filterProductionStatus}
+                  filterStatus={filterStatus}
+                  filterString={filterString}
+                  onFilterActiveChange={setFilterActive}
+                  onFilterProductionStatusChange={setFilterProductionStatus}
+                  onFilterStatusChange={setFilterStatus}
+                  onFilterStringChange={setFilterString}
                 />
+                <AsyncData loading={isLoadingMachines} error={errorMachines}>
+                  <MachineTable 
+                    columns={machineColumns} 
+                    data={machines}
+                    pageCount={pageCount}
+                    pagination={pagination}
+                    onPaginationChange={setPagination}
+                    /*saveMachine={saveMachine}*/
+                  />
+                </AsyncData>
               </TabsContent>
 
               {/* Maintenances Tab Content */}
               <TabsContent value="maintenances">
-                <MaintenanceTable 
-                  columns={maintenanceColumns} 
-                  data={maintenances}
-                  pageCount={pageCount}
-                  pagination={pagination}
-                  onPaginationChange={setPagination}
+                <MaintenanceDataTableFilters
+                  filterLatest={filterLatest}
+                  filterMaintenanceStatus={filterMaintenanceStatus}
+                  filterString={filterString}
+                  onFilterLatestChange={setFilterLatest}
+                  onFilterMaintenanceStatusChange={setFilterMaintenanceStatus}
+                  onFilterStringChange={setFilterString}
                 />
+                <AsyncData loading={isLoadingMaintenances} error={errorMaintenances}>
+                  <MaintenanceTable 
+                    columns={maintenanceColumns} 
+                    data={maintenances}
+                    pageCount={pageCount}
+                    pagination={pagination}
+                    onPaginationChange={setPagination}
+                  />
+                </AsyncData>
               </TabsContent>
             </Tabs>
           </div>

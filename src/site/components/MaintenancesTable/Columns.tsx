@@ -2,18 +2,12 @@ import { Maintenance } from '@/types/maintenance';
 import { ColumnDef } from '@tanstack/react-table';
 import { maintenanceStatus } from '../../../utils/maintenanceStatus';
 
-const statusColors: Record<string, string> = {
-  COMPLETED: 'text-green-500 bg-green-500',
-  IN_PROGRESS: 'text-red-500 bg-red-500',
-  SCHEDULED: 'text-blue-500 bg-blue-500',
-};
-
 const formatDate = (dateString: string | null): string => {
   if (!dateString) return '—';
 
   const date = new Date(dateString);
   const day = date.getDate().toString().padStart(2, '0');
-  const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Maanden beginnen bij 0
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
   const year = date.getFullYear();
 
   return `${day}/${month}/${year}`;
@@ -67,6 +61,12 @@ export const columns: ColumnDef<Maintenance>[] = [
     cell: ({ getValue }) => {
       const status = getValue() as maintenanceStatus;
     
+      const statusColors: Record<string, string> = {
+        COMPLETED: 'text-green-500 bg-green-500',
+        IN_PROGRESS: 'text-red-500 bg-red-500',
+        SCHEDULED: 'text-blue-500 bg-blue-500',
+      };
+
       const statusLabels: Record<maintenanceStatus, string> = {
         [maintenanceStatus.COMPLETED]: 'Voltooid',
         [maintenanceStatus.IN_PROGRESS]: 'In uitvoering',
