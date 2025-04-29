@@ -69,10 +69,7 @@ export const columns: ColumnDef<Machine>[] = [
     },
   },
   {
-    accessorFn: (row) => {
-      console.log(row);
-      return row.Site?.name;
-    },
+    accessorFn: (row) => row.Site?.name,
     header: '%%locatie',
   },
   {
