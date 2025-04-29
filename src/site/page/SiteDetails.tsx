@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import {useParams, useSearchParams} from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../components/MachinesTable/Table';
 import { columns } from '../components/MachinesTable/Columns';
@@ -8,13 +8,20 @@ import { FilePenIcon } from 'lucide-react';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById, getAll } from '@/api';
+import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
+import { useEffect, useState } from 'react';
 
 export default function SiteDetails() {
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
+
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+  const { pageIndex, pageSize } = pagination;
 
   const { 
     data: site, 
@@ -23,14 +30,42 @@ export default function SiteDetails() {
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
   const {
-    data: machines = [],
+    data,
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<Machine[]>(`/machines/sites/${id}`, getAll);
+  } = useSWR<{items: Machine[], totalCount: number}>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
+    getAllWithCount);
+
+  const machines: Machine[] = data?.items ?? [];
+  const totalCount: number = data?.totalCount ?? 0;
+  const pageCount = Math.ceil(totalCount / pageSize);
 
   /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
 
+  // this should be an api call. right now this would need fetching of every single machine, which is not recommended
+  // GET /api/site/1/machine/allRunning
   const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
+  
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Sync pagination state to URL params
+  useEffect(() => {
+    setSearchParams({
+      page: (pageIndex + 1).toString(),
+      amount: pageSize.toString(),
+    });
+  }, [pageIndex, pageSize, setSearchParams]);
+
+  // Sync pagination state when opening the page
+  useEffect(() => {
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    const amountParam = parseInt(searchParams.get('amount') || '1', 10);
+
+    setPagination({
+      pageIndex: pageParam - 1,
+      pageSize: amountParam,
+    });
+  }, []);
 
   return (
     <div className="container w-auto fullheight">
@@ -98,6 +133,9 @@ export default function SiteDetails() {
             <DataTable 
               columns={columns} 
               data={machines}
+              pageCount={pageCount}
+              pagination={pagination}
+              onPaginationChange={setPagination}
               /*saveMachine={saveMachine}*/ />
           </div>
         </div>
