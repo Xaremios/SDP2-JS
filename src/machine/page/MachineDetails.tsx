@@ -193,7 +193,7 @@ export default function MachineDetails() {
             </div>
           </div>
           {/* Image, info and cta maintenance */}
-          <div className="xl:p-20 xl:pt-0 w-full bg-gray-50 h-full lg:pb-10 pb-30">
+          <div className="xl:p-20 xl:pt-0 w-full  h-full lg:pb-10 pb-30 bg-white lg:bg-gray-50">
             {/* Image + Maintenance */} 
             <div className="order-1 lg:order-2 w-full h-80 lg:h-[55%] xl:pr-[10%] relative">
               {machine?.image ? (
@@ -207,33 +207,36 @@ export default function MachineDetails() {
                   Geen afbeelding beschikbaar
                 </div>
               )}
+            
+              {/* Info */}
+              <div className="text-left mt-20 xl:mt-17 px-15 xl:px-0">
+                <p className="font-bold mb-4">%%Productinfo:</p>
+                <p>{machine?.productinfo}</p>
+              </div>
 
               {/* Maintenance */}
-              <div className="absolute top-50 right-0 rounded-xl z-10 
-                text-left mt-15 p-7 flex flex-col bg-white w-65">
-                <div className="flex gap-4 mb-4">
-                  <Info className="w-12 h-12 text-gray-500" />
+              <div className="mt-20 lg:mt-0 relative lg:absolute lg:top-50 lg:right-10 xl:right-0 
+                    lg:rounded-xl z-10 lg:text-left p-7 flex flex-col bg-gray-50 lg:bg-white w-full lg:w-65 pb-20 
+                    pt-15 lg:pt-7 lg:pb-7 text-center">
+                <div className="flex gap-4 mb-4 lg:justify-start lg:items-start items-center justify-center">
+                  <Info className="w-9 h-9 lg:w-12 lg:h-12 text-gray-500" />
                   <h2 className="font-bold text-2xl mr-2">Onderhoud nodig?</h2>
                 </div>
                 <p className="mb-7">
                   De machine heeft het laatste onderhoud gekregen <span 
                     className="font-bold">???</span> dagen geleden.
                 </p>
-                <Button disabled={machine?.status === 'RUNNING'}
+                <Button
                   className="text-md cursor-pointer bg-blue-500 hover:bg-blue-400 w-full mb-3">
                   %%Onderhoud aanvragen
                 </Button>
                 <Button
                   className="text-sm font-bold underline text-black bg-transparent 
-                hover:underline hover:bg-transparent cursor-pointer pb-3 w-full"
-                >%%Laatste onderhoud bekijken </Button>
+                            hover:underline hover:bg-transparent cursor-pointer pb-3 w-full"
+                >
+                  %%Laatste onderhoud bekijken 
+                </Button>
               </div>
-            </div>
-            
-            {/* Info */}
-            <div className="text-left mt-15 px-15">
-              <p className="font-bold mb-4">%%Productinfo:</p>
-              <p>{machine?.productinfo}</p>
             </div>
           </div>
         </div>
