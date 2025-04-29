@@ -8,12 +8,20 @@ export default function MachineDetails() {
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
-
+  
   const { 
     data: machine, 
     isLoading: isLoadingMachine, 
     error: errorMachine, 
   } = useSWR(numericId ? `machines/${id}` : null, getById);
+
+  let imageUrl: string | null = null;
+
+  if (machine?.image) {
+    const byteArray = new Uint8Array(Object.values(machine.image));
+    const blob = new Blob([byteArray], { type: 'image/jpeg' });
+    imageUrl = URL.createObjectURL(blob);
+  }
 
   function formatUptime(lastDowntime: string): string {
     const last = new Date(lastDowntime);
@@ -51,7 +59,8 @@ export default function MachineDetails() {
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
-          <div className="w-full lg:w-[40%] min-w-1/2 xl:min-w-1/4 bg-white lg:p-20 lg:pr-15 text-left flex flex-col">
+          <div className="w-full lg:w-[40%] min-w-1/2 xl:min-w-150 bg-white 
+          lg:p-20 lg:pr-15 text-left flex flex-col">
             <div className="flex-1 order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
               <button
                 onClick={() => window.history.back()}
@@ -59,9 +68,9 @@ export default function MachineDetails() {
               > ← %%Ga terug </button>
 
               {/* Title + technician */}
-              <div className="flex items-center pb-6">
+              <div className="flex pb-6">
                 <h2 className="text-3xl font-bold">{machine?.name}</h2>
-                <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
+                <div className={`w-5 h-5 mt-2 rounded-full ml-3 mr-2 min-w-5
                   ${machine?.status === 'RUNNING' && machine?.productionstatus === 
                   'HEALTHY' ? 'bg-green-500' : 'bg-red-500'}`}></div>
               </div>
@@ -150,20 +159,25 @@ export default function MachineDetails() {
             </div>
           </div>
           {/* Image, info and cta maintenance */}
-          <div className="xl:p-20 xl:pt-0 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
+          <div className="xl:p-20 xl:pt-0 w-full bg-gray-50 h-full lg:pb-10 pb-30">
             {/* Image */}
             <div className="order-1 lg:order-2 w-full h-80 lg:h-[55%] xl:pr-[25%]
               flex items-center justify-center text-gray-500">
-              <img
-                src="../../../src/assets/images/site-placeholder.jpg"
-                alt="Description of image"
-                className="w-full h-full object-cover"
-              />
+              {machine?.image ? (
+                <img
+                  src={imageUrl ?? ''}
+                  alt={machine.image_name ?? 'Machine image'}
+                  className="w-full h-full object-cover bg-amber-400"
+                />
+              ) : (
+                <div className="w-full h-full text-sm bg-gray-500 italic">Geen afbeelding beschikbaar</div>
+              )}
             </div>
+            
             {/* Info */}
             <div className="text-left mt-15 px-15">
               <p className="font-bold mb-4">%%Productinfo:</p>
-              <p>{machine.productinfo}</p>
+              <p>{machine?.productinfo}</p>
             </div>
           </div>
         </div>
