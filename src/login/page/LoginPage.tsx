@@ -2,10 +2,10 @@ import {useEffect, useState} from 'react';
 import {useNavigate, useLocation} from 'react-router-dom';
 import {SignInForm} from '@/login/components/SignInForm.tsx';
 import {useAuth} from '@/contexts/auth.ts';
-import {BounceLoader} from 'react-spinners';
 import DelawareLogo from '../../assets/images/Delaware.svg';
 import LoginSplash from '../../assets/images/LoginSplash.png';
 import { Greeting } from '../components/Greeting';
+import Loader from '@/components/Loader';
 
 export function LoginPage() {
   const {isAuthed, ready} = useAuth();
@@ -36,7 +36,7 @@ export function LoginPage() {
   // While checking auth status, show loading OR if logged in, the useEffect above will trigger navigation
   // and in the meanwhile show loading
   if (!ready || isAuthed) {
-    return <BounceLoader/>;
+    return <Loader/>;
   }
 
   // If ready and NOT logged in, render the actual login form.
