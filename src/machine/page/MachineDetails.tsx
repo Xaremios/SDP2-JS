@@ -1,8 +1,9 @@
 import {useParams} from 'react-router-dom';
-import useSWR from 'swr';
+import useSWR, { mutate } from 'swr';
 import AsyncData from '@/components/AsyncData.tsx';
-import { getById } from '@/api';
+import { getById, save } from '@/api';
 import { Button } from '@/components/ui/button';
+import useSWRMutation from 'swr/mutation';
 
 export default function MachineDetails() {
 
@@ -14,6 +15,11 @@ export default function MachineDetails() {
     isLoading: isLoadingMachine, 
     error: errorMachine, 
   } = useSWR(numericId ? `machines/${id}` : null, getById);
+
+  const { 
+    trigger: saveMachine, 
+    error: saveError, 
+  } = useSWRMutation('machines', save);
 
   let imageUrl: string | null = null;
 
@@ -50,12 +56,37 @@ export default function MachineDetails() {
     NEEDS_MAINTENANCE: 'text-blue-500 bg-blue-500',
     FAILING: 'text-red-500 bg-red-500',
   };
+
+  const buildMachineData = (status: string) => ({
+    name: machine.name,
+    code: machine.code,
+    productinfo: machine.productinfo,
+    productionstatus: machine.productionstatus,
+    active: machine.active,
+    technician_id: machine.technician_id,
+    site_id: machine.site_id,
+    image_name: machine.image_name,
+    last_downtime: machine.last_downtime,
+    status,
+  });
+
+  const handleStart = async () => {
+    if (!numericId || !machine) return;
+    await saveMachine({ id: machine.id, ...buildMachineData('RUNNING') });
+    mutate(`machines/${id}`);
+  };
+  
+  const handleStop = async () => {
+    if (!numericId || !machine) return;
+    await saveMachine({ id: machine.id, ...buildMachineData('STOPPED_MANUAL') });
+    mutate(`machines/${id}`);
+  };
   
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
         loading={isLoadingMachine}
-        error={errorMachine}
+        error={errorMachine || saveError}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -147,11 +178,13 @@ export default function MachineDetails() {
               </div>
               {/* Start / Stop machine */}
               <div className="flex justify-between items-center gap-6 w-full pb-20">
-                <Button disabled={machine?.status === 'RUNNING'} 
+                <Button disabled={machine?.status === 'RUNNING'}
+                  onClick={handleStart} 
                   className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1">
                   %%Starten
                 </Button>
                 <Button disabled={machine?.status !== 'RUNNING'} 
+                  onClick={handleStop}
                   className="text-md cursor-pointer bg-red-500 hover:bg-red-400 flex-1">
                   %%Stoppen
                 </Button>
