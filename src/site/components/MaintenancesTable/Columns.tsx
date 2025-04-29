@@ -2,10 +2,31 @@ import { Maintenance } from '@/types/maintenance';
 import { ColumnDef } from '@tanstack/react-table';
 import { maintenanceStatus } from '../../../utils/maintenanceStatus';
 
+const statusColors: Record<string, string> = {
+  COMPLETED: 'text-green-500 bg-green-500',
+  IN_PROGRESS: 'text-red-500 bg-red-500',
+  SCHEDULED: 'text-blue-500 bg-blue-500',
+};
+
+const formatDate = (dateString: string | null): string => {
+  if (!dateString) return '—';
+
+  const date = new Date(dateString);
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Maanden beginnen bij 0
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+};
+
 export const columns: ColumnDef<Maintenance>[] = [
   {
     accessorKey: 'maintenancedate',
     header: '%%datum',
+    cell: ({ getValue }) => {
+      const dateValue = getValue() as string | null;
+      return <span>{formatDate(dateValue)}</span>;
+    },
   },
   {
     accessorKey: 'id',
@@ -51,10 +72,15 @@ export const columns: ColumnDef<Maintenance>[] = [
         [maintenanceStatus.IN_PROGRESS]: 'In uitvoering',
         [maintenanceStatus.SCHEDULED]: 'Ingepland',
       };
-  
+
       return (
-        <span className="bg-gray-50 text-gray-400 font-medium px-5 py-1 rounded-full">
-          {statusLabels[status] || status}
+        <span className="flex items-center">
+          <span className={`w-3 h-3 rounded-full mr-2 
+          ${statusColors[status ?? '']?.split(' ')[1] || 'bg-gray-300'}`}></span>
+          <span className={`font-bold 
+          ${statusColors[status ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
+            {statusLabels[status] || '—'}
+          </span>
         </span>
       );
     },
