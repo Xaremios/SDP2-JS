@@ -16,7 +16,6 @@ import { getById, getAllWithCount } from '@/api';
 import { Machine } from '@/types/machine';
 import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
-import { DataTableFilters } from '../components/MachinesTable/DataTableFilters';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 
 export default function SiteDetails() {
@@ -24,10 +23,7 @@ export default function SiteDetails() {
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
-  const [filterActive, setFilterActive] = useState<boolean>(true);
   const [filterString, setFilterString] = useState<string>('');
-  const [filterStatus, setFilterStatus] = useState<string>('');
-  const [filterProductionStatus, setFilterProductionStatus] = useState<string>('');
   const [filterMaintenanceStatus, setFilterMaintenanceStatus] = useState<string>('');
   const [filterLatest, setFilterLatest] = useState<boolean>(false);
 
@@ -161,16 +157,6 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
               {/* Machines Tab Content */}
               <TabsContent value="machines">
-                <DataTableFilters
-                  filterActive={filterActive}
-                  filterProductionStatus={filterProductionStatus}
-                  filterStatus={filterStatus}
-                  filterString={filterString}
-                  onFilterActiveChange={setFilterActive}
-                  onFilterProductionStatusChange={setFilterProductionStatus}
-                  onFilterStatusChange={setFilterStatus}
-                  onFilterStringChange={setFilterString}
-                />
                 <AsyncData loading={isLoadingMachines} error={errorMachines}>
                   <MachineTable 
                     columns={machineColumns} 
@@ -178,7 +164,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
                     pageCount={pageCount}
                     pagination={pagination}
                     onPaginationChange={setPagination}
-                    /*saveMachine={saveMachine}*/
+                  /*saveMachine={saveMachine}*/
                   />
                 </AsyncData>
               </TabsContent>
