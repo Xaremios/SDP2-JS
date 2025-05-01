@@ -11,6 +11,7 @@ import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
 import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 import React from 'react';
+import MaintenancesOverview from './maintenances/page/MaintenancesOverview.tsx';
 
 const router = createBrowserRouter([
   {
@@ -77,6 +78,10 @@ const router = createBrowserRouter([
         path: '/maintenances',
         element: <PrivateRoute />,
         children: [
+          {
+            index: true,
+            element: <MaintenancesOverview />,
+          },
           {
             path: ':id',
             element: <PrivateRoute />,
