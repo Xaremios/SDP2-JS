@@ -54,7 +54,7 @@ export default function MaintenanceDetails() {
                 </Link>
               </div>
               <p className="text-sm mb-10">
-                <Link to={`/sites/${maintenance?.site.id}`} className="underline">
+                <Link to={`/sites/${maintenance?.Machine.site_id}`} className="underline">
                   ...: %%Onderhouden
                 </Link> &gt; {maintenance?.id}
               </p>
