@@ -47,11 +47,23 @@ export default function MaintenanceDetails() {
               > ← %%Ga terug </button>
               <div className="flex items-center gap-x-4 mb-3">
                 <h1 className="text-3xl font-bold text-left">%%Onderhoud {maintenance?.id}</h1>
-                <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
-                  <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
+                {maintenance?.report && (
+                  <Button
+                    variant='destructive'
+                    size='icon'
+                    className="cursor-pointer w-7.5 h-7.5 bg-red-700"
+                    onClick={() => {
+                      const byteArray = new Uint8Array(maintenance.report as ArrayBufferLike);
+                      const blob = new Blob([byteArray], { type: 'application/pdf' });
+                      const link = document.createElement('a');
+                      link.href = URL.createObjectURL(blob);
+                      link.download = `onderhoud_${maintenance.id}.pdf`;
+                      link.click();
+                    }}
+                  >
                     <Download />
                   </Button>
-                </Link>
+                )}
               </div>
               <p className="text-sm mb-10">
                 <Link to={`/sites/${maintenance?.Machine.site_id}`} className="underline">
