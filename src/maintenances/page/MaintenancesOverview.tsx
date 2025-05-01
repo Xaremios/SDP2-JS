@@ -58,7 +58,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
   return (
     <div className="container fullheight w-auto">
-      <div className="bg-gray-50 min-h-screen w-lvw pt-6 lg:pt-18 flex flex-col items-center">
+      <div className="p-10 md:h-lvh w-lvw overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
         <div className="flex flex-col items-start pb-3 lg:pb-6">
           <button
             onClick={() => window.history.back()}
@@ -67,7 +67,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
           <div className="flex items-center gap-x-4 mb-3">
             <h1 className="text-3xl font-bold text-left">%%Mijn onderhouden</h1>
           </div>
-          <div className="flex flex-col items-start gap-x-4 gap-y-1 mt-3">
+          <div className="w-full overflow-x-auto h-full">
             <MaintenanceDataTableFilters
               filterLatest={filterLatest}
               filterMaintenanceStatus={filterMaintenanceStatus}
