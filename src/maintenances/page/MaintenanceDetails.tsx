@@ -58,7 +58,7 @@ export default function MaintenanceDetails() {
                     size='icon'
                     className="cursor-pointer w-7.5 h-7.5 bg-red-700"
                     onClick={() => {
-                      const byteArray = new Uint8Array(maintenance.report as ArrayBufferLike);
+                      const byteArray = new Uint8Array(Object.values(maintenance.report));
                       const blob = new Blob([byteArray], { type: 'application/pdf' });
                       const link = document.createElement('a');
                       link.href = URL.createObjectURL(blob);
