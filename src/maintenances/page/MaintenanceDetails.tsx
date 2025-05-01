@@ -4,6 +4,9 @@ import { getById } from '@/api';
 import AsyncData from '@/components/AsyncData';
 import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
+import { useContext } from 'react';
+import { UserContext } from '@/contexts/Auth.context';
+import { hasRole } from '@/lib/utils';
 
 export default function MaintenanceDetails() {
 
@@ -27,6 +30,8 @@ export default function MaintenanceDetails() {
     isLoading: isLoadingMaintenance, 
     error: errorMaintenance, 
   } = useSWR(numericId ? `maintenances/${id}` : null, getById);
+
+  const { user } = useContext(UserContext);
 
   return (
     <div className="container min-h-screen w-lvw">
@@ -66,9 +71,19 @@ export default function MaintenanceDetails() {
                 )}
               </div>
               <p className="text-sm mb-10">
-                <Link to={`/sites/${maintenance?.Machine.site_id}`} className="underline">
-                  {maintenance?.Machine.Site.name}: %%Onderhouden
-                </Link> &gt; {maintenance?.id}
+                {hasRole(user, 'TECHNICIAN') ? (
+                  <span className="underline">
+                    {maintenance?.Machine.Site.name}: %%Onderhouden
+                  </span>
+                ) : (
+                  <Link
+                    to={`/sites/${maintenance?.Machine.site_id}`}
+                    className="underline"
+                  >
+                    {maintenance?.Machine.Site.name}: %%Onderhouden
+                  </Link>
+                )}
+                {' '} &gt; {maintenance?.id}
               </p>
               <p>
                 <span className="flex items-center">
