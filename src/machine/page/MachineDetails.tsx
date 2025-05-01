@@ -229,9 +229,11 @@ export default function MachineDetails() {
                   className="w-full h-full object-cover bg-amber-400"
                 />
               ) : (
-                <div className="w-full h-full text-sm bg-gray-500 italic flex items-center justify-center">
-                  Geen afbeelding beschikbaar
-                </div>
+                <img
+                  src="../../../src/assets/images/machine-placeholder.jpg"
+                  alt="Description of image"
+                  className="w-full h-full object-cover"
+                />
               )}
             
               {/* Info */}
