@@ -18,6 +18,12 @@ export default function MachineDetails() {
   } = useSWR(numericId ? `machines/${id}` : null, getById);
 
   const { 
+    data: lastMaintenance, 
+    isLoading: isLoadingLastMaintenance, 
+    error: errorLastMaintenance, 
+  } = useSWR(numericId ? `machines/${id}/maintenances/lastMaintenance` : null, getById);
+
+  const { 
     trigger: saveMachine, 
     error: saveError, 
   } = useSWRMutation('machines', save);
@@ -43,6 +49,26 @@ export default function MachineDetails() {
     const minutes = totalMinutes % 60;
   
     return `${days}d ${hours}u ${minutes}m`;
+  }
+
+  function formatLastMaintenanceDate(lastMaintenance: string): string {
+    const last = new Date(lastMaintenance);
+    if (isNaN(last.getTime())) 
+      return '';
+  
+    return new Intl.DateTimeFormat('nl-BE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(last);
+  }
+
+  function countDaysSinceLastMaintenance(lastMaintenance: string): number {
+    const last = new Date(lastMaintenance);
+    const now = new Date();
+    const diffTime = Math.abs(now.getTime() - last.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
   }
 
   const statusColors: Record<string, string> = {
@@ -86,8 +112,8 @@ export default function MachineDetails() {
   return (
     <div className="container w-auto fullheight">
       <AsyncData 
-        loading={isLoadingMachine}
-        error={errorMachine || saveError}
+        loading={isLoadingMachine || isLoadingLastMaintenance}
+        error={errorMachine || saveError || errorLastMaintenance}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -173,7 +199,7 @@ export default function MachineDetails() {
                 </div>
                 <div className="grid grid-cols-2">
                   <span className="font-bold">Laatste onderhoud:</span>
-                  <span>{machine?.lastMaintenanceDate || '—'}</span>
+                  <span>{lastMaintenance ? formatLastMaintenanceDate(lastMaintenance.maintenancedate) : '—'}</span>
                 </div>
                 <hr className="my-8 border-t border-gray-200" />
               </div>
@@ -224,7 +250,9 @@ export default function MachineDetails() {
                 </div>
                 <p className="mb-7">
                   De machine heeft het laatste onderhoud gekregen <span 
-                    className="font-bold">???</span> dagen geleden.
+                    className="font-bold">
+                    {lastMaintenance ? countDaysSinceLastMaintenance(lastMaintenance.maintenancedate) : '???'}
+                  </span> dagen geleden.
                 </p>
                 <Button
                   className="text-md cursor-pointer bg-blue-500 hover:bg-blue-400 w-full mb-3">
