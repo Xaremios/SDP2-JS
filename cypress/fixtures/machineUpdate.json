@@ -1,0 +1,44 @@
+{
+  "id": 1,
+  "active": true,
+  "code": "MCH-000021",
+  "last_downtime": "2026-05-02T16:44:25.845Z",
+  "name": "Haas VF-4 CNC Milling Machine",
+  "productinfo": "CNC Vertical Milling Machine",
+  "productionstatus": "HEALTHY",
+  "status": "RUNNING",
+  "site_id": 1,
+  "technician_id": 4,
+  "User": {
+      "id": 4,
+      "firstname": "Technician",
+      "lastname": "Technician",
+      "role": "TECHNICIAN"
+  },
+  "Site": {
+      "name": "Audi Brussels",
+      "city": "Brussel",
+      "country": "België",
+      "street": "Bourgetlaan",
+      "streetnumber": 50,
+      "zipcode": 1130,
+      "responsible": {
+          "id": 3,
+          "active": true,
+          "dob": "1990-01-15T00:00:00.000Z",
+          "email": "responsible@example.com",
+          "firstname": "Responsible",
+          "lastname": "Responsible",
+          "password": "ef39abd3c5f6b0ae7e779442c4a88c5c77508fd65101952bc32eb3ff9b3de2cb",
+          "phone": "987654322",
+          "role": "RESPONSIBLE",
+          "box": null,
+          "city": "Stad B",
+          "country": "Land B",
+          "street": "Straat B",
+          "streetnumber": 20,
+          "zipcode": 2000,
+          "site_id": 2
+      }
+    }
+}
