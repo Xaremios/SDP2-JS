@@ -94,7 +94,7 @@ export default function MachineDetails() {
     technician_id: machine.technician_id,
     site_id: machine.site_id,
     image_name: machine.image_name,
-    last_downtime: machine.last_downtime,
+    last_downtime: status === 'STOPPED_MANUAL' ? new Date() : machine.last_downtime,
     status,
   });
 
