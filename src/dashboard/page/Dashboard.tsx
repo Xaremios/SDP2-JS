@@ -17,7 +17,7 @@ export function Dashboard() {
         data: sites = [],
         error: sitesError,
         isLoading: sitesLoading,
-    } = useSWR<Site[]>('sites', getAll);
+    } = useSWR<Site[]>('sites?page=1&amount=999999', getAll);
 
     const [selectedSite, setSelectedSite] = useState<Site>();
     useEffect(() => {
@@ -30,7 +30,7 @@ export function Dashboard() {
         data: machines = [],
         error: machinesError,
         isLoading: machinesLoading,
-    } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}` : null, getAll);
+    } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}?page=1&amount=999999` : null, getAll);
 
     const [selectedMachine, setSelectedMachine] = useState<Machine>();
     useEffect(() => {
