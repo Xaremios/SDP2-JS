@@ -9,6 +9,7 @@ import {Machine} from "@/types/machine.ts";
 import {ScrapStats} from "@/dashboard/components/ScrapStats.tsx";
 import {ProductionTracking} from "@/dashboard/components/ProductionTracking.tsx";
 import {HealthStatus} from "@/dashboard/components/HealthStatus.tsx";
+import {AmountOfMachines} from "@/dashboard/components/AmountOfMachines.tsx";
 
 export function Dashboard() {
     const {
@@ -94,6 +95,7 @@ export function Dashboard() {
                 <HealthStatus
                     healthPercent={siteMetric ? siteMetric.machines.map(machine => (24 - machine.downtimeHours) / 24).reduce((sum, uptime) => sum + uptime) / siteMetric.machines.length : 0}
                     healthiestMachine={machineMetric}/>
+                <AmountOfMachines amountOfMachines={10} />
             </div>
         </div>
     </>);
