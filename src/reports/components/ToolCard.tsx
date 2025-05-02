@@ -8,7 +8,8 @@ export default function ToolCard({
   iconSrc, 
   bgImage, 
   gradientFrom, 
-  gradientTo, 
+  gradientTo,
+  type,
 }: {
   title: string;
   description: string;
@@ -17,6 +18,7 @@ export default function ToolCard({
   bgImage: string;
   gradientFrom: string;
   gradientTo: string;
+  type: string;
 }) {
   return (
     <div
@@ -47,7 +49,7 @@ export default function ToolCard({
           variant="ghost"
           className="text-white border-1 border-white hover:bg-white hover:text-black ml-auto"
         >
-          <Link to={'/tools/generate'}>%%Genereer</Link>
+          <Link to={`/tools/generate/${type}`}>%%Genereer</Link>
         </Button>
       </div>
     </div>

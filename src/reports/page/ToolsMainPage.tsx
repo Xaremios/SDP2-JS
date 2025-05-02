@@ -2,6 +2,7 @@ import ToolCard from '../components/ToolCard';
 
 const toolCards = [
   {
+    type: 'maintenance',
     title: '%%Onderhoudsrapport',
     description: '%%Rapport na het uitvoeren van een onderhoud',
     accentColor: '#83B9FF',
@@ -11,6 +12,7 @@ const toolCards = [
     gradientTo: '#255EBB',
   },
   {
+    type: 'machine',
     title: '%%Machinestatusrapport',
     description: '%%Weergave van alle machineinformatie',
     accentColor: '#A683FF',
@@ -20,6 +22,7 @@ const toolCards = [
     gradientTo: '#6125BB',
   },
   {
+    type: 'site',
     title: '%%Siterapport',
     description: '%%Weergave van alle siteinformatie',
     accentColor: '#FF8383',
@@ -29,6 +32,7 @@ const toolCards = [
     gradientTo: '#721007',
   },
   {
+    type: 'archive',
     title: '%%Onderhoudsarchief',
     description: '%%Overzicht van alle onderhouden van een site (voorbije 3 maanden)',
     accentColor: '#8FDE75',

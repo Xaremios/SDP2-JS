@@ -83,7 +83,7 @@ const router = createBrowserRouter([
             element: <ToolsMainPage />,
           },
           {
-            path: 'generate',
+            path: 'generate/:type',
             element: <PrivateRoute />,
             children: [
               {
