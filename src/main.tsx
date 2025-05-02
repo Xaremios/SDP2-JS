@@ -10,6 +10,7 @@ import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
 import MachineDetails from './machine/page/MachineDetails.tsx';
+import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 
 const router = createBrowserRouter([
   {
@@ -67,6 +68,22 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <MachineDetails />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/maintenances',
+        element: <PrivateRoute />,
+        children: [
+          {
+            path: ':id',
+            element: <PrivateRoute />,
+            children: [
+              {
+                index: true,
+                element: <MaintenanceDetails />,
               },
             ],
           },
