@@ -15,7 +15,7 @@ export function HealthStatus({
     return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-10 h-50">
         <div className="flex flex-col items-start">
             <h3 className="text-lg font-bold text-gray-900">%%Health</h3>
-            <p className="text-sm text-gray-500 mb-4">%%of site</p>
+            <p className="text-sm text-gray-400 mb-4">%%of site</p>
             <button className="text-sm text-blue-500 hover:underline">%%Healthiest machine</button>
             <span className="text-sm text-gray-700 mt-1 font-bold">MCH-{healthiestMachine?.id}</span>
         </div>

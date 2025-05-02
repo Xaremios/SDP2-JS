@@ -12,7 +12,7 @@ export function ScrapStats({percentage, count}: Props) {
     const ArrowIcon = isNegative ? ArrowDown : ArrowUp;
 
     return (
-        <div className="bg-white rounded-2xl shadow p-4 w-48 text-center h-50 content-center">
+        <div className="bg-white rounded-2xl shadow p-4 min-w-48 text-center h-50 content-center">
             <div className="flex items-center justify-center gap-1 mb-2">
                 <div className={`${bgColor} rounded-full p-1.5 `}>
                     <ArrowIcon className={`text-white w-7 h-7 `}/>

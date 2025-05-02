@@ -10,6 +10,7 @@ import {ScrapStats} from "@/dashboard/components/ScrapStats.tsx";
 import {ProductionTracking} from "@/dashboard/components/ProductionTracking.tsx";
 import {HealthStatus} from "@/dashboard/components/HealthStatus.tsx";
 import {AmountOfMachines} from "@/dashboard/components/AmountOfMachines.tsx";
+import {DowntimeTracking} from "@/dashboard/components/DowntimeTracking.tsx";
 
 export function Dashboard() {
     const {
@@ -61,6 +62,13 @@ export function Dashboard() {
         siteMetric?.machines?.find(machine => machine.id === selectedMachine?.id), [siteMetric, selectedMachine]
     );
 
+    let siteMetrics = useSWR<SiteMetric[]>(
+        selectedSite ? `/sites/${selectedSite.id}/metrics` : null,
+        getById
+    ).data;
+
+    const downtimeRecords = useMemo(() => computeDowntimeRecords(siteMetrics), [siteMetric]);
+
 
     return (<>
         <title>%%Dashboard</title>
@@ -83,7 +91,7 @@ export function Dashboard() {
                     </AsyncData>
                 </AsyncData>
             </div>
-            <div className={"flex gap-8"}>
+            <div className={"flex gap-8 flex-wrap"}>
                 <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
                 <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
                                     machineName={machineMetric?.id ?? 0}
@@ -95,8 +103,25 @@ export function Dashboard() {
                 <HealthStatus
                     healthPercent={siteMetric ? siteMetric.machines.map(machine => (24 - machine.downtimeHours) / 24).reduce((sum, uptime) => sum + uptime) / siteMetric.machines.length : 0}
                     healthiestMachine={machineMetric}/>
-                <AmountOfMachines amountOfMachines={10} />
+                <AmountOfMachines amountOfMachines={machines.length}/>
+                {Object.values(downtimeRecords).length && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
             </div>
         </div>
     </>);
+}
+
+function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
+    if (!siteMetrics) {
+        return {};
+    }
+
+    const downtimeRecords: Record<string, number> = {}; // Record is TS' equivalent of a Dictionary/Map in other languages
+
+    siteMetrics.forEach(siteMetric =>
+        siteMetric.machines.forEach(machine =>
+            downtimeRecords[siteMetric.date] = (downtimeRecords[siteMetric.date] || 0) + machine.downtimeHours
+        )
+    );
+
+    return downtimeRecords;
 }
