@@ -1,4 +1,4 @@
-import {useParams} from 'react-router-dom';
+import {useParams, useNavigate} from 'react-router-dom';
 import useSWR, { mutate } from 'swr';
 import AsyncData from '@/components/AsyncData.tsx';
 import { getById, save } from '@/api';
@@ -7,6 +7,7 @@ import useSWRMutation from 'swr/mutation';
 import { Info } from 'lucide-react';
 
 export default function MachineDetails() {
+  const navigate = useNavigate();
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
@@ -263,6 +264,10 @@ export default function MachineDetails() {
                 <Button
                   className="text-sm font-bold underline text-black bg-transparent 
                             hover:underline hover:bg-transparent cursor-pointer pb-3 w-full"
+                  onClick={(e) => {
+                    navigate('/maintenances/' + lastMaintenance.id);
+                    e.stopPropagation();
+                  }}
                 >
                   %%Laatste onderhoud bekijken 
                 </Button>
