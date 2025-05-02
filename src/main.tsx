@@ -9,6 +9,7 @@ import PrivateRoute from '@/components/PrivateRoute.tsx';
 import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
+import ToolsMainPage from './reports/page/ToolsMainPage.tsx';
 import React from 'react';
 
 const router = createBrowserRouter([
@@ -69,6 +70,16 @@ const router = createBrowserRouter([
                 element: <App />,
               },
             ],
+          },
+        ],
+      },
+      {
+        path: '/tools',
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <ToolsMainPage />,
           },
         ],
       },
