@@ -1,11 +1,12 @@
 import {WelcomeCard} from "@/dashboard/components/WelcomeCard.tsx";
 import useSWR from "swr";
 import {getAll, getById} from "@/api";
-import {Site, SiteWithMetric} from "@/types/site.ts";
-import {useEffect, useState} from "react";
+import {Site, SiteMetric} from "@/types/site.ts";
+import {useEffect, useMemo, useState} from "react";
 import MetricFilters from "@/dashboard/components/MetricFilters.tsx";
 import AsyncData from "@/components/AsyncData.tsx";
 import {Machine} from "@/types/machine.ts";
+import {ScrapStats} from "@/dashboard/components/ScrapStats.tsx";
 
 export function Dashboard() {
     const {
@@ -47,32 +48,39 @@ export function Dashboard() {
     }, [siteMetricDates, selectedSite]);
 
     const {
-        data: siteMetricData,
-    } = useSWR<SiteWithMetric>(
+        data: siteMetric,
+    } = useSWR<SiteMetric>(
         selectedSite && date ? `/sites/${selectedSite.id}/metric?date=${date.getTime()}` : null,
         getById
+    );
+
+    const machineMetric = useMemo(() =>
+        siteMetric?.machines?.find(machine => machine.id === selectedMachine?.id), [siteMetric]
     );
 
 
     return (<>
         <title>%%Dashboard</title>
-        <div className={"flex gap-6 p-10"}>
-            <WelcomeCard/>
-            {/* Filters holder */}
-            <AsyncData error={sitesError} loading={sitesLoading}>
-                <AsyncData error={machinesError} loading={machinesLoading}>
-                    <div>
-                        <MetricFilters sites={sites} selectedSite={selectedSite}
-                                       setSelectedSite={site => {
-                                           setSelectedSite(site);
-                                           setSelectedMachine(undefined);
-                                           setDate(undefined);
-                                       }} machines={machines}
-                                       selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
-                                       date={date} setDate={setDate}/>
-                    </div>
+        <div className={"p-10 flex gap-6 flex-col"}>
+            <div className={"flex gap-6 flex-wrap"}>
+                <WelcomeCard/>
+                {/* Filters holder */}
+                <AsyncData error={sitesError} loading={sitesLoading}>
+                    <AsyncData error={machinesError} loading={machinesLoading}>
+                        <div>
+                            <MetricFilters sites={sites} selectedSite={selectedSite}
+                                           setSelectedSite={site => {
+                                               setSelectedSite(site);
+                                               setSelectedMachine(undefined);
+                                               setDate(undefined);
+                                           }} machines={machines}
+                                           selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
+                                           date={date} setDate={setDate}/>
+                        </div>
+                    </AsyncData>
                 </AsyncData>
-            </AsyncData>
+            </div>
+            <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0} />
         </div>
     </>);
 }

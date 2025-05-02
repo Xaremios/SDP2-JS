@@ -1,0 +1,26 @@
+import {ArrowDown, ArrowUp} from 'lucide-react';
+
+interface Props {
+    percentage: number;
+    count: number;
+}
+
+export function ScrapStats({percentage, count}: Props) {
+    const isNegative = percentage < 0;
+    const bgColor = isNegative ? 'bg-red-500' : 'bg-green-500';
+    const textColor = isNegative ? 'text-red-500' : 'text-green-500';
+    const ArrowIcon = isNegative ? ArrowDown : ArrowUp;
+
+    return (
+        <div className="bg-white rounded-2xl shadow p-4 w-48 text-center">
+            <div className="flex items-center justify-center gap-1 mb-2">
+                <div className={`${bgColor} rounded-full p-1.5 `}>
+                    <ArrowIcon className={`text-white w-7 h-7 `}/>
+                </div>
+                <span className={`${textColor} font-semibold`}>{`${(percentage * 100).toFixed(1)}%`}</span>
+            </div>
+            <div className="text-2xl font-bold mb-1">{count} {`${count === 1 ? "%%unit" : "%%units"}`}</div>
+            <div className="text-sm text-gray-500">%%of scrap on the site today</div>
+        </div>
+    );
+}

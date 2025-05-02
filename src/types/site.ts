@@ -22,6 +22,7 @@ export interface MachineMetric {
 export interface SiteMetric {
   date: number; // Unix timestamp in milliseconds (as received from backend)
   scrap: number;
+  scrapPercentageChange: number;
   machines: MachineMetric[];
 }
 
