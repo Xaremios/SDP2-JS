@@ -66,6 +66,28 @@ describe('Maintenances list - responsible', () => {
     cy.wait('@getFilteredMaintenances');
     cy.get('[data-cy=maintenance]').should('have.length', 1);
   });
+
+  it('should show all latest maintenances of each machine', () => {
+    cy.intercept(
+      'GET',
+      '/api/sites/1/maintenances*',
+      { fixture: 'maintenances.json' }
+    ).as('getMaintenances');
+
+    cy.intercept(
+        'GET',
+        '/api/sites/1/maintenances?filterLatest=true&filterString=&status=&page=1&amount=10',
+      { fixture: 'maintenances_filter_machine.json' }
+    ).as('getFilteredMaintenances');
+
+    cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
+    cy.wait('@getMaintenances');
+
+    cy.get('[data-cy=maintenance_tab]').click();
+    cy.get('[data-cy=maintenance_checkbox]').click({ force: true });
+    cy.wait('@getFilteredMaintenances');
+    cy.get('[data-cy=maintenance]').should('have.length', 3);
+  });
 })
 
 // describe('Maintenances list - technician', () => {

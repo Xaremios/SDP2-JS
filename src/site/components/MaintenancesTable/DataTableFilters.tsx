@@ -74,6 +74,7 @@ export function DataTableFilters({
               id="per-machine"
               checked={filterLatest}
               onCheckedChange={toggleLatestFilter}
+              data-cy="maintenance_checkbox"
             />
             <label htmlFor="per-machine" className="text-sm">%%Per machine</label>
           </div>
