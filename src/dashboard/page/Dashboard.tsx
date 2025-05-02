@@ -7,6 +7,7 @@ import MetricFilters from "@/dashboard/components/MetricFilters.tsx";
 import AsyncData from "@/components/AsyncData.tsx";
 import {Machine} from "@/types/machine.ts";
 import {ScrapStats} from "@/dashboard/components/ScrapStats.tsx";
+import {ProductionTracking} from "@/dashboard/components/ProductionTracking.tsx";
 
 export function Dashboard() {
     const {
@@ -55,7 +56,7 @@ export function Dashboard() {
     );
 
     const machineMetric = useMemo(() =>
-        siteMetric?.machines?.find(machine => machine.id === selectedMachine?.id), [siteMetric]
+        siteMetric?.machines?.find(machine => machine.id === selectedMachine?.id), [siteMetric, selectedMachine]
     );
 
 
@@ -80,7 +81,15 @@ export function Dashboard() {
                     </AsyncData>
                 </AsyncData>
             </div>
-            <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0} />
+            <div className={"flex gap-8"}>
+                <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
+                <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
+                                    machineName={machineMetric?.id ?? 0}
+                                    unitsOnSite={siteMetric?.machines?.reduce((sum, machine) =>
+                                        sum + machine.unitsProduced, 0) ?? 0}
+                                    uptimeDate={new Intl.DateTimeFormat('en-GB').format(date)}
+                                    uptimePercent={Math.random()}/>
+            </div>
         </div>
     </>);
 }
