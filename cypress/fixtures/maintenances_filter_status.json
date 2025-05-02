@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": 3,
+      "maintenancedate": "2025-03-28T00:00:00.000Z",
+      "status": "IN_PROGRESS",
+      "machine_id": 1,
+      "reporter_id": 10,
+      "Machine": {
+          "code": "MCH-000021",
+          "name": "Haas VF-4 CNC Milling Machine",
+          "site_id": 1
+      },
+      "User": {
+          "firstname": "James",
+          "lastname": "Wilson"
+      }
+  }]
+}

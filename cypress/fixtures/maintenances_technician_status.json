@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+        "id": 54,
+        "maintenancedate": "2025-05-01T00:00:00.000Z",
+        "status": "IN_PROGRESS",
+        "machine_id": 25,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000045",
+            "name": "Stratasys Objet 1000 Plus 3D Printer",
+            "site_id": 5
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    }]
+}
