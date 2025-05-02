@@ -1,6 +1,8 @@
 import { useParams } from 'react-router-dom';
 import MaintenanceArchiveForm from '../components/MaintenanceArchiveForm';
 import SiteReportForm from '../components/SiteReportForm';
+import MachineStatusReport from '../components/MachineStatusReportForm';
+import MaintenanceReportForm from '../components/MaintenanceReportForm';
 
 export default function GenerateReport() {
 
@@ -12,8 +14,12 @@ export default function GenerateReport() {
         return <MaintenanceArchiveForm />;
       case 'site':
         return <SiteReportForm />;
+      case 'machine':
+        return <MachineStatusReport />;
+      case 'maintenance':
+        return <MaintenanceReportForm />;
       default:
-        return <div>Onbekend formulier</div>;
+        return <div>%%Onbekend formulier</div>;
     }
   };
 
