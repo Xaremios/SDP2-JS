@@ -29,7 +29,7 @@ export default function ToolCard({
       }}
     >
       <div
-        className="p-4 h-full flex flex-col bg-[length:30%] sm:bg-[length:25%]"
+        className="p-4 h-full flex flex-col bg-[length:30%] sm:bg-[length:40%]"
         style={{
           backgroundImage: `url(${bgImage})`,
           backgroundPosition: 'left bottom',
