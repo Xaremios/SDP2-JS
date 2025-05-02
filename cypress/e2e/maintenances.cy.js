@@ -88,6 +88,64 @@ describe('Maintenances list - responsible', () => {
     cy.wait('@getFilteredMaintenances');
     cy.get('[data-cy=maintenance]').should('have.length', 3);
   });
+
+  it('should show a message when no maintenances are found', () => {
+    cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
+    cy.get('[data-cy=maintenance_tab]').click();
+
+    cy.get('[data-cy=maintenance_search_input]').clear();
+    cy.get('[data-cy=maintenance_search_input]').type('blablablablablabla');
+    cy.get('[data-cy=no_transactions_message]').should('exist');
+  });
+
+  it('should navigate to maintenance details when clicking a row', () => {
+    cy.intercept(
+      'GET',
+      '/api/sites/1/maintenances*',
+      { fixture: 'maintenances.json' }
+    ).as('getMaintenances');
+
+    cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
+    cy.wait('@getMaintenances');    
+    cy.get('[data-cy=maintenance_tab]').click();
+    cy.get('table tbody tr').eq(0).click();
+    cy.url().should('include', '/maintenances/3');
+  });
+
+  it('should show a loading indicator for a very slow response', () => {
+    cy.intercept(
+      'GET', 
+      '/api/sites/1/maintenances*', 
+      (req) => {
+      req.reply((res) => {
+        res.delay = 5000; // in ms
+        res.fixture = 'maintenances.json';
+      });
+    }).as('slowResponse');
+
+    cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
+    cy.get('[data-cy=maintenance_tab]').click();
+    cy.get('[data-cy=loader]').should('be.visible');
+    cy.wait('@slowResponse');
+    cy.get('[data-cy=loader]').should('not.exist');
+  });
+
+  it('should show an error if the API call fails', () => {
+    cy.intercept(
+      'GET',
+      '/api/sites/1/maintenances*',
+      {
+        statusCode: 500,
+        body: {
+          error: 'Internal server error',
+        },
+      },
+    );
+
+    cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
+    cy.get('[data-cy=maintenance_tab]').click();
+    cy.get('[data-cy=axios_error_message').should('exist');
+  });
 })
 
 // describe('Maintenances list - technician', () => {

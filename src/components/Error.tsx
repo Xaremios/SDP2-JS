@@ -7,7 +7,7 @@ interface ErrorProps {
 export default function Error({ error }: ErrorProps) {
   if (isAxiosError(error)) {
     return (
-      <div className="absolute inset-0 bg-black/75 flex justify-center items-center z-50">
+      <div className="absolute inset-0 bg-black/75 flex justify-center items-center z-50" data-cy="axios_error_message">
         <div className="bg-white p-6 rounded-lg shadow-lg max-w-lg w-full">
           <h4 className="text-xl font-semibold mb-1">Oops, something went wrong</h4>
           <p className="text-red-600">
