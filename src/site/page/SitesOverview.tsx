@@ -3,12 +3,9 @@ import { DataTable } from '../components/SitesTable/Table';
 import useSWR from 'swr';
 import { getAllWithCount } from '@/api';
 import { Site } from '@/types/site';
-import { Button } from '@/components/ui/button';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
-import { useContext, useEffect, useState } from 'react';
-import { UserContext } from '@/contexts/Auth.context';
-import { hasRole } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
 export default function SitesOverview() {
   const [pagination, setPagination] = useState({
@@ -26,8 +23,6 @@ export default function SitesOverview() {
   const sites: Site[] = data?.items ?? [];
   const totalCount: number = data?.totalCount ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize);
-
-  const { user } = useContext(UserContext);
   
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -53,9 +48,6 @@ export default function SitesOverview() {
   return (
     <div className="container w-auto fullheight">
       <div className="h-lvh w-lvw p-6 lg:p-18 bg-gray-50">
-        {(hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR')) || hasRole(user, 'RESPONSIBLE') && (
-          <Button><Link to={'/sites/new'}>Add site</Link></Button>
-        )}
         <AsyncData error={sitesError} loading={sitesLoading}>
           <DataTable
             columns={columns}
