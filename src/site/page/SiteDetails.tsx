@@ -152,7 +152,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
             <Tabs defaultValue="machines">
               <TabsList className="flex space-x-4 mb-4">
                 <TabsTrigger value="machines">Machines</TabsTrigger>
-                <TabsTrigger value="maintenances">Maintenances</TabsTrigger>
+                <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
               </TabsList>
 
               {/* Machines Tab Content */}

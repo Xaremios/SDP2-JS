@@ -84,6 +84,7 @@ export function DataTable<TData extends HasId, TValue>({
                       navigate('/maintenances/' + row.original.id);
                       e.stopPropagation();
                     }}
+                    data-cy="maintenance"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id} className="pl-8 text-left">
