@@ -7,8 +7,8 @@ export function WelcomeCard() {
     const {user} = useContext(UserContext);
 
     return (
-        <div style={{ backgroundImage: `url(${WelcomeSplash})` }}
-             className="bg-cover bg-center text-white py-4 w-100 rounded-2xl flex flex-col items-start pl-8 min-h-48">
+        <div style={{backgroundImage: `url(${WelcomeSplash})`}}
+             className="bg-cover bg-center text-white py-4 w-100 rounded-2xl flex flex-col items-start pl-8 min-h-48 min-w-98">
             <h2>
                 %%Welcome
             </h2>
