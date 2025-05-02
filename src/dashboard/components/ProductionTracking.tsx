@@ -33,14 +33,18 @@ function CircularProgress({
         <svg width={size} height={size} className="mx-auto">
             <defs>
                 <linearGradient id="gradUptime" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00CC88"/>
-                    <stop offset="100%" stopColor="#00FFA5"/>
+                    <stop offset="0%" stopColor="#00CC88" stopOpacity="1"/>
+                    <stop offset="100%" stopColor="#00FFA5" stopOpacity="0"/>
+                </linearGradient>
+                <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1"/>
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0"/>
                 </linearGradient>
             </defs>
             <circle
                 className="text-gray-200"
                 strokeWidth={strokeWidth}
-                stroke="currentColor"
+                stroke="url(#background)"
                 fill="transparent"
                 r={radius}
                 cx={size / 2}
@@ -50,6 +54,7 @@ function CircularProgress({
                 className="transition-stroke-dashoffset"
                 strokeWidth={strokeWidth}
                 stroke="url(#gradUptime)"
+                strokeLinecap="round"
                 fill="transparent"
                 strokeDasharray={circumference}
                 strokeDashoffset={offset}
