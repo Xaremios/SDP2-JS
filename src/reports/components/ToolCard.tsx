@@ -47,7 +47,7 @@ export default function ToolCard({
           variant="ghost"
           className="text-white border-1 border-white hover:bg-white hover:text-black ml-auto"
         >
-          <Link to={'/tools'}>%%Genereer</Link>
+          <Link to={'/tools/generate'}>%%Genereer</Link>
         </Button>
       </div>
     </div>

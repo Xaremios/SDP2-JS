@@ -10,6 +10,7 @@ import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
 import ToolsMainPage from './reports/page/ToolsMainPage.tsx';
+import GenerateReport from './reports/page/GenerateReport.tsx';
 import React from 'react';
 
 const router = createBrowserRouter([
@@ -80,6 +81,16 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <ToolsMainPage />,
+          },
+          {
+            path: 'generate',
+            element: <PrivateRoute />,
+            children: [
+              {
+                index: true,
+                element: <GenerateReport />,
+              },
+            ],
           },
         ],
       },
