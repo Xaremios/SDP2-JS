@@ -68,9 +68,9 @@ export const columns: ColumnDef<Maintenance>[] = [
       };
 
       const statusLabels: Record<maintenanceStatus, string> = {
-        [maintenanceStatus.COMPLETED]: 'Voltooid',
-        [maintenanceStatus.IN_PROGRESS]: 'In uitvoering',
-        [maintenanceStatus.SCHEDULED]: 'Ingepland',
+        [maintenanceStatus.COMPLETED]: '%%Voltooid',
+        [maintenanceStatus.IN_PROGRESS]: '%%In uitvoering',
+        [maintenanceStatus.SCHEDULED]: '%%Ingepland',
       };
 
       return (

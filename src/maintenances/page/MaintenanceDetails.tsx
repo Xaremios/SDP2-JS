@@ -20,9 +20,9 @@ export default function MaintenanceDetails() {
   };
   
   const statusLabels: Record<string, string> = {
-    COMPLETED: 'Voltooid',
-    IN_PROGRESS: 'In uitvoering',
-    SCHEDULED: 'Ingepland',
+    COMPLETED: '%%Voltooid',
+    IN_PROGRESS: '%%In uitvoering',
+    SCHEDULED: '%%Ingepland',
   };  
 
   const { 
