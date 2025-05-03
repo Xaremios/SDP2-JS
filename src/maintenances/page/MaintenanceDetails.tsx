@@ -20,9 +20,9 @@ export default function MaintenanceDetails() {
   };
   
   const statusLabels: Record<string, string> = {
-    COMPLETED: 'Voltooid',
-    IN_PROGRESS: 'In uitvoering',
-    SCHEDULED: 'Ingepland',
+    COMPLETED: '%%Voltooid',
+    IN_PROGRESS: '%%In uitvoering',
+    SCHEDULED: '%%Ingepland',
   };  
 
   const { 
@@ -147,13 +147,6 @@ export default function MaintenanceDetails() {
                 <p className="mt-5 flex text-left">
                   <span className="font-bold mr-3">%%Reden:</span>
                   <span className="flex-1" data-cy="maintenance_details_reason">
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
                     {maintenance?.reason}
                   </span>
                 </p>
