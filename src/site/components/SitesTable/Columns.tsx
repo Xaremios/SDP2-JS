@@ -9,7 +9,7 @@ export const columns: ColumnDef<Site>[] = [
     header: '%%name',
     cell: ({ getValue }) => {
       const name = getValue() as string;
-      return <span className="font-bold">{name}</span>;
+      return <span className="font-bold" data-cy="site_name">{name}</span>;
     },
   },   
   {
@@ -40,20 +40,21 @@ export const columns: ColumnDef<Site>[] = [
     cell: ({ row }) => {
       const site = row.original;
   
-      return (
+      return (        
         <Link to={`/sites/${site.id}/edit`} onClick={(e) => e.stopPropagation()}>
           <Button
             variant="ghost"
             size="icon"
             className={`
-              opacity-0 group-hover:opacity-100 transition-opacity
+              opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity
               cursor-pointer w-10 h-10 
               bg-transparent hover:bg-blue-100 
               text-blue-600 hover:text-blue-700
               flex items-center justify-center
             `}
+            data-cy='site_edit_btn'
           >
-            <FilePenIcon className="w-10 h-10" />
+            <FilePenIcon className="w-10 h-10"/>
           </Button>
         </Link>
       );

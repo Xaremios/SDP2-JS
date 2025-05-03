@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+        "id": 54,
+        "maintenancedate": "2025-05-01T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 25,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000045",
+            "name": "Stratasys Objet 1000 Plus 3D Printer",
+            "site_id": 5
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 45,
+        "maintenancedate": "2025-03-27T00:00:00.000Z",
+        "status": "SCHEDULED",
+        "machine_id": 21,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000041",
+            "name": "Sodick AD55L EDM Machine",
+            "site_id": 1
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 5,
+        "maintenancedate": "2025-03-26T00:00:00.000Z",
+        "status": "SCHEDULED",
+        "machine_id": 2,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000022",
+            "name": "KUKA KR 210 Industrial Robot",
+            "site_id": 2
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 23,
+        "maintenancedate": "2025-03-25T00:00:00.000Z",
+        "status": "SCHEDULED",
+        "machine_id": 10,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000030",
+            "name": "Universal Laser Systems VLS 6.60",
+            "site_id": 10
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 11,
+        "maintenancedate": "2025-03-23T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 5,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000025",
+            "name": "Mitsubishi Electric EA12S EDM Machine",
+            "site_id": 5
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 26,
+        "maintenancedate": "2025-03-23T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 12,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000032",
+            "name": "Mitsubishi iNspire EX 3015 Fiber Laser",
+            "site_id": 2
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 34,
+        "maintenancedate": "2025-03-23T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 16,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000036",
+            "name": "Cincinnati 750-5 CNC Vertical Mill",
+            "site_id": 6
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 50,
+        "maintenancedate": "2025-03-23T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 24,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000044",
+            "name": "Okuma Multus U3000 CNC Machine",
+            "site_id": 4
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 1,
+        "maintenancedate": "2025-03-22T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 1,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000021",
+            "name": "Haas VF-4 CNC Milling Machine",
+            "site_id": 1
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    }]
+}

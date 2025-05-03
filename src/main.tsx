@@ -9,8 +9,12 @@ import PrivateRoute from '@/components/PrivateRoute.tsx';
 import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
+import ToolsMainPage from './reports/page/ToolsMainPage.tsx';
+import GenerateReport from './reports/page/GenerateReport.tsx';
 import MachineDetails from './machine/page/MachineDetails.tsx';
 import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
+import MaintenancesOverview from './maintenances/page/MaintenancesOverview.tsx';
+import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 
 const router = createBrowserRouter([
   {
@@ -22,6 +26,10 @@ const router = createBrowserRouter([
           {
             path: '/',
             element: <App />,
+          },
+          {
+            path: '/dashboard',
+            element: <Dashboard />,
           },
         ],
       },
@@ -78,12 +86,36 @@ const router = createBrowserRouter([
         element: <PrivateRoute />,
         children: [
           {
+            index: true,
+            element: <MaintenancesOverview />,
+          },
+          {
             path: ':id',
             element: <PrivateRoute />,
             children: [
               {
                 index: true,
                 element: <MaintenanceDetails />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/tools',
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <ToolsMainPage />,
+          },
+          {
+            path: 'generate/:type',
+            element: <PrivateRoute />,
+            children: [
+              {
+                index: true,
+                element: <GenerateReport />,
               },
             ],
           },

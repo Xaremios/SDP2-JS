@@ -19,7 +19,7 @@ export const columns: ColumnDef<Maintenance>[] = [
     header: '%%datum',
     cell: ({ getValue }) => {
       const dateValue = getValue() as string | null;
-      return <span>{formatDate(dateValue)}</span>;
+      return <span data-cy="maintenance_date">{formatDate(dateValue)}</span>;
     },
   },
   {
@@ -68,9 +68,9 @@ export const columns: ColumnDef<Maintenance>[] = [
       };
 
       const statusLabels: Record<maintenanceStatus, string> = {
-        [maintenanceStatus.COMPLETED]: 'Voltooid',
-        [maintenanceStatus.IN_PROGRESS]: 'In uitvoering',
-        [maintenanceStatus.SCHEDULED]: 'Ingepland',
+        [maintenanceStatus.COMPLETED]: '%%Voltooid',
+        [maintenanceStatus.IN_PROGRESS]: '%%In uitvoering',
+        [maintenanceStatus.SCHEDULED]: '%%Ingepland',
       };
 
       return (
