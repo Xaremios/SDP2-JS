@@ -19,7 +19,7 @@ export const columns: ColumnDef<Maintenance>[] = [
     header: '%%datum',
     cell: ({ getValue }) => {
       const dateValue = getValue() as string | null;
-      return <span>{formatDate(dateValue)}</span>;
+      return <span data-cy="maintenance_date">{formatDate(dateValue)}</span>;
     },
   },
   {

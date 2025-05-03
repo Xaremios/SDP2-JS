@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "id": 3,
+      "maintenancedate": "2025-03-28T00:00:00.000Z",
+      "status": "IN_PROGRESS",
+      "machine_id": 1,
+      "reporter_id": 10,
+      "Machine": {
+          "code": "MCH-000021",
+          "name": "Haas VF-4 CNC Milling Machine",
+          "site_id": 1
+      },
+      "User": {
+          "firstname": "James",
+          "lastname": "Wilson"
+      }
+  },
+  {
+      "id": 45,
+      "maintenancedate": "2025-03-27T00:00:00.000Z",
+      "status": "SCHEDULED",
+      "machine_id": 21,
+      "reporter_id": 4,
+      "Machine": {
+          "code": "MCH-000041",
+          "name": "Sodick AD55L EDM Machine",
+          "site_id": 1
+      },
+      "User": {
+          "firstname": "Technician",
+          "lastname": "Technician"
+      }
+  },
+  {
+      "id": 25,
+      "maintenancedate": "2025-03-23T00:00:00.000Z",
+      "status": "SCHEDULED",
+      "machine_id": 11,
+      "reporter_id": 7,
+      "Machine": {
+          "code": "MCH-000031",
+          "name": "Thermo Fisher Scientific Attune NxT Flow Cytometer",
+          "site_id": 1
+      },
+      "User": {
+          "firstname": "Maria",
+          "lastname": "Johnson"
+      }
+  }]
+}
