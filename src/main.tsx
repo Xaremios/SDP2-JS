@@ -9,6 +9,7 @@ import PrivateRoute from '@/components/PrivateRoute.tsx';
 import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
+import MachineDetails from './machine/page/MachineDetails.tsx';
 import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 
@@ -71,7 +72,7 @@ const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <App />,
+                element: <MachineDetails />,
               },
             ],
           },

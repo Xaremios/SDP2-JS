@@ -4,8 +4,6 @@ import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
 import { columns as machineColumns } from '../components/MachinesTable/Columns';
 import { columns as maintenanceColumns } from '../components/MaintenancesTable/Columns';
-import { DataTable } from '../components/MachinesTable/Table';
-import { columns } from '../components/MachinesTable/Columns';
 //import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -32,14 +30,22 @@ export default function SiteDetails() {
   const [filterMaintenanceStatus, setFilterMaintenanceStatus] = useState<string>('');
   const [filterLatest, setFilterLatest] = useState<boolean>(false);
   
-  const [filterString, setFilterString] = useState<string>('');
-  const [debouncedFilterString] = useDebounce(filterString, 300);
+  const [machineFilterString, setMachineFilterString] = useState<string>('');
+  const [debouncedMachineFilterString] = useDebounce(machineFilterString, 300);
+  const [maintenanceFilterString, setMaintenanceFilterString] = useState<string>('');
+  const [debouncedMaintenanceFilterString] = useDebounce(maintenanceFilterString, 300);
 
-  const [pagination, setPagination] = useState({
+  const [machinePagination, setMachinePagination] = useState({
     pageIndex: 0,
     pageSize: 10,
   });
-  const { pageIndex, pageSize } = pagination;
+  const { pageIndex: machinePageIndex, pageSize: machinePageSize } = machinePagination;
+
+  const [maintenancePagination, setMaintenancePagination] = useState({
+    pageIndex: 0,
+    pageSize: 5,
+  });
+  const { pageIndex: maintenancePageIndex, pageSize: maintenancePageSize } = maintenancePagination;
 
   const {
     data: site,
@@ -58,8 +64,8 @@ export default function SiteDetails() {
     isLoading: isLoadingMachines,
     error: errorMachines,
   } = useSWR<{items: Machine[], totalCount: number}>(
-    `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedFilterString}&
-filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${pageIndex + 1}&amount=${pageSize}`,
+    `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedMachineFilterString}&
+filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${machinePageIndex + 1}&amount=${machinePageSize}`,
     getAllWithCount);
 
   const {
@@ -67,13 +73,16 @@ filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&pa
     isLoading: isLoadingMaintenances,
     error: errorMaintenances,
   } = useSWR<{items: Maintenance[], 
-    totalCount: number}>(`/sites/${id}/maintenances?filterLatest=${filterLatest}&filterString=${debouncedFilterString}&
-status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, getAllWithCount);
+    totalCount: number}>(`/sites/${id}/maintenances?filterLatest=${filterLatest}&filterString=${debouncedMaintenanceFilterString}&
+status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${maintenancePageSize}`, getAllWithCount);
 
   const machines: Machine[] = machineData?.items ?? [];
+  const totalMachinesCount: number = machineData?.totalCount ?? 0;
+  const machinePageCount = Math.ceil(totalMachinesCount / machinePageSize);
+
   const maintenances: Maintenance[] = maintenanceData?.items ?? [];
-  const totalCount: number = machineData?.totalCount ?? 0;
-  const pageCount = Math.ceil(totalCount / pageSize);
+  const totalMaintenancesCount: number = maintenanceData?.totalCount ?? 0;
+  const maintenancePageCount = Math.ceil(totalMaintenancesCount / maintenancePageSize);
 
   /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
 
@@ -85,18 +94,39 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
   // Sync pagination state to URL params
   useEffect(() => {
-    setSearchParams({
-      page: (pageIndex + 1).toString(),
-      amount: pageSize.toString(),
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      params.set('machinePage', (machinePageIndex + 1).toString());
+      params.set('machineAmount', machinePageSize.toString());
+      return params;
     });
-  }, [pageIndex, pageSize, setSearchParams]);
+  }, [machinePageIndex, machinePageSize, setSearchParams]);
+  
+  useEffect(() => {
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      params.set('maintenancePage', (maintenancePageIndex + 1).toString());
+      params.set('maintenanceAmount', maintenancePageSize.toString());
+      return params;
+    });
+  }, [maintenancePageIndex, maintenancePageSize, setSearchParams]);
 
   // Sync pagination state when opening the page
   useEffect(() => {
-    const pageParam = parseInt(searchParams.get('page') || '1', 10);
-    const amountParam = parseInt(searchParams.get('amount') || '10', 10);
+    const pageParam = parseInt(searchParams.get('machinePage') || '1', 10);
+    const amountParam = parseInt(searchParams.get('machineAmount') || '10', 10);
 
-    setPagination({
+    setMachinePagination({
+      pageIndex: pageParam - 1,
+      pageSize: amountParam,
+    });
+  }, [searchParams]);
+
+  useEffect(() => {
+    const pageParam = parseInt(searchParams.get('maintenancePage') || '1', 10);
+    const amountParam = parseInt(searchParams.get('maintenanceAmount') || '10', 10);
+
+    setMaintenancePagination({
       pageIndex: pageParam - 1,
       pageSize: amountParam,
     });
@@ -182,19 +212,19 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
                   filterActive={filterActive}
                   filterProductionStatus={filterProductionStatus}
                   filterStatus={filterStatus}
-                  filterString={filterString}
+                  filterString={machineFilterString}
                   onFilterActiveChange={setFilterActive}
                   onFilterProductionStatusChange={setFilterProductionStatus}
                   onFilterStatusChange={setFilterStatus}
-                  onFilterStringChange={setFilterString}
+                  onFilterStringChange={setMachineFilterString}
                 />
                 <AsyncData loading={isLoadingMachines} error={errorMachines}>
                   <MachineTable
                     columns={machineColumns}
                     data={machines}
-                    pageCount={pageCount}
-                    pagination={pagination}
-                    onPaginationChange={setPagination}
+                    pageCount={machinePageCount}
+                    pagination={machinePagination}
+                    onPaginationChange={setMachinePagination}
                   /*saveMachine={saveMachine}*/
                   />
                 </AsyncData>
@@ -205,18 +235,18 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
                 <MaintenanceDataTableFilters
                   filterLatest={filterLatest}
                   filterMaintenanceStatus={filterMaintenanceStatus}
-                  filterString={filterString}
+                  filterString={maintenanceFilterString}
                   onFilterLatestChange={setFilterLatest}
                   onFilterMaintenanceStatusChange={setFilterMaintenanceStatus}
-                  onFilterStringChange={setFilterString}
+                  onFilterStringChange={setMaintenanceFilterString}
                 />
                 <AsyncData loading={isLoadingMaintenances} error={errorMaintenances}>
                   <MaintenanceTable 
                     columns={maintenanceColumns} 
                     data={maintenances}
-                    pageCount={pageCount}
-                    pagination={pagination}
-                    onPaginationChange={setPagination}
+                    pageCount={maintenancePageCount}
+                    pagination={maintenancePagination}
+                    onPaginationChange={setMaintenancePagination}
                   />
                 </AsyncData>
               </TabsContent>
