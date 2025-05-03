@@ -1,14 +1,14 @@
 import {
   ColumnDef,
-  ColumnFiltersState,
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
   getPaginationRowModel,
   OnChangeFn,
   PaginationState,
   useReactTable,
 } from '@tanstack/react-table';
+
+import { Button } from '@/components/ui/button';
 
 import {
   Table,
@@ -16,17 +16,10 @@ import {
   TableCell,
   TableRow,
 } from '@/components/ui/table';
-import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import { DataTableHeader } from '../GeneralTable/TableHeader';
 import { EmptyState } from '../GeneralTable/EmptyState';
 import { UserContext } from '@/contexts/Auth.context';
 import { hasRole } from '@/lib/utils';
-
-import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
-import { PlusIcon } from 'lucide-react';
-import { SearchIcon } from 'lucide-react';
 
 import { useNavigate } from 'react-router-dom';
 import * as React from 'react';
@@ -50,10 +43,6 @@ export function DataTable<TData extends HasId, TValue>({
   pagination,
   onPaginationChange,
 }: DataTableProps<TData, TValue>) {
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([
-    { id: 'active', value: true },
-  ]);
-
   const { user } = React.useContext(UserContext);
 
   const columnVisibility = React.useMemo(() => ({
@@ -64,15 +53,12 @@ export function DataTable<TData extends HasId, TValue>({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     manualPagination: true,
     pageCount,
-    onColumnFiltersChange: setColumnFilters,
     onPaginationChange,
     globalFilterFn: 'includesString',
     state: {
-      columnFilters,
       pagination,
     },
     initialState: {
@@ -82,48 +68,8 @@ export function DataTable<TData extends HasId, TValue>({
 
   const navigate = useNavigate();
 
-  const toggleActiveFilter = (checked: boolean) => {
-    setColumnFilters((prev) => {
-      const withoutActive = prev.filter((f) => f.id !== 'active');
-      if (checked) return [...withoutActive, { id: 'active', value: true }];
-      else return [...withoutActive, { id: 'active', value: false }];
-    });
-  };
-
   return (
     <>
-      {/* Filters */}
-      <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
-        <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
-          <h1 className="text-3xl font-bold">%%Overzicht sites</h1>
-          <Link to="/sites/new">
-            <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">      
-              <PlusIcon></PlusIcon>
-            </Button>
-          </Link>
-        </div>
-        <div className="flex items-center justify-center lg:justify-end gap-4 mt-8 lg:mt-0 w-full">
-          <div className="flex items-center space-x-2">
-            <span className="text-sm">%%Actief: </span>
-            <Switch
-              checked={!!columnFilters.find((f) => f.id === 'active' && f.value === true)}
-              onCheckedChange={toggleActiveFilter}
-              className="data-[state=checked]:bg-blue-500 bg-gray-300 transition-colors cursor-pointer"
-            />
-          </div>
-          <div className="relative w-full max-w-sm">
-            <Input
-              placeholder="Filter"
-              onChange={(e) => table.setGlobalFilter(String(e.target.value))}
-              className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500 
-              focus:ring-0 rounded-none pr-10"
-            />
-            <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 
-            text-gray-400 w-4 h-4 pointer-events-none" />
-          </div>
-        </div>
-      </div>
-
       <div>
         {/* Table */}
         <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
@@ -143,6 +89,7 @@ export function DataTable<TData extends HasId, TValue>({
                       navigate('/sites/' + row.original.id);
                       e.stopPropagation();
                     }}
+                    data-cy="site"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id} className="pl-8 text-left">
