@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "name": "Test Site",
+  "street": "Teststraat",
+  "streetnumber": "123",
+  "box": "A",
+  "zipcode": "9000",
+  "city": "Gent",
+  "country": "Belgium",
+  "responsible": {
+    "id": 2,
+    "firstname": "Firstname",
+    "lastname": "Lastname",
+    "role": "responsible"
+  },
+  "active": true
+}

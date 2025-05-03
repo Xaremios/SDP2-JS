@@ -10,7 +10,7 @@ import SitesOverview from '@/site/page/SitesOverview.tsx';
 import AddOrEditSite from './site/page/AddOrEditSite.tsx';
 import SiteDetails from './site/page/SiteDetails.tsx';
 import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
-import React from 'react';
+import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 
 const router = createBrowserRouter([
   {
@@ -22,6 +22,10 @@ const router = createBrowserRouter([
           {
             path: '/',
             element: <App />,
+          },
+          {
+            path: '/dashboard',
+            element: <Dashboard />,
           },
         ],
       },
