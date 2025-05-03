@@ -80,15 +80,9 @@ filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&pa
 
   return (
     <div className="container w-auto fullheight">
-<<<<<<< HEAD
-      <AsyncData 
+      <AsyncData
         loading={isLoadingSites}
         error={errorSites}
-=======
-      <AsyncData
-        loading={isLoadingSites || isLoadingMachines}
-        error={errorSites || errorMachines}
->>>>>>> origin/main
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -151,8 +145,7 @@ filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&pa
           </div>
 
           {/* Main content - table */}
-<<<<<<< HEAD
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
+          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30" data-cy="machines-table">
             <DataTableFilters
               filterActive={filterActive}
               filterProductionStatus={filterProductionStatus}
@@ -173,16 +166,6 @@ filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&pa
               /*saveMachine={saveMachine}*/
               />
             </AsyncData>
-=======
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30" data-cy="machines-table">
-            <DataTable
-              columns={columns}
-              data={machines}
-              pageCount={pageCount}
-              pagination={pagination}
-              onPaginationChange={setPagination}
-            />
->>>>>>> origin/main
           </div>
         </div>
       </AsyncData>
