@@ -4,8 +4,6 @@ import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
 import { columns as machineColumns } from '../components/MachinesTable/Columns';
 import { columns as maintenanceColumns } from '../components/MaintenancesTable/Columns';
-import { DataTable } from '../components/MachinesTable/Table';
-import { columns } from '../components/MachinesTable/Columns';
 //import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
