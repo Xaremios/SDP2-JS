@@ -94,43 +94,44 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
 
   // Sync pagination state to URL params
   useEffect(() => {
-    setSearchParams((prev) => {
-      const params = new URLSearchParams(prev);
-      params.set('machinePage', (machinePageIndex + 1).toString());
-      params.set('machineAmount', machinePageSize.toString());
-      return params;
-    });
-  }, [machinePageIndex, machinePageSize, setSearchParams]);
+    const nextPage    = (machinePageIndex + 1).toString();
+    const nextAmount  = machinePageSize.toString();
+    const currentPage = searchParams.get('machinePage');
+    const currentAmt  = searchParams.get('machineAmount');
+
+    // only if different
+    if (currentPage !== nextPage || currentAmt !== nextAmount) {
+      const p = new URLSearchParams(searchParams);
+      p.set('machinePage', nextPage);
+      p.set('machineAmount', nextAmount);
+      setSearchParams(p, { replace: true });
+    }
+  }, [machinePageIndex, machinePageSize, searchParams, setSearchParams]);
   
   useEffect(() => {
-    setSearchParams((prev) => {
-      const params = new URLSearchParams(prev);
-      params.set('maintenancePage', (maintenancePageIndex + 1).toString());
-      params.set('maintenanceAmount', maintenancePageSize.toString());
-      return params;
-    });
-  }, [maintenancePageIndex, maintenancePageSize, setSearchParams]);
+    const nextPage    = (maintenancePageIndex + 1).toString();
+    const nextAmount  = maintenancePageSize.toString();
+    const currentPage = searchParams.get('maintenancePage');
+    const currentAmt  = searchParams.get('maintenanceAmount');
+
+    if (currentPage !== nextPage || currentAmt !== nextAmount) {
+      const p = new URLSearchParams(searchParams);
+      p.set('maintenancePage', nextPage);
+      p.set('maintenanceAmount', nextAmount);
+      setSearchParams(p, { replace: true });
+    }
+  }, [maintenancePageIndex, maintenancePageSize, searchParams, setSearchParams]);
 
   // Sync pagination state when opening the page
   useEffect(() => {
-    const pageParam = parseInt(searchParams.get('machinePage') || '1', 10);
-    const amountParam = parseInt(searchParams.get('machineAmount') || '10', 10);
+    const mPage  = parseInt(searchParams.get('machinePage')    ?? '1', 10);
+    const mSize  = parseInt(searchParams.get('machineAmount')  ?? '10', 10);
+    const mtPage = parseInt(searchParams.get('maintenancePage')?? '1', 10);
+    const mtSize = parseInt(searchParams.get('maintenanceAmount')?? '10', 10);
 
-    setMachinePagination({
-      pageIndex: pageParam - 1,
-      pageSize: amountParam,
-    });
-  }, [searchParams]);
-
-  useEffect(() => {
-    const pageParam = parseInt(searchParams.get('maintenancePage') || '1', 10);
-    const amountParam = parseInt(searchParams.get('maintenanceAmount') || '10', 10);
-
-    setMaintenancePagination({
-      pageIndex: pageParam - 1,
-      pageSize: amountParam,
-    });
-  }, [searchParams]);
+    setMachinePagination({ pageIndex: mPage - 1, pageSize: mSize });
+    setMaintenancePagination({ pageIndex: mtPage - 1, pageSize: mtSize });
+  }, []);
 
   return (
     <div className="container w-auto fullheight">
