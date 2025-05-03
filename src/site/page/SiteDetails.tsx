@@ -90,15 +90,9 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
   return (
     <div className="container w-auto fullheight">
-<<<<<<< HEAD
-      <AsyncData 
+      <AsyncData
         loading={isLoadingSites}
         error={errorSites}
-=======
-      <AsyncData
-        loading={isLoadingSites || isLoadingMachines}
-        error={errorSites || errorMachines}
->>>>>>> origin/main
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -153,18 +147,14 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
                   </p>
                 </div>
               </div>
-<<<<<<< HEAD
-=======
               <Button data-cy="consult-maintenance-button"
                 className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
                 %%Onderhouden raadplegen
               </Button>
->>>>>>> origin/main
             </div>
           </div>
 
           {/* Main content - table */}
-<<<<<<< HEAD
           <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
             <Tabs defaultValue="machines">
               <TabsList className="flex space-x-4 mb-4">
@@ -173,7 +163,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
               </TabsList>
 
               {/* Machines Tab Content */}
-              <TabsContent value="machines">
+              <TabsContent value="machines" data-cy="machines-table">
                 <AsyncData loading={isLoadingMachines} error={errorMachines}>
                   <MachineTable 
                     columns={machineColumns} 
@@ -207,16 +197,6 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
                 </AsyncData>
               </TabsContent>
             </Tabs>
-=======
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30" data-cy="machines-table">
-            <DataTable
-              columns={columns}
-              data={machines}
-              pageCount={pageCount}
-              pagination={pagination}
-              onPaginationChange={setPagination}
-            />
->>>>>>> origin/main
           </div>
         </div>
       </AsyncData>
