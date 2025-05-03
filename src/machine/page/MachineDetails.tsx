@@ -128,19 +128,21 @@ export default function MachineDetails() {
 
               {/* Title + technician */}
               <div className="flex pb-6">
-                <h2 className="text-3xl font-bold">{machine?.name}</h2>
+                <h2 className="text-3xl font-bold" data-cy="machine_name">{machine?.name}</h2>
                 <div className={`w-5 h-5 mt-2 rounded-full ml-3 mr-2 min-w-5
                   ${machine?.status === 'RUNNING' && machine?.productionstatus === 
-                  'HEALTHY' ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                  'HEALTHY' ? 'bg-green-500' : 'bg-red-500'}`}
+                data-cy="machine_status_circle"></div>
               </div>
               <h3 className="text-sm text-gray-700 pt-6 font-normal">%%Technieker:</h3>
               <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
                                 rounded-xl md:rounded-none">
                 <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
-                                  justify-center text-sm font-medium p-5 my-2 mr-3">
+                                  justify-center text-sm font-medium p-5 my-2 mr-3"
+                >
                   {machine?.User?.firstname?.charAt(0)}.{machine?.User?.lastname?.charAt(0)}.
                 </div>
-                <p className="text-sm font-bold text-gray-600">
+                <p className="text-sm font-bold text-gray-600" data-cy="machine_technician">
                   {machine?.User?.firstname} {machine?.User?.lastname}
                 </p>
               </div>
@@ -200,7 +202,8 @@ export default function MachineDetails() {
                 </div>
                 <div className="grid grid-cols-2">
                   <span className="font-bold">Laatste onderhoud:</span>
-                  <span>{lastMaintenance ? formatLastMaintenanceDate(lastMaintenance.maintenancedate) : '—'}</span>
+                  <span data-cy="machine_lmdate">
+                    {lastMaintenance ? formatLastMaintenanceDate(lastMaintenance.maintenancedate) : '—'}</span>
                 </div>
                 <hr className="my-8 border-t border-gray-200" />
               </div>
@@ -208,12 +211,14 @@ export default function MachineDetails() {
               <div className="flex justify-between items-center gap-6 w-full pb-20">
                 <Button disabled={machine?.status === 'RUNNING'}
                   onClick={handleStart} 
-                  className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1">
+                  className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1"
+                  data-cy="machine_start_button">
                   %%Starten
                 </Button>
                 <Button disabled={machine?.status !== 'RUNNING'} 
                   onClick={handleStop}
-                  className="text-md cursor-pointer bg-red-500 hover:bg-red-400 flex-1">
+                  className="text-md cursor-pointer bg-red-500 hover:bg-red-400 flex-1"
+                  data-cy="machine_stop_button">
                   %%Stoppen
                 </Button>
               </div>
@@ -234,6 +239,7 @@ export default function MachineDetails() {
                   src="../../../src/assets/images/machine-placeholder.jpg"
                   alt="Description of image"
                   className="w-full h-full object-cover"
+                  data-cy="machine_img_placeholder"
                 />
               )}
             
@@ -261,7 +267,7 @@ export default function MachineDetails() {
                   className="text-md cursor-pointer bg-blue-500 hover:bg-blue-400 w-full mb-3">
                   %%Onderhoud aanvragen
                 </Button>
-                <Button
+                <Button data-cy="maintenance_view_button"
                   className="text-sm font-bold underline text-black bg-transparent 
                             hover:underline hover:bg-transparent cursor-pointer pb-3 w-full"
                   onClick={(e) => {
