@@ -11,7 +11,7 @@ export interface Machine extends Entity {
   status: machineStatus;
   productionstatus: productionStatus;
   last_downtime: string;
-  site: Pick<Site, 'id' | 'name' | 'box' | 'city' | 'street' | 'streetnumber' | 'zipcode' | 'responsible' >;
+  Site: Pick<Site, 'id' | 'name' | 'box' | 'city' | 'street' | 'streetnumber' | 'zipcode' | 'responsible' >;
   technician: Pick<User, 'id' | 'firstname' | 'lastname' | 'role'>;
   active: boolean;
   image: string | null;

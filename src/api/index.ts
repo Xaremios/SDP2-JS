@@ -53,6 +53,11 @@ export async function getAll(url: string) {
   return data.items;
 }
 
+export async function getAllWithCount(url: string) {
+  const { data } = await axios.get(url);
+  return data;
+}
+
 export async function getById(url: string) {
   const {data} = await axios.get(url);
   return data;
@@ -66,7 +71,7 @@ export const post = async <T>(url: string, {arg}: { arg: T }) => {
 /*
 export const save = async <T extends { id?: number }>(
   url: string,
-  { arg: { id, ...data } }: { arg: T }
+  { arg: { id, ...data } }: { arg: T },
 ): Promise<void> => {
   await axios({
     method: id ? 'PUT' : 'POST',

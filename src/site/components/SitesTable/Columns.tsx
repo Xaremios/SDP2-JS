@@ -46,7 +46,7 @@ export const columns: ColumnDef<Site>[] = [
             variant="ghost"
             size="icon"
             className={`
-              opacity-0 group-hover:opacity-100 transition-opacity
+              opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity
               cursor-pointer w-10 h-10 
               bg-transparent hover:bg-blue-100 
               text-blue-600 hover:text-blue-700
