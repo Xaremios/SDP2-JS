@@ -17,16 +17,20 @@ import { Machine } from '@/types/machine';
 import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
+import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
 
 export default function SiteDetails() {
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
-  const [filterString, setFilterString] = useState<string>('');
+  const [filterActive, setFilterActive] = useState<boolean>(true);
+  const [filterStatus, setFilterStatus] = useState<string>('');
+  const [filterProductionStatus, setFilterProductionStatus] = useState<string>('');
   const [filterMaintenanceStatus, setFilterMaintenanceStatus] = useState<string>('');
   const [filterLatest, setFilterLatest] = useState<boolean>(false);
-
+  
+  const [filterString, setFilterString] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
 
   const [pagination, setPagination] = useState({
@@ -45,7 +49,9 @@ export default function SiteDetails() {
     data: machineData,
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<{ items: Machine[], totalCount: number }>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
+  } = useSWR<{items: Machine[], totalCount: number}>(
+    `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedFilterString}&
+filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${pageIndex + 1}&amount=${pageSize}`,
     getAllWithCount);
 
   const {
@@ -164,9 +170,19 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
               {/* Machines Tab Content */}
               <TabsContent value="machines" data-cy="machines-table">
+                <MachineDataTableFilters
+                  filterActive={filterActive}
+                  filterProductionStatus={filterProductionStatus}
+                  filterStatus={filterStatus}
+                  filterString={filterString}
+                  onFilterActiveChange={setFilterActive}
+                  onFilterProductionStatusChange={setFilterProductionStatus}
+                  onFilterStatusChange={setFilterStatus}
+                  onFilterStringChange={setFilterString}
+                />
                 <AsyncData loading={isLoadingMachines} error={errorMachines}>
-                  <MachineTable 
-                    columns={machineColumns} 
+                  <MachineTable
+                    columns={machineColumns}
                     data={machines}
                     pageCount={pageCount}
                     pagination={pagination}
