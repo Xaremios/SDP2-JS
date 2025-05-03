@@ -39,13 +39,6 @@ const tsConfig = tseslint.config(
       '@stylistic/semi': ['error', 'always'],
       '@stylistic/comma-dangle': ['error', 'always-multiline'],
       '@stylistic/no-tabs': ['error'],
-      '@stylistic/max-len': [
-        'error',
-        {
-          code: 120,
-          tabWidth: 2,
-        },
-      ],
       '@stylistic/arrow-parens': ['error', 'always'],
       '@stylistic/brace-style': ['error', '1tbs', { allowSingleLine: false }],
       '@stylistic/no-inner-declarations': 'off',

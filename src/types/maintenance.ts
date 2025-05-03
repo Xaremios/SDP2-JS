@@ -5,14 +5,14 @@ import type { Machine } from './machine';
 
 export interface Maintenance extends Entity {
   endtime: string | null;
-  maintenancedate: Date | null;
-  reason: string | null;
+  maintenancedate: Date;
+  reason: string;
   remarks: string | null;
   report: string | null;
-  starttime: string | null;
+  starttime: string;
   status: maintenanceStatus;
-  machine_id: number | null;
-  reporter_id: number | null;
-  Machine?: Pick<Machine, 'code' | 'name'> | null;
-  User?: Pick<User, 'firstname' | 'lastname'> | null;
+  machine_id: number;
+  reporter_id: number;
+  Machine?: Pick<Machine, 'code' | 'name'>;
+  User?: Pick<User, 'firstname' | 'lastname'>;
 }
