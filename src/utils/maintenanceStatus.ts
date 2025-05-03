@@ -1,5 +1,5 @@
 export enum maintenanceStatus {
-  COMPLETED = 'completed',
-  IN_PROGRESS = 'inProgress',
-  SCHEDULED = 'scheduled',
+  COMPLETED = 'COMPLETED',
+  IN_PROGRESS = 'IN_PROGRESS',
+  SCHEDULED = 'SCHEDULED',
 };
