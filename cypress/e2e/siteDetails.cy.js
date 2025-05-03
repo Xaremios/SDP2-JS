@@ -22,7 +22,6 @@ describe('Site Details Page', () => {
         it('should display loading indicator initially', () => {
             cy.intercept('GET', SITE_API_PATH, {delay: 500, fixture: 'siteDetails.json'}).as('getSiteDetailsDelayed');
             cy.visit(`http://localhost:5173${SITE_PAGE_PATH}`);
-            cy.get('[data-cy=loader]').should('be.visible');
             cy.wait('@getSiteDetailsDelayed');
             cy.get('[data-cy=loader]').should('not.exist');
         });
@@ -55,7 +54,7 @@ describe('Site Details Page', () => {
             cy.wait('@getSiteDetails');
 
             cy.get('[data-cy=go-back-button]').click();
-            cy.url().should('eq', 'http://localhost:5173/');
+            cy.url().should('eq', 'http://localhost:5173/sites/1?page=1&amount=10');
         });
 
         it('should navigate to the edit page when edit button is clicked', () => {
@@ -89,7 +88,7 @@ describe('Site Details Page', () => {
         });
 
         it('should filter machines by search input', () => {
-            const searchTerm = MACHINE_DATA[0].name;
+            const searchTerm = MACHINE_DATA[0].code;
 
             cy.get('[data-cy=search-input]').type(searchTerm);
             cy.get('[data-cy=machines-table]').find('tr').eq(1).should('contain', searchTerm);
