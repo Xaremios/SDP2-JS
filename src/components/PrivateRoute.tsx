@@ -1,6 +1,6 @@
 import {Navigate, Outlet, useLocation} from 'react-router-dom';
 import {useAuth} from '../contexts/auth';
-import {BounceLoader} from 'react-spinners';
+import Loader from '@/components/Loader';
 
 /**
  * A component that protects routes requiring authentication.
@@ -17,7 +17,7 @@ export default function PrivateRoute() {
   const location = useLocation();
 
   if (!ready) {
-    return (<BounceLoader />);
+    return (<Loader/>);
   }
 
   if (isAuthed) {
