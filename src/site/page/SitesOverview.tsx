@@ -5,9 +5,16 @@ import { getAllWithCount } from '@/api';
 import { Site } from '@/types/site';
 import { useSearchParams } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
+import { useDebounce } from 'use-debounce';
+import { DataTableFilters } from '../components/SitesTable/DataTableFilters';
 import { useEffect, useState } from 'react';
 
 export default function SitesOverview() {
+  const [filterActive, setFilterActive] = useState<boolean>(true);
+  const [filterString, setFilterString] = useState<string>('');
+
+  const [debouncedFilterString] = useDebounce(filterString, 300);
+
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: 10,
@@ -18,12 +25,15 @@ export default function SitesOverview() {
     data,
     error: sitesError,
     isLoading: sitesLoading,
-  } = useSWR<{ items: Site[]; totalCount: number }>(`sites?page=${pageIndex + 1}&amount=${pageSize}`, getAllWithCount);
+  } = useSWR<{ items: Site[]; totalCount: number }>(
+    `sites?filterActive=${filterActive}&filterString=${debouncedFilterString}&page=${pageIndex + 1}&amount=${pageSize}`,
+    getAllWithCount,
+  );
 
   const sites: Site[] = data?.items ?? [];
   const totalCount: number = data?.totalCount ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize);
-  
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Sync pagination state to URL params
@@ -48,6 +58,12 @@ export default function SitesOverview() {
   return (
     <div className="container w-auto fullheight">
       <div className="h-lvh w-lvw p-6 lg:p-18 bg-gray-50">
+        <DataTableFilters
+          filterActive={filterActive}
+          filterString={filterString}
+          onFilterActiveChange={setFilterActive}
+          onFilterStringChange={setFilterString}
+        />
         <AsyncData error={sitesError} loading={sitesLoading}>
           <DataTable
             columns={columns}
