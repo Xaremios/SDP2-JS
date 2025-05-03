@@ -4,7 +4,9 @@ import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
 import { columns as machineColumns } from '../components/MachinesTable/Columns';
 import { columns as maintenanceColumns } from '../components/MaintenancesTable/Columns';
-import { machineStatus } from '@/utils/machineStatus.ts';
+import { DataTable } from '../components/MachinesTable/Table';
+import { columns } from '../components/MachinesTable/Columns';
+//import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FilePenIcon } from 'lucide-react';
@@ -46,6 +48,12 @@ export default function SiteDetails() {
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
   const {
+    data: allMachinesRunning,
+    isLoading: isLoadingAllRunning,
+    error: errorAllRunning,
+  } = useSWR(numericId ? `sites/${id}/machine/allRunning` : null, getById);
+
+  const {
     data: machineData,
     isLoading: isLoadingMachines,
     error: errorMachines,
@@ -71,7 +79,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
 
   // this should be an api call. right now this would need fetching of every single machine, which is not recommended
   // GET /api/site/1/machine/allRunning
-  const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
+  //const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
 
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -97,8 +105,8 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
   return (
     <div className="container w-auto fullheight">
       <AsyncData
-        loading={isLoadingSites}
-        error={errorSites}
+        loading={isLoadingSites || isLoadingAllRunning}
+        error={errorSites || errorAllRunning}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
@@ -122,7 +130,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
               <div className="flex items-center pb-3 lg:pb-6">
                 <h2 className="text-3xl font-bold">{site?.name}</h2>
                 <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
-                ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                ${allMachinesRunning?.allRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
                 <Link data-cy="edit-site-button" to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
                   <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
                     <FilePenIcon />
