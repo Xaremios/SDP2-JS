@@ -1,4 +1,4 @@
-import {useParams, useSearchParams} from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable } from '../components/MachinesTable/Table';
 import { columns } from '../components/MachinesTable/Columns';
@@ -23,17 +23,17 @@ export default function SiteDetails() {
   });
   const { pageIndex, pageSize } = pagination;
 
-  const { 
-    data: site, 
-    isLoading: isLoadingSites, 
-    error: errorSites, 
+  const {
+    data: site,
+    isLoading: isLoadingSites,
+    error: errorSites,
   } = useSWR(numericId ? `sites/${id}` : null, getById);
 
   const {
     data,
     isLoading: isLoadingMachines,
     error: errorMachines,
-  } = useSWR<{items: Machine[], totalCount: number}>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
+  } = useSWR<{ items: Machine[], totalCount: number }>(`/machines/sites/${id}?page=${pageIndex + 1}&amount=${pageSize}`,
     getAllWithCount);
 
   const machines: Machine[] = data?.items ?? [];
@@ -45,7 +45,7 @@ export default function SiteDetails() {
   // this should be an api call. right now this would need fetching of every single machine, which is not recommended
   // GET /api/site/1/machine/allRunning
   const allMachinesRunning = machines.every((machine) => machine.status === machineStatus.RUNNING);
-  
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Sync pagination state to URL params
@@ -69,16 +69,17 @@ export default function SiteDetails() {
 
   return (
     <div className="container w-auto fullheight">
-      <AsyncData 
+      <AsyncData
         loading={isLoadingSites || isLoadingMachines}
         error={errorSites || errorMachines}
       >
         <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
           {/* Sidebar */}
           <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
-            <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300 
+            <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300
               flex items-center justify-center text-gray-500">
               <img
+                data-cy="site-image"
                 src="../../../src/assets/images/site-placeholder.jpg"
                 alt="Description of image"
                 className="w-full h-full object-cover"
@@ -86,6 +87,7 @@ export default function SiteDetails() {
             </div>
             <div className="order-2 lg:order-1 px-10 pt-8 lg:px-0 lg:pt-6">
               <button
+                data-cy="go-back-button"
                 onClick={() => window.history.back()}
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
               > ← %%Ga terug </button>
@@ -94,26 +96,28 @@ export default function SiteDetails() {
                 <h2 className="text-3xl font-bold">{site?.name}</h2>
                 <div className={`w-5 h-5 mt-0.5 rounded-full ml-3 mr-2 min-w-5
                 ${allMachinesRunning ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                <Link to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
+                <Link data-cy="edit-site-button" to={`/sites/${id}/edit`} onClick={(e) => e.stopPropagation()}>
                   <Button variant='destructive' size='icon' className="cursor-pointer w-7.5 h-7.5 bg-red-700">
                     <FilePenIcon />
                   </Button>
                 </Link>
               </div>
 
-              <div className="text-sm text-gray-400 italic lg:pb-8">
+              <div className="text-sm text-gray-400 italic lg:pb-8" data-cy="site-address">
                 <p>
                   {site?.street} {site?.streetnumber}
                   {site?.box ? ` Bus ${site.box}` : ''}, {site?.zipcode} {site?.city}
                 </p>
               </div>
             </div>
+            {/* Responsible/Actions Section */}
             <div className="order-3 lg:order-3 p-10 lg:p-0 flex flex-col md:flex-row lg:flex-col">
               <div className="md:mr-auto lg:mr-0">
-                <h3 className="text-sm text-gray-700 lg:pt-8 font-normal">%%Verantwoordelijke:</h3>
-                <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
+                <h3 className="text-sm text-gray-700 lg:pt-8 font-normal"
+                  data-cy="responsible-heading">%%Verantwoordelijke:</h3>
+                <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0
                 rounded-xl md:rounded-none">
-                  <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
+                  <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center
                   justify-center text-sm font-medium p-5 my-2 mr-3">
                     {site?.responsible?.firstname?.charAt(0)}.{site?.responsible?.lastname?.charAt(0)}.
                   </div>
@@ -122,21 +126,22 @@ export default function SiteDetails() {
                   </p>
                 </div>
               </div>
-              <Button className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
+              <Button data-cy="consult-maintenance-button"
+                className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
                 %%Onderhouden raadplegen
               </Button>
             </div>
           </div>
 
           {/* Main content - table */}
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
-            <DataTable 
-              columns={columns} 
+          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30" data-cy="machines-table">
+            <DataTable
+              columns={columns}
               data={machines}
               pageCount={pageCount}
               pagination={pagination}
               onPaginationChange={setPagination}
-              /*saveMachine={saveMachine}*/ />
+            />
           </div>
         </div>
       </AsyncData>
