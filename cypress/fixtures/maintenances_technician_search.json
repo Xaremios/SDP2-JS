@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+        "id": 1,
+        "maintenancedate": "2025-03-22T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 1,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000021",
+            "name": "Haas VF-4 CNC Milling Machine",
+            "site_id": 1
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    },
+    {
+        "id": 38,
+        "maintenancedate": "2025-03-21T00:00:00.000Z",
+        "status": "COMPLETED",
+        "machine_id": 18,
+        "reporter_id": 4,
+        "Machine": {
+            "code": "MCH-000038",
+            "name": "Haas ST-30 CNC Lathe Machine",
+            "site_id": 8
+        },
+        "User": {
+            "firstname": "Technician",
+            "lastname": "Technician"
+        }
+    }]
+}
