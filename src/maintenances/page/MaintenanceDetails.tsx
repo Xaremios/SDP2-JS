@@ -36,7 +36,7 @@ export default function MaintenanceDetails() {
   return (
     <div className="container min-h-screen w-lvw">
       <div className="bg-gray-50 min-h-screen w-lvw relative pt-6 lg:pt-18">
-        <div 
+        <div data-cy="maintenance_details"
           className="px-6 lg:px-18 min-h-screen w-lvw"
           style={{
             backgroundImage: 'url("../../../src/assets/images/maintenanceDetailsBG.png")',
@@ -51,7 +51,8 @@ export default function MaintenanceDetails() {
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
               > ← %%Ga terug </button>
               <div className="flex items-center gap-x-4 mb-3">
-                <h1 className="text-3xl font-bold text-left">%%Onderhoud {maintenance?.id}</h1>
+                <h1 data-cy="maintenance_details_title"
+                  className="text-3xl font-bold text-left">%%Onderhoud {maintenance?.id}</h1>
                 {maintenance?.report && (
                   <Button
                     variant='destructive'
@@ -73,14 +74,14 @@ export default function MaintenanceDetails() {
               <p className="text-sm mb-10">
                 {hasRole(user, 'TECHNICIAN') ? (
                   <span className="underline">
-                    {maintenance?.Machine.Site.name}: %%Onderhouden
+                    {maintenance?.Machine.Site?.name}: %%Onderhouden
                   </span>
                 ) : (
                   <Link
                     to={`/sites/${maintenance?.Machine.site_id}`}
                     className="underline"
                   >
-                    {maintenance?.Machine.Site.name}: %%Onderhouden
+                    {maintenance?.Machine.Site?.name}: %%Onderhouden
                   </Link>
                 )}
                 {' '} &gt; {maintenance?.id}
@@ -102,7 +103,8 @@ export default function MaintenanceDetails() {
                 </span>
               </p>
               <div className="flex flex-col items-start gap-x-4 gap-y-1 mt-3">
-                <p><span className="font-bold mr-3">%%Uitvoeringsdatum: </span>
+                <p data-cy="maintenance_details_date">
+                  <span className="font-bold mr-3">%%Uitvoeringsdatum: </span>
                   {maintenance?.maintenancedate &&
                     new Date(maintenance.maintenancedate).toLocaleDateString(undefined, {
                       day: '2-digit',
@@ -110,14 +112,16 @@ export default function MaintenanceDetails() {
                       year: 'numeric',
                     })}
                 </p>
-                <p><span className="font-bold mr-3">%%Starttijdstip: </span>
+                <p data-cy="maintenance_details_starttime">
+                  <span className="font-bold mr-3">%%Starttijdstip: </span>
                   {maintenance?.starttime &&
                     new Date(maintenance.starttime).toLocaleTimeString(undefined, {
                       hour: '2-digit',
                       minute: '2-digit',
                     }).replace(':', 'u')}
                 </p>
-                <p><span className="font-bold mr-3">%%Eindtijdstip: </span>
+                <p data-cy="maintenance_details_endtime">
+                  <span className="font-bold mr-3">%%Eindtijdstip: </span>
                   {maintenance?.endtime &&
                     new Date(maintenance.endtime).toLocaleTimeString(undefined, {
                       hour: '2-digit',
@@ -127,26 +131,29 @@ export default function MaintenanceDetails() {
                 {maintenance?.User && (
                   <div className="flex items-center gap-2">
                     <span className="font-bold mr-3">%%Technieker:</span>
-                    <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center 
+                    <div className="w-5 h-5 rounded-full text-white flex items-center 
                         justify-center text-xs bg-red-700"> 
                       {`${maintenance.User.firstname?.[0] ?? ''}${maintenance.User.lastname?.[0] ?? ''}`
                         .toUpperCase()}
                     </div>
-                    <span>{`${maintenance.User.firstname} ${maintenance.User.lastname}`}</span>
+                    <span data-cy="maintenance_details_techn">
+                      {`${maintenance.User.firstname} ${maintenance.User.lastname}`}</span>
                   </div>
                 )}
-                <p><span className="font-bold mr-3">%%Machine: </span>
+                <p data-cy="maintenance_details_machine">
+                  <span className="font-bold mr-3">%%Machine: </span>
                   {maintenance?.Machine.code}
                 </p>
                 <p className="mt-5 flex text-left">
                   <span className="font-bold mr-3">%%Reden:</span>
-                  <span className="flex-1">
+                  <span className="flex-1" data-cy="maintenance_details_reason">
                     {maintenance?.reason}
                   </span>
                 </p>
 
-                <p className="mt-5">
-                  <span className="font-bold mr-3">%%Opmerkingen: </span>
+                <p className="mt-5" data-cy="maintenance_details_remark">
+                  <span className="font-bold mr-3">
+                    %%Opmerkingen: </span>
                   {maintenance?.remarks}
                 </p>
               </div>
