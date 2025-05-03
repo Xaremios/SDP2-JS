@@ -142,13 +142,6 @@ export default function MaintenanceDetails() {
                   <span className="font-bold mr-3">%%Reden:</span>
                   <span className="flex-1">
                     {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
-                    {maintenance?.reason}
                   </span>
                 </p>
 
