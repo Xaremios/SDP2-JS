@@ -8,7 +8,7 @@ import {
   useReactTable,
   getPaginationRowModel,
 } from '@tanstack/react-table';
-
+  
 import {
   Table,
   TableBody,
@@ -18,7 +18,6 @@ import {
 import { DataTableHeader } from '../GeneralTable/TableHeader';
 import { EmptyState } from '../GeneralTable/EmptyState';
 import { Button } from '@/components/ui/button';
-
 import { useNavigate } from 'react-router-dom';
 
 // Interfaces
@@ -26,7 +25,7 @@ import { useNavigate } from 'react-router-dom';
 interface HasId {
   id: number | string;
 }
-
+  
 interface DataTableProps<TData extends HasId, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
@@ -34,7 +33,7 @@ interface DataTableProps<TData extends HasId, TValue> {
   pagination: PaginationState
   onPaginationChange: OnChangeFn<PaginationState>
 }
-
+  
 // DataTable
 // =========
 export function DataTable<TData extends HasId, TValue>({
@@ -43,7 +42,7 @@ export function DataTable<TData extends HasId, TValue>({
   pageCount,
   pagination,
   onPaginationChange,
-
+  
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
     data,
@@ -59,8 +58,9 @@ export function DataTable<TData extends HasId, TValue>({
       pagination,
     },
   });
-
+  
   const navigate = useNavigate();
+
   return (
     <>
       {/* Table */}
@@ -71,7 +71,7 @@ export function DataTable<TData extends HasId, TValue>({
           </div>
           <Table className="mb-4 overflow-x-auto">
             <DataTableHeader headerGroups={table.getHeaderGroups()} />
-            <TableBody>
+            <TableBody data-cy="table-body">
               {table.getPaginationRowModel().rows?.length > 0 ? (
                 table.getPaginationRowModel().rows.map((row) => (
                   <TableRow
@@ -95,6 +95,7 @@ export function DataTable<TData extends HasId, TValue>({
             </TableBody>
           </Table>
         </div>
+        {/* Pagination Buttons */}
         <div className="flex items-center justify-end space-x-2 py-4">
           <Button
             className="cursor-pointer"

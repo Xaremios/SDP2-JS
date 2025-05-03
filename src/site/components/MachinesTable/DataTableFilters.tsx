@@ -47,6 +47,7 @@ export function DataTableFilters({
               checked={filterActive}
               onCheckedChange={toggleActiveFilter}
               className="data-[state=checked]:bg-blue-500 bg-gray-300 transition-colors cursor-pointer"
+              data-cy="active-switch"
             />
           </div>
 
@@ -58,6 +59,7 @@ export function DataTableFilters({
               value={filterString}
               className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500
                         focus:ring-0 rounded-none pr-10"
+              data-cy="search-input"
             />
             <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4
                                   pointer-events-none" />
@@ -92,6 +94,7 @@ export function DataTableFilters({
               onChange={(e) => onFilterProductionStatusChange(String(e.target.value))}
               className="border rounded px-2 py-2 bg-white cursor-pointer text-gray-400 [&>option]:text-black
                       focus:text-black w-full lg:w-auto"
+              data-cy="status-filter-select"
             >
               <option value="">%%Alle statussen</option>
               {productionStatusOptions.map((status) => (

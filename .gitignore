@@ -137,3 +137,5 @@ dist
 
 .idea
 package-lock.json
+
+cypress/screenshots/
