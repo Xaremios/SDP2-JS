@@ -56,8 +56,8 @@ export default function SitesOverview() {
   }, [searchParams]);
 
   return (
-    <div className="container w-auto fullheight">
-      <div className="h-lvh w-lvw p-6 lg:p-18 bg-gray-50">
+    <div>
+      <div className="p-6 lg:p-18 bg-gray-50">
         <DataTableFilters
           filterActive={filterActive}
           filterString={filterString}
