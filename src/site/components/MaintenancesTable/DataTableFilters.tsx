@@ -27,12 +27,13 @@ export function DataTableFilters({
   };
 
   return (
-    <>
-      {/* Filters */}
-      <div className="flex flex-col lg:flex-row flex-wrap lg:items-center gap-4 py-4 mb-7 w-full">
-
-        {/* Active + Search together md and up */}
-        <div className="flex flex-row md:items-center gap-4 w-full lg:w-auto">
+    <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
+      <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
+        <h1 className="text-3xl font-bold mb-0">%%Overzicht onderhouden</h1>
+      </div>
+      <div className="flex items-center justify-center lg:justify-end gap-4 mt-8 lg:mt-0 w-full">
+        {/* Status + per machine together md and up */}
+        <div className="flex flex-col md:flex-row md:items-center gap-4 w-full lg:w-auto">
           {/* Search */}
           <div className="relative w-full lg:w-60">
             <Input
@@ -46,10 +47,6 @@ export function DataTableFilters({
             <SearchIcon className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4
                                   pointer-events-none" />
           </div>
-        </div>
-
-        {/* Status + per machine together md and up */}
-        <div className="flex flex-col md:flex-row md:items-center gap-4 w-full lg:w-auto">
           {/* Status filter */}
           <div className="flex items-center space-x-2 w-full lg:w-auto">
             <span className="text-sm">%%Status: </span>
@@ -80,6 +77,7 @@ export function DataTableFilters({
           </div>
         </div>
       </div>
-    </>
+    </div>
+
   );
 }

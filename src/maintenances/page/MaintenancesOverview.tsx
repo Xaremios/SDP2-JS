@@ -57,37 +57,24 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
   }, [searchParams]);
 
   return (
-    <div className="container fullheight w-auto">
-      <div className="p-10 md:h-lvh w-lvw overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
-        <div className="flex flex-col items-start pb-3 lg:pb-6">
-          <button
-            onClick={() => window.history.back()}
-            className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-          > ← %%Ga terug </button>
-          <div className="flex items-center gap-x-4 mb-3">
-            <h1 className="text-3xl font-bold text-left">%%Mijn onderhouden</h1>
-          </div>
-          <div className="w-full overflow-x-auto h-full">
-            <MaintenanceDataTableFilters
-              filterLatest={filterLatest}
-              filterMaintenanceStatus={filterMaintenanceStatus}
-              filterString={filterString}
-              onFilterLatestChange={setFilterLatest}
-              onFilterMaintenanceStatusChange={setFilterMaintenanceStatus}
-              onFilterStringChange={setFilterString}
-            />
-            <AsyncData loading={isLoadingMaintenances} error={errorMaintenances}>
-              <MaintenanceTable 
-                columns={maintenanceColumns} 
-                data={maintenances}
-                pageCount={pageCount}
-                pagination={pagination}
-                onPaginationChange={setPagination}
-              />
-            </AsyncData>
-          </div>
-        </div>
-      </div>
+    <div className="p-6 lg:p-18 bg-gray-50">
+      <MaintenanceDataTableFilters
+        filterLatest={filterLatest}
+        filterMaintenanceStatus={filterMaintenanceStatus}
+        filterString={filterString}
+        onFilterLatestChange={setFilterLatest}
+        onFilterMaintenanceStatusChange={setFilterMaintenanceStatus}
+        onFilterStringChange={setFilterString}
+      />
+      <AsyncData loading={isLoadingMaintenances} error={errorMaintenances}>
+        <MaintenanceTable 
+          columns={maintenanceColumns} 
+          data={maintenances}
+          pageCount={pageCount}
+          pagination={pagination}
+          onPaginationChange={setPagination}
+        />
+      </AsyncData>
     </div>
   );
 }
