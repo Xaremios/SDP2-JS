@@ -45,24 +45,22 @@ const toolCards = [
 
 export default function ToolsMainPage() {
   return (
-    <div className="container w-auto th-lvh">
-      <div className="h-full w-lvw p-6 lg:p-18 bg-gray-50 flex flex-col items-start justify-start text-left"
-        style={{
-          backgroundImage: 'url("../../../src/assets/images/toolsBG.png")',
-          backgroundSize: '55%',
-          backgroundPosition: 'right bottom',
-          backgroundRepeat: 'no-repeat',
-        }}>
-        <div className="py-4 mb-7">
-          <h1 className="text-3xl font-bold mb-2">%%Tools</h1>
-          <h2>%%Kies de juiste tool om het gewenste rapport te genereren</h2>
-        </div>
+    <div className="p-6 lg:p-18 bg-gray-50 flex flex-col items-start justify-start text-left"
+      style={{
+        backgroundImage: 'url("../../../src/assets/images/toolsBG.png")',
+        backgroundSize: '55%',
+        backgroundPosition: 'right bottom',
+        backgroundRepeat: 'no-repeat',
+      }}>
+      <div className="py-4 mb-7">
+        <h1 className="text-3xl font-bold mb-3">%%Tools</h1>
+        <h3 className="text-xl">%%Kies de juiste tool om het gewenste rapport te genereren</h3>
+      </div>
 
-        <div className="pb-20 flex flex-row flex-wrap w-full gap-6 text-white">
-          {toolCards.map((props, index) => (
-            <ToolCard key={index} {...props} />
-          ))}
-        </div>
+      <div className="pb-20 flex flex-row flex-wrap w-full gap-6 text-white">
+        {toolCards.map((props, index) => (
+          <ToolCard key={index} {...props} />
+        ))}
       </div>
     </div>
   );

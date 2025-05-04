@@ -21,26 +21,22 @@ export default function AddOrEditSite() {
   );
 
   return (
-    <>
-      <div className="container w-auto fullheight">
-        <div 
-          className="relative h-lvh w-lvw p-6 mb-20 lg:p-18 bg-gray-50"
-          style={{
-            backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
-            backgroundSize: 'contain',
-            backgroundPosition: 'right center',
-            backgroundRepeat: 'no-repeat',
-          }}>
-          {id ? <><h1 className="text-3xl font-bold text-left mb-7">Edit site</h1></> :
-            <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1></>}
-          <AsyncData error={siteError || saveError} loading={siteLoading}>
-            <SiteForm
-              site={site}
-              saveSite={saveSite}
-            />
-          </AsyncData>
-        </div>
-      </div>
-    </>
+    <div 
+      className="relative p-6 pb-20 lg:p-18 bg-gray-50"
+      style={{
+        backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
+        backgroundSize: 'contain',
+        backgroundPosition: 'right center',
+        backgroundRepeat: 'no-repeat',
+      }}>
+      {id ? <><h1 className="text-3xl font-bold text-left mb-7">Edit site</h1></> :
+        <><h1 className="text-3xl font-bold text-left mb-7">Add site</h1></>}
+      <AsyncData error={siteError || saveError} loading={siteLoading}>
+        <SiteForm
+          site={site}
+          saveSite={saveSite}
+        />
+      </AsyncData>
+    </div>
   );  
 }
