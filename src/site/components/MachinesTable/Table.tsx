@@ -32,6 +32,7 @@ interface DataTableProps<TData extends HasId, TValue> {
   pageCount: number;
   pagination: PaginationState
   onPaginationChange: OnChangeFn<PaginationState>
+  siteId?: number | string;
 }
   
 // DataTable
@@ -42,6 +43,7 @@ export function DataTable<TData extends HasId, TValue>({
   pageCount,
   pagination,
   onPaginationChange,
+  siteId,
   
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
@@ -79,7 +81,7 @@ export function DataTable<TData extends HasId, TValue>({
                     className="group hover:bg-gray-100 h-14 cursor-pointer"
                     data-state={row.getIsSelected() && 'selected'}
                     onClick={(e) => {
-                      navigate('/machines/' + row.original.id);
+                      navigate(`/sites/${siteId}/machines/` + row.original.id);
                       e.stopPropagation();
                     }}
                   >
