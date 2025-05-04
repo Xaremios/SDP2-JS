@@ -11,13 +11,10 @@ export function Layout() {
   // making it so the AuthProvider is rendered within the Router context
   // which is required as AuthProvider uses `useNavigate()`
     <AuthProvider>
-      {!isLoginPage && (
-        <main className="container">
-          <Navbar />
-          <Outlet />
-        </main>
-      )}
-      {isLoginPage && <Outlet />}
+      <main>
+        {!isLoginPage && <Navbar />}
+        <Outlet />
+      </main>
     </AuthProvider>
   );
 }
