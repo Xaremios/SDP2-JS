@@ -224,7 +224,7 @@ export default function MachineDetails() {
           </div>
         </div>
         {/* Image, info and cta maintenance */}
-        <div className="xl:p-20 xl:pt-0 lg:pb-10 pb-30 bg-white lg:bg-gray-50">
+        <div className="xl:p-20 xl:pt-0 lg:pb-10 pb-30 bg-white lg:bg-gray-50 w-full">
           {/* Image + Maintenance */} 
           <div className="order-1 lg:order-2 h-80 lg:h-[55%] xl:pr-[10%] relative">
             {machine?.image ? (
