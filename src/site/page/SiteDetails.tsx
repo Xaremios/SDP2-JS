@@ -221,6 +221,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
                   pageCount={machinePageCount}
                   pagination={machinePagination}
                   onPaginationChange={setMachinePagination}
+                  siteId={id}
                   /*saveMachine={saveMachine}*/
                 />
               </AsyncData>

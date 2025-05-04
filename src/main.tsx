@@ -66,7 +66,7 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: '/machines',
+        path: 'sites/:siteId/machines',
         element: <PrivateRoute />,
         children: [
           {
