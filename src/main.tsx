@@ -15,6 +15,7 @@ import MachineDetails from './machine/page/MachineDetails.tsx';
 import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 import MaintenancesOverview from './maintenances/page/MaintenancesOverview.tsx';
 import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
+import Logout from './navbar/Logout.tsx';
 
 const router = createBrowserRouter([
   {
@@ -121,6 +122,10 @@ const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: '/logout',
+          element: <Logout />
+      }
     ],
   },
 ]);
