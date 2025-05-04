@@ -1,0 +1,124 @@
+import { Link, useLocation } from 'react-router-dom';
+import { House, Bell, LogOut, Menu, X } from 'lucide-react';
+import { hasRole } from '@/lib/utils';
+import { UserContext } from '@/contexts/Auth.context';
+import * as React from 'react';
+import { role } from '../utils/role';
+import { Button } from '../components/ui/button';
+
+export default function Navbar() {
+  
+  const location = useLocation();
+  const { user } = React.useContext(UserContext);
+
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+
+  const menuItems = [
+    {
+      to: '/dashboard',
+      label: (
+        <>
+          <House className={`w-4 h-4 transition-colors duration-200 ${
+            location.pathname === '/dashboard'
+              ? 'text-red-800'
+              : 'text-black group-hover:text-red-700'
+          }`} />
+          <span>%%Dashboard</span>
+        </>
+      ),
+    },
+    !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
+      to: '/sites',
+      label: '%%Sites',
+    },
+    (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
+      to: '/tools',
+      label: '%%Tools',
+    },
+    (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
+      to: '/maintenances',
+      label: '%%Maintenances',
+    },
+  ];
+
+  return (
+    <nav className='px-6 lg:px-18 bg-gray-50 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
+      <div className='mx-auto py-8 relative flex items-center justify-between'>
+        <img 
+          src="../src/assets/images/delaware-logo.png" 
+          alt="delaware-logo"
+          className="h-[20px] pl-6 md:pl-0"
+        />
+        <div className='flex-grow'></div>
+
+        <Button className='md:hidden bg-transparent shadow-none border-1 hover:bg-gray-100 transition-colors duration-200' onClick={toggleMenu}>
+          {menuOpen ? (<X className='w-6 h-6 text-black' />) : 
+            (<Menu className='w-6 h-6 text-black' />)}
+        </Button>
+
+        <ul className='hidden md:flex space-x-6 font-medium items-center'>
+          {menuItems.map((menuItem) => 
+            menuItem ? (
+              <li key={menuItem.to}>
+                <Link to={menuItem.to}
+                  className={`nav-link flex items-center justify-center space-x-1 pb-1.25 group 
+                    ${location.pathname.includes(menuItem.to) ? 'border-b-2 border-red-700' : ''}
+                    hover:text-red-700 transition-colors duration-200`}>
+                  {menuItem.label}
+                </Link>
+              </li>
+            ) : null,
+          )}
+        </ul>
+
+        <ul className='hidden md:flex space-x-2 items-center ml-14'>
+          <li>
+            <Link to='/'>
+              <Bell className='bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200'/>
+            </Link>
+          </li>
+          <li>
+            <Link to='/logout'>
+              <LogOut className='bg-red-700 p-2.5 h-9 w-9 rounded-full text-white hover:bg-red-800 transition-colors duration-200'/>
+            </Link>
+          </li>
+        </ul>
+      </div>
+
+      {/* Mobile Dropdown Menu */}
+      {menuOpen && (
+        <div className='md:hidden bg-white h-screen'>
+          <ul className='flex flex-col space-y-6 py-4 px-1 font-medium'>
+            {menuItems.map((menuItem) => 
+              menuItem ? (
+                <li key={menuItem.to}>
+                  <Link
+                    to={menuItem.to}
+                    className='px-5 flex items-center space-x-2 text-gray-800 hover:text-red-700 transition'
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {menuItem.label}
+                  </Link>
+                </li>
+              ) : null,
+            )}
+
+            <li className='pt-5 border-t mt-5'>
+              <Link to='/' className='px-5 flex items-center space-x-2 text-blue-600'>
+                <Bell className='w-5 h-5' />
+                <span>Notifications</span>
+              </Link>
+            </li>
+            <li>
+              <Link to='/logout' className='px-5 pt-5 border-t flex items-center space-x-2 text-red-700'>
+                <LogOut className='w-5 h-5' />
+                <span>Logout</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      )}
+    </nav>
+  );
+}
