@@ -77,13 +77,13 @@ export function Dashboard() {
         <AsyncData error={machinesError} loading={machinesLoading}>
           <div>
             <MetricFilters sites={sites} selectedSite={selectedSite}
-                           setSelectedSite={(site) => {
-                             setSelectedSite(site);
-                             setSelectedMachine(undefined);
-                             setDate(undefined);
-                           }} machines={machines}
-                           selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
-                           date={date} setDate={setDate}/>
+              setSelectedSite={(site) => {
+                setSelectedSite(site);
+                setSelectedMachine(undefined);
+                setDate(undefined);
+              }} machines={machines}
+              selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
+              date={date} setDate={setDate}/>
           </div>
         </AsyncData>
       </AsyncData>
