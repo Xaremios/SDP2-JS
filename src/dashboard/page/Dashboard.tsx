@@ -72,25 +72,23 @@ export function Dashboard() {
   return (<>
     <title>%%Dashboard</title>
     <div className={'p-10 flex gap-6 flex-col'}>
+      {/* Filters holder */}
+      <AsyncData error={sitesError} loading={sitesLoading}>
+        <AsyncData error={machinesError} loading={machinesLoading}>
+          <div>
+            <MetricFilters sites={sites} selectedSite={selectedSite}
+                           setSelectedSite={(site) => {
+                             setSelectedSite(site);
+                             setSelectedMachine(undefined);
+                             setDate(undefined);
+                           }} machines={machines}
+                           selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
+                           date={date} setDate={setDate}/>
+          </div>
+        </AsyncData>
+      </AsyncData>
       <div className={'flex gap-6 flex-wrap'}>
         <WelcomeCard/>
-        {/* Filters holder */}
-        <AsyncData error={sitesError} loading={sitesLoading}>
-          <AsyncData error={machinesError} loading={machinesLoading}>
-            <div>
-              <MetricFilters sites={sites} selectedSite={selectedSite}
-                setSelectedSite={(site) => {
-                  setSelectedSite(site);
-                  setSelectedMachine(undefined);
-                  setDate(undefined);
-                }} machines={machines}
-                selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
-                date={date} setDate={setDate}/>
-            </div>
-          </AsyncData>
-        </AsyncData>
-      </div>
-      <div className={'flex gap-8 flex-wrap'}>
         <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
         <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
           machineName={machineMetric?.id ?? 0}

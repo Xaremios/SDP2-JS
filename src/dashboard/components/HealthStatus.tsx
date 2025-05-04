@@ -12,7 +12,7 @@ export function HealthStatus({
   healthPercent,
   iconSize = 32,
 }: Props) {
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-10 h-50">
+  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-10">
     <div className="flex flex-col items-start">
       <h3 className="text-lg font-bold text-gray-900">%%Health</h3>
       <p className="text-sm text-gray-400 mb-4">%%of site</p>
