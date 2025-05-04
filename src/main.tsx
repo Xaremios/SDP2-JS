@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
-import App from './App.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import {LoginPage} from '@/login/page/LoginPage.tsx';
 import {Layout} from '@/Layout.tsx';
@@ -26,7 +25,7 @@ const router = createBrowserRouter([
         children: [
           {
             path: '/',
-            element: <App />,
+            element: <Dashboard />,
           },
           {
             path: '/dashboard',
