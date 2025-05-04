@@ -10,11 +10,11 @@ export default function Logout() {
 
   if (isAuthed) {
     return (
-            <h1>Logging out...</h1>
+      <h1>Logging out...</h1>
     );
   }
 
   return (
-          <h1>You were successfully logged out</h1>
+    <h1>You were successfully logged out</h1>
   );
 }
