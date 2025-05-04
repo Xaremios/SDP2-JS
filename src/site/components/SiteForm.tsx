@@ -130,7 +130,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="name"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/3">
-                  <FormLabel>%%Name*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Name<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="name_input"/>
                   </FormControl>
@@ -143,7 +143,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="responsible_id"
               render={({ field }) => (
                 <FormItem className="flex flex-col w-full lg:w-1/2">
-                  <FormLabel>%%Responsible*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Responsible<span className="text-red-500">*</span></FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -210,7 +210,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="street"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/3">
-                  <FormLabel>%%Street*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Street<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="street_input"/>
                   </FormControl>
@@ -223,7 +223,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="streetnumber"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%Nr*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Nr<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input 
                       type="number"
@@ -256,7 +256,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="zipcode"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/5">
-                  <FormLabel>%%Zipcode*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Zipcode<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input 
                       type="number"
@@ -274,7 +274,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="city"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%City*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%City<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="city_input"/>
                   </FormControl>
@@ -287,7 +287,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="country"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%Country*<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>%%Country<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="country_input"/>
                   </FormControl>

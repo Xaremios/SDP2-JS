@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { hasRole } from '@/lib/utils';
 import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
+import { role } from '../../../utils/role';
 
 type DataTableFiltersProps = {
   filterActive: boolean
@@ -27,7 +28,7 @@ DataTableFiltersProps) {
     <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
       <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
         <h1 className="text-3xl font-bold mb-0">%%Overzicht sites</h1>
-        {(hasRole(user, 'MANAGER') || hasRole(user, 'ADMINISTRATOR')) || hasRole(user, 'RESPONSIBLE') && (
+        {(hasRole(user, role.MANAGER.toUpperCase()) || hasRole(user, role.ADMINISTRATOR.toUpperCase())) && (
           <Link to="/sites/new">
             <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">
               <PlusIcon></PlusIcon>
