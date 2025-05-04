@@ -134,14 +134,14 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
   }, []);
 
   return (
-    <div className="container w-auto fullheight">
+    <div>
       <AsyncData
         loading={isLoadingSites || isLoadingAllRunning}
         error={errorSites || errorAllRunning}
       >
-        <div className="flex flex-col lg:flex-row md:h-lvh w-lvw">
+        <div className="flex flex-col lg:flex-row">
           {/* Sidebar */}
-          <div className="w-full lg:w-[40%] lg:min-w-1/3 xl:min-w-1/4 bg-white lg:p-10 text-left flex flex-col">
+          <div className="lg:w-[40%] lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
             <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300
               flex items-center justify-center text-gray-500">
               <img
@@ -200,7 +200,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
           </div>
 
           {/* Main content - table */}
-          <div className="p-10 w-full overflow-x-auto bg-gray-50 h-full lg:pb-10 pb-30">
+          <div className="p-10 lg:w-2/3 xl:w-3/4 bg-gray-50 lg:pb-10 pb-30">
             <Tabs defaultValue="machines">
               <TabsList className="flex space-x-4 mb-4">
                 <TabsTrigger value="machines">Machines</TabsTrigger>
