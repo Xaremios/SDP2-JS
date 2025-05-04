@@ -57,7 +57,7 @@ status=${filterMaintenanceStatus}&page=${pageIndex + 1}&amount=${pageSize}`, get
   }, [searchParams]);
 
   return (
-    <div className="p-6 lg:p-18 bg-gray-50">
+    <div className="pt-15 p-6 lg:p-18 bg-gray-50">
       <MaintenanceDataTableFilters
         filterLatest={filterLatest}
         filterMaintenanceStatus={filterMaintenanceStatus}

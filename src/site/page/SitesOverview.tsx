@@ -56,7 +56,7 @@ export default function SitesOverview() {
   }, [searchParams]);
 
   return (
-    <div className="p-6 lg:p-18 bg-gray-50">
+    <div className="pt-15 p-6 lg:p-18 bg-gray-50">
       <DataTableFilters
         filterActive={filterActive}
         filterString={filterString}

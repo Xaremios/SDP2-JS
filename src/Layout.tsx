@@ -11,7 +11,7 @@ export function Layout() {
   // making it so the AuthProvider is rendered within the Router context
   // which is required as AuthProvider uses `useNavigate()`
     <AuthProvider>
-      <main className={`bg-gray-50 ${!isLoginPage ? 'mt-25' : ''}`}>
+      <main className={`${!isLoginPage ? 'mt-25 bg-gray-50 min-h-[87vh]' : 'bg-gray-50 min-h-[87vh]'}`}>
         {!isLoginPage && <Navbar />}
         <Outlet />
       </main>

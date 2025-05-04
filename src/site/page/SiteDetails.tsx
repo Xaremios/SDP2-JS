@@ -176,7 +176,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
             </div>
           </div>
           {/* Responsible/Actions Section */}
-          <div className="order-3 lg:order-3 p-10 lg:p-0 flex flex-col md:flex-row lg:flex-col">
+          <div className="order-3 lg:order-3 p-10 lg:p-0 lg:py-5 flex flex-col md:flex-row lg:flex-col">
             <div className="md:mr-auto lg:mr-0">
               <h3 className="text-sm text-gray-700 lg:pt-8 font-normal"
                 data-cy="responsible-heading">%%Verantwoordelijke:</h3>
@@ -191,10 +191,6 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
                 </p>
               </div>
             </div>
-            <Button data-cy="consult-maintenance-button"
-              className="cursor-pointer bg-blue-500 hover:bg-blue-400 mt-8 w-full md:w-fit">
-              %%Onderhouden raadplegen
-            </Button>
           </div>
         </div>
 
