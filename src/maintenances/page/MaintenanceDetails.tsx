@@ -34,25 +34,19 @@ export default function MaintenanceDetails() {
   const { user } = useContext(UserContext);
 
   return (
-    <div className="container min-h-screen w-lvw">
-      <div className="bg-gray-50 min-h-screen w-lvw relative pt-6 lg:pt-18">
-        <div data-cy="maintenance_details"
-          className="px-6 lg:px-18 min-h-screen w-lvw"
-          style={{
-            backgroundImage: 'url("../../../src/assets/images/maintenanceDetailsBG.png")',
-            backgroundSize: '55%',
-            backgroundPosition: 'right top',
-            backgroundRepeat: 'no-repeat',
-          }}>
-          <AsyncData error={errorMaintenance} loading={isLoadingMaintenance}>
-            <div className="flex flex-col items-start pb-3 lg:pb-6 max-w-lg">
+    <div data-cy="maintenance_details"
+      className="pt-17 px-6 lg:pl-18 lg:pr-0">
+      <AsyncData error={errorMaintenance} loading={isLoadingMaintenance}>
+        <div className="flex flex-col lg:flex-row lg:gap-x-6">
+          <div className="flex-1">
+            <div className="flex flex-col items-start pb-3 lg:pb-6">
               <button
                 onClick={() => window.history.back()}
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
               > ← %%Ga terug </button>
               <div className="flex items-center gap-x-4 mb-3">
                 <h1 data-cy="maintenance_details_title"
-                  className="text-3xl font-bold text-left">%%Onderhoud {maintenance?.id}</h1>
+                  className="text-3xl font-bold text-left mb-0">%%Onderhoud {maintenance?.id}</h1>
                 {maintenance?.report && (
                   <Button
                     variant='destructive'
@@ -158,9 +152,17 @@ export default function MaintenanceDetails() {
                 </p>
               </div>
             </div>
-          </AsyncData>
+          </div>
+          <div className="flex-1 flex justify-end items-center">
+            <img
+              src="../../../src/assets/images/maintenanceDetailsBG.png"
+              alt="Onderhoud afbeelding"
+              className="max-w-full max-h-[80vh] hidden lg:block"
+            />
+          </div>
         </div>
-      </div>
+          
+      </AsyncData>
     </div>
   );
 }
