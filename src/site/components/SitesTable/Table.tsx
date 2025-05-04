@@ -72,7 +72,7 @@ export function DataTable<TData extends HasId, TValue>({
     <>
       <div>
         {/* Table */}
-        <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
+        <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100">
           <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
             %%Sites
           </div>

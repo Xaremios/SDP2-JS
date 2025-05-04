@@ -56,24 +56,22 @@ export default function SitesOverview() {
   }, [searchParams]);
 
   return (
-    <div className="container w-auto fullheight">
-      <div className="h-lvh w-lvw p-6 lg:p-18 bg-gray-50">
-        <DataTableFilters
-          filterActive={filterActive}
-          filterString={filterString}
-          onFilterActiveChange={setFilterActive}
-          onFilterStringChange={setFilterString}
+    <div className="pt-15 p-6 lg:p-18 bg-gray-50">
+      <DataTableFilters
+        filterActive={filterActive}
+        filterString={filterString}
+        onFilterActiveChange={setFilterActive}
+        onFilterStringChange={setFilterString}
+      />
+      <AsyncData error={sitesError} loading={sitesLoading}>
+        <DataTable
+          columns={columns}
+          data={sites}
+          pageCount={pageCount}
+          pagination={pagination}
+          onPaginationChange={setPagination}
         />
-        <AsyncData error={sitesError} loading={sitesLoading}>
-          <DataTable
-            columns={columns}
-            data={sites}
-            pageCount={pageCount}
-            pagination={pagination}
-            onPaginationChange={setPagination}
-          />
-        </AsyncData>
-      </div>
+      </AsyncData>
     </div>
   );
 }

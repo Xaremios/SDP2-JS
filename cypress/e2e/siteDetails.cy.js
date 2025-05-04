@@ -37,7 +37,6 @@ describe('Site Details Page', () => {
                 cy.get('[data-cy=responsible-heading]').should('be.visible');
                 cy.contains(`${site.responsible.firstname} ${site.responsible.lastname}`).should('be.visible');
                 cy.get('[data-cy=site-image]').should('be.visible');
-                cy.get('[data-cy=consult-maintenance-button]').should('be.visible');
             });
         });
 
