@@ -5,8 +5,8 @@ interface InfoPillProps {
 
 function InfoPill({title, subtitle}: InfoPillProps) {
   return <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-4 w-56 mb-4">
-    <div className="text-lg font-semibold mb-1">{title}</div>
-    <div className="text-sm opacity-80">{subtitle}</div>
+    <div className="text-lg font-semibold">{title}</div>
+    <div className="text-sm opacity-80 mb-3 text-blue-200 font-medium">{subtitle}</div>
   </div>;
 }
 
@@ -67,7 +67,7 @@ function CircularProgress({
         y="48%"
         dominantBaseline="middle"
         textAnchor="middle"
-        className="text-3xl font-bold"
+        className="text-3xl font-bold fill-gray-600"
       >
         {percentage}%
       </text>
@@ -114,7 +114,7 @@ export function ProductionTracking({
       <h2 className="text-xl font-bold mb-4">%%Production tracking</h2>
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
         subtitle={'%%Produced on site'}/>
-      <InfoPill title={`${unitsByMachine} ${unitsByMachine === 1 ? '%%unit' : '%%units'}`}
+      <InfoPill title={`+- ${unitsByMachine} ${unitsByMachine === 1 ? '%%unit' : '%%units'}`}
         subtitle={`%%By MCH-${machineName}`}/>
     </div>
     <div>
