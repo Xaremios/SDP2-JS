@@ -1,10 +1,16 @@
 import { Link, useLocation } from 'react-router-dom';
 import { House, Bell, LogOut } from 'lucide-react';
+import { hasRole } from '@/lib/utils';
+import { UserContext } from '@/contexts/Auth.context';
+import * as React from 'react';
+import { role } from '../utils/role';
 
 export default function Navbar() {
   const location = useLocation();
+  const { user } = React.useContext(UserContext);
+
   return (
-    <nav className='px-6 lg:px-18 bg-gray-50 w-full bg-white shadow-md'>
+    <nav className='px-6 lg:px-18 bg-gray-50 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
       <div className='mx-auto py-8 relative flex items-center justify-between'>
         <img 
           src="../src/assets/images/delaware-logo.png" 
@@ -25,20 +31,30 @@ export default function Navbar() {
                 </>
               ),
             },
-            { to: '/sites', label: '%%Sites' },
-            { to: '/tools', label: '%%Tools' },
-            { to: '/maintenances', label: '%%Maintenances' },
-          ].map((menuItem) => (
-
-            <li key={menuItem.to}>
-              <Link to={menuItem.to}
-                className={`nav-link flex items-center justify-center space-x-1 pb-1.25 group 
-                  ${location.pathname === menuItem.to ? 'border-b-2 border-red-700' : ''}
-                  hover:text-red-700 transition-colors duration-200`}>
-                {menuItem.label}
-              </Link>
-            </li>
-          ))}
+            !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
+              to: '/sites',
+              label: '%%Sites',
+            },
+            (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
+              to: '/tools',
+              label: '%%Tools',
+            },
+            (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
+              to: '/maintenances',
+              label: '%%Maintenances',
+            },
+          ].map((menuItem) => 
+            menuItem ? (  // Zorg ervoor dat we geen null/undefined items renderen
+              <li key={menuItem.to}>
+                <Link to={menuItem.to}
+                  className={`nav-link flex items-center justify-center space-x-1 pb-1.25 group 
+                    ${location.pathname.includes(menuItem.to) ? 'border-b-2 border-red-700' : ''}
+                    hover:text-red-700 transition-colors duration-200`}>
+                  {menuItem.label}
+                </Link>
+              </li>
+            ) : null,
+          )}
         </ul>
         <ul className='flex space-x-2 items-center ml-14'>
           <li>
