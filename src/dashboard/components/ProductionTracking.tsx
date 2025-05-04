@@ -109,8 +109,8 @@ export function ProductionTracking({
   uptimeDate,
 }: Props) {
 
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-8 flex-1">
-    <div className="flex flex-col">
+  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
+    <div className="flex flex-col max-w-70">
       <h2 className="text-xl font-bold mb-4">%%Production tracking</h2>
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
         subtitle={'%%Produced on site'}/>

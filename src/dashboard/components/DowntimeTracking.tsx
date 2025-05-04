@@ -14,7 +14,7 @@ export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
   const avgDowntimeHours = Math.floor(avgDowntime);
   const avgDowntimeMinutes = Math.round((avgDowntime - avgDowntimeHours) * 60);
 
-  return <div className="bg-white rounded-2xl shadow p-6 pt-0 flex flex-col flex-1 max-w-full md:max-w-3xl">
+  return <div className="bg-white rounded-2xl shadow p-6 pt-0 flex flex-col flex-1 max-w-full lg:max-w-3xl">
     <div className="flex items-center justify-between gap-10 h-35">
       <div className="flex flex-col items-start">
         <h3 className="text-lg font-bold text-gray-900">%%Downtime tracking</h3>
@@ -23,7 +23,7 @@ export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
 
       <div
         className="rounded-xl p-4 flex items-center justify-center h-40 gap-5">
-        <div className={'flex flex-col items-end'}>
+        <div className={'flex flex-col items-end text-right'}>
           <span className="text-sm text-blue-400 mt-1">%%Average</span>
           <span className="text-xl font-bold break-all">{`${avgDowntimeHours}%%h ${avgDowntimeMinutes}%%m`}</span>
         </div>
