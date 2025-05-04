@@ -11,7 +11,7 @@ export function WelcomeCard() {
     <div style={{
       backgroundImage: `url(${WelcomeSplash})`,
     }}
-    className="bg-cover bg-center text-white p-4 w-100 rounded-2xl flex flex-col items-start pl-8 min-h-55 min-w-110">
+    className="bg-cover bg-center text-white p-4 w-100 rounded-2xl flex flex-col items-start px-8 min-h-55 flex-2">
       <h2 className="text-3xl font-bold pt-5 pb-1">
         %%Welcome
       </h2>

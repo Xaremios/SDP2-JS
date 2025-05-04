@@ -4,7 +4,7 @@ interface InfoPillProps {
 }
 
 function InfoPill({title, subtitle}: InfoPillProps) {
-  return <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-4 w-56 mb-4">
+  return <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-4 min-w-30 md:min-w-50 max-w-56 mb-4">
     <div className="text-lg font-semibold">{title}</div>
     <div className="text-sm opacity-80 mb-3 text-blue-200 font-medium">{subtitle}</div>
   </div>;
@@ -109,7 +109,7 @@ export function ProductionTracking({
   uptimeDate,
 }: Props) {
 
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-8">
+  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-8 flex-1">
     <div className="flex flex-col">
       <h2 className="text-xl font-bold mb-4">%%Production tracking</h2>
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
