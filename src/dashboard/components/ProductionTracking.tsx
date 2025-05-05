@@ -4,7 +4,7 @@ interface InfoPillProps {
 }
 
 function InfoPill({title, subtitle}: InfoPillProps) {
-  return <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-4 w-56 mb-4">
+  return <div className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-4 min-w-30 md:min-w-50 max-w-56 mb-4">
     <div className="text-lg font-semibold">{title}</div>
     <div className="text-sm opacity-80 mb-3 text-blue-200 font-medium">{subtitle}</div>
   </div>;
@@ -96,26 +96,26 @@ function CircularProgress({
 interface Props {
   unitsOnSite: number;
   unitsByMachine: number;
-  machineName: number;
   uptimePercent: number;
   uptimeDate: string;
+  machineCode: string;
 }
 
 export function ProductionTracking({
   unitsOnSite,
   unitsByMachine,
-  machineName,
   uptimePercent,
   uptimeDate,
+  machineCode,
 }: Props) {
 
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-8">
-    <div className="flex flex-col">
+  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
+    <div className="flex flex-col max-w-70">
       <h2 className="text-xl font-bold mb-4">%%Production tracking</h2>
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
         subtitle={'%%Produced on site'}/>
       <InfoPill title={`+- ${unitsByMachine} ${unitsByMachine === 1 ? '%%unit' : '%%units'}`}
-        subtitle={`%%By MCH-${machineName}`}/>
+        subtitle={`%%By ${machineCode}`}/>
     </div>
     <div>
       <CircularProgress percentage={parseFloat((uptimePercent * 100).toFixed(1))} label={'%%Machine Uptime'}

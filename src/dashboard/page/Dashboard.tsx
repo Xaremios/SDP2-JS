@@ -91,16 +91,16 @@ export function Dashboard() {
         <WelcomeCard/>
         <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
         <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
-          machineName={machineMetric?.id ?? 0}
+          machineCode={machines.find((machine) => machine.id === machineMetric?.id)?.code ?? ''}
           unitsOnSite={siteMetric?.machines?.reduce((sum, machine) =>
             sum + machine.unitsProduced, 0) ?? 0}
           uptimeDate={new Intl.DateTimeFormat('en-GB').format(date)}
           uptimePercent={Math.random()}/>
         {/* If the site metric is falsy, return 0 otherwise; map the list of machines inside `siteMetric` to a list of numbers representing the amount of hours of uptime per machine. Each number is then divided by 24 to get the uptime as a percentage for a given machine on one day. These percentages then get summed and divided by the amount of machines to obtain the average uptime of the site, based on the uptime of all the machines on said site */}
+        <AmountOfMachines amountOfMachines={machines.length}/>
         <HealthStatus
           healthPercent={siteMetric ? siteMetric.machines.map((machine) => (24 - machine.downtimeHours) / 24).reduce((sum, uptime) => sum + uptime) / siteMetric.machines.length : 0}
-          healthiestMachine={machineMetric}/>
-        <AmountOfMachines amountOfMachines={machines.length}/>
+          healthiestMachineCode={machines.find((machine) => machine.id === machineMetric?.id)?.code ?? ''}/>
         {Object.values(downtimeRecords).length && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
       </div>
     </div>

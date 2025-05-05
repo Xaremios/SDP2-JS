@@ -43,7 +43,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className='px-6 lg:px-18 bg-gray-50 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
+    <nav className='px-6 lg:px-18 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
       <div className='mx-auto py-8 relative flex items-center justify-between'>
         <img 
           src="../src/assets/images/delaware-logo.png" 
@@ -95,7 +95,8 @@ export default function Navbar() {
                 <li key={menuItem.to}>
                   <Link
                     to={menuItem.to}
-                    className='px-5 flex items-center space-x-2 text-gray-800 hover:text-red-700 transition'
+                    className={`px-5 flex items-center space-x-2 text-gray-800 hover:text-red-700 transition
+                    ${location.pathname.includes(menuItem.to) ? 'text-red-700' : ''}`}
                     onClick={() => setMenuOpen(false)}
                   >
                     {menuItem.label}
