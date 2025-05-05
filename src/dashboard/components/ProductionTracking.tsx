@@ -96,17 +96,17 @@ function CircularProgress({
 interface Props {
   unitsOnSite: number;
   unitsByMachine: number;
-  machineName: number;
   uptimePercent: number;
   uptimeDate: string;
+  machineCode: string;
 }
 
 export function ProductionTracking({
   unitsOnSite,
   unitsByMachine,
-  machineName,
   uptimePercent,
   uptimeDate,
+  machineCode,
 }: Props) {
 
   return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
@@ -115,7 +115,7 @@ export function ProductionTracking({
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
         subtitle={'%%Produced on site'}/>
       <InfoPill title={`+- ${unitsByMachine} ${unitsByMachine === 1 ? '%%unit' : '%%units'}`}
-        subtitle={`%%By MCH-${machineName}`}/>
+        subtitle={`%%By ${machineCode}`}/>
     </div>
     <div>
       <CircularProgress percentage={parseFloat((uptimePercent * 100).toFixed(1))} label={'%%Machine Uptime'}

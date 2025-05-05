@@ -1,14 +1,13 @@
 import {Smile} from 'lucide-react';
-import {MachineMetric} from '@/types/site.ts';
 
 interface Props {
-  healthiestMachine: MachineMetric | undefined;
+  healthiestMachineCode: string;
   healthPercent: number;
   iconSize?: number;
 }
 
 export function HealthStatus({
-  healthiestMachine,
+  healthiestMachineCode,
   healthPercent,
   iconSize = 32,
 }: Props) {
@@ -20,7 +19,7 @@ export function HealthStatus({
       </div>
       <div className='flex flex-col'>
         <button className="text-sm text-blue-500 text-left">%%Healthiest machine</button>
-        <span className="text-sm text-gray-700 mt-1 font-bold">MCH-{healthiestMachine?.id}</span>
+        <span className="text-sm text-gray-700 mt-1 font-bold">{healthiestMachineCode}</span>
       </div>
     </div>
 

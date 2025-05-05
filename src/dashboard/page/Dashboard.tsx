@@ -91,7 +91,7 @@ export function Dashboard() {
         <WelcomeCard/>
         <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
         <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
-          machineName={machineMetric?.id ?? 0}
+          machineCode={machines.find(machine => machine.id === machineMetric?.id)?.code ?? ""}
           unitsOnSite={siteMetric?.machines?.reduce((sum, machine) =>
             sum + machine.unitsProduced, 0) ?? 0}
           uptimeDate={new Intl.DateTimeFormat('en-GB').format(date)}
@@ -100,7 +100,7 @@ export function Dashboard() {
         <AmountOfMachines amountOfMachines={machines.length}/>
         <HealthStatus
           healthPercent={siteMetric ? siteMetric.machines.map((machine) => (24 - machine.downtimeHours) / 24).reduce((sum, uptime) => sum + uptime) / siteMetric.machines.length : 0}
-          healthiestMachine={machineMetric}/>
+          healthiestMachineCode={machines.find(machine => machine.id === machineMetric?.id)?.code ?? ""}/>
         {Object.values(downtimeRecords).length && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
       </div>
     </div>
