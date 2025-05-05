@@ -17,7 +17,7 @@ interface Props {
 }
 
 export default function MetricFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, date, setDate}: Props) {
-  return <div className={'flex gap-6'}>
+  return <div className={'flex gap-6 flex-wrap'}>
     <DatePicker date={date} setDate={setDate} />
     <div className={'flex gap-2 items-center'}>
       %%Machine:
