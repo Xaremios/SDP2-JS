@@ -15,12 +15,8 @@ export function NotificationStatusFilter( {filterRead, filterString, onFilterRea
 
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-      {/* Titel */}
       <h1 className="text-2xl font-bold">%%Alle notificaties</h1>
-
-      {/* Status filter en zoekbox */}
       <div className="flex items-center gap-3">
-        {/* Status filter */}
         <div className="flex items-center space-x-2 w-full lg:w-auto">
           <span className="text-sm">%%Status:</span>
           <select
@@ -37,7 +33,6 @@ export function NotificationStatusFilter( {filterRead, filterString, onFilterRea
             ))}
           </select>
         </div>
-        {/* Zoekbox */}
         <div className="relative w-full max-w-sm">
           <Input
             placeholder="Filter"
