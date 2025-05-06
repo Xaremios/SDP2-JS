@@ -3,9 +3,10 @@ import {useDebounce} from 'use-debounce';
 import useSWR from 'swr';
 import {getAllWithCount} from '@/api';
 import {useSearchParams} from 'react-router-dom';
+import {notificationStatus} from '@/utils/notificationStatus.ts';
 
 export default function NotificationsPage() {
-  const [filterRead, setFilterRead] = useState<string | undefined>(undefined);
+  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL.toString);
 
   const [filterString, setFilterStrnig] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
