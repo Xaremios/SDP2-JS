@@ -1,17 +1,9 @@
 import clsx from 'clsx';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
-
-type Notification = {
-  description: string;
-  timestamp: string;
-  title: string;
-  read: notificationStatus;
-  site_id: string;
-  createdAt: string;
-};
+import {Notif} from '@/types/Notif.ts';
 
 type NotificationCardProps = {
-  notification: Notification;
+  notification: Notif;
   onClick?: () => void;
 };
 
@@ -19,12 +11,16 @@ export function NotificationCard({ notification, onClick }: NotificationCardProp
   const { description, timestamp, title, read} = notification;
 
   const statusLabels: Record<notificationStatus, { label: string; className: string }> = {
-    [notificationStatus.NEW]: { label: 'Nieuw', className: 'bg-blue-500 text-white' },
-    [notificationStatus.READ]: { label: 'Gelezen', className: 'bg-gray-200 text-gray-400' },
-    [notificationStatus.ALL]: { label: 'Alle', className: 'bg-green-500 text-white' },
+    [notificationStatus.NEW]: { label: '%%Unread', className: 'bg-blue-500 text-white' },
+    [notificationStatus.READ]: { label: '%%Read', className: 'bg-gray-200 text-gray-400' },
+    [notificationStatus.ALL]: { label: '%%All', className: 'bg-green-500 text-white' },
   };
 
-  const statusInfo = statusLabels[read] ?? statusLabels[notificationStatus.READ];
+  const statusKey: notificationStatus = read
+    ? notificationStatus.READ
+    : notificationStatus.NEW;
+  
+  const statusInfo = statusLabels[statusKey] ?? statusLabels[notificationStatus.READ];
 
   return (
     <div

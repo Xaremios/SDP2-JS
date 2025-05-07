@@ -4,11 +4,15 @@ import useSWR from 'swr';
 import {getAllWithCount} from '@/api';
 import {useSearchParams} from 'react-router-dom';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
+import AsyncData from '@/components/AsyncData.tsx';
+import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
+import {Notif} from '@/types/Notif.ts';
+import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 
 export default function NotificationsPage() {
-  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL.toString);
+  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL.toString());
 
-  const [filterString, setFilterStrnig] = useState<string>('');
+  const [filterString, setFilterString] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
 
   const [pagination, setPagination] = useState({
@@ -19,14 +23,14 @@ export default function NotificationsPage() {
 
   const {
     data,
-    error,
-    isLoading,
+    error: notificationsError,
+    isLoading: notificationsLoading,
   } = useSWR(
-    `notifications?${filterRead ? `status=${filterRead}&` : ''}search=${debouncedFilterString}`,
+    `notifications?${filterRead ? `status=${filterRead}&` : ''}search=${debouncedFilterString}&page=${pageIndex + 1}&amount=${pageSize}`,
     getAllWithCount,
   );
 
-  const notifications : Notification[] = data?.items ?? [];
+  const notifications : Notif[] = data?.items ?? [];
   const totalCount: number = data?.totalCount ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize);
 
@@ -50,4 +54,59 @@ export default function NotificationsPage() {
     );
   }, [searchParams]);
 
+  return (
+    <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen">
+      {/*links*/}
+      <div className="flex-1 max-w-lg">
+        <NotificationStatusFilter
+          filterRead={filterRead}
+          filterString={filterString}
+          onFilterReadChange={setFilterRead}
+          onFilterStringChange={setFilterString}
+        />
+        <AsyncData loading={notificationsLoading} error={notificationsError}>
+          <div>
+            {notifications.length === 0 && !notificationsLoading && (
+              <div className="text-gray-400 mt-8">Geen notificaties gevonden.</div>
+            )}
+            {notifications.map((notification) => (
+              <NotificationCard
+                key={notification.timestamp.toISOString()}
+                notification={notification}
+                onClick={() => {/*TODO*/}}
+              />
+            ))}
+            <div className="flex gap-2 items-center mt-4">
+              <button
+                className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
+                onClick={() => setPagination({ ...pagination, pageIndex: pageIndex - 1 })}
+                disabled={pageIndex === 0}
+              >
+                %%Vorige
+              </button>
+              <span>
+                %%Pagina {pageIndex + 1} van {pageCount}
+              </span>
+              <button
+                className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
+                onClick={() => setPagination({ ...pagination, pageIndex: pageIndex + 1 })}
+                disabled={pageIndex >= pageCount - 1}
+              >
+                %%Volgende
+              </button>
+            </div>
+
+          </div>
+        </AsyncData>
+      </div>
+      {/*rechts*/}
+      <div className="hidden md:flex flex-1 items-center justify-center">
+        <img
+          src="/bell-illustration.svg"
+          alt="Notificatie illustratie"
+          className="max-w-xs"
+        />
+      </div>
+    </div>
+  );
 }
