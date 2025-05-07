@@ -1,5 +1,5 @@
 export enum notificationStatus {
-  READ = 'READ',
-  NEW = 'NEW',
-  ALL = 'ALL',
+  READ = '%%READ',
+  NEW = '%%NEW',
+  ALL = '%%ALL',
 }
