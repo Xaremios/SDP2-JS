@@ -6,6 +6,7 @@ import * as React from 'react';
 import { role } from '../utils/role';
 import { Button } from '../components/ui/button';
 import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -75,6 +76,9 @@ export default function Navbar() {
         </ul>
 
         <ul className='hidden md:flex space-x-2 items-center ml-14'>
+          <li>
+            <LanguageSwitcher />
+          </li>
           <li>
             <Link to='/'>
               <Bell className='bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200'/>
