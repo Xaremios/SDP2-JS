@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function ToolCard({ 
   title, 
@@ -20,6 +21,8 @@ export default function ToolCard({
   gradientTo: string;
   type: string;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div
       className="rounded-2xl shadow w-[300px] flex-1 transform transition-transform duration-300 hover:scale-105"
@@ -49,7 +52,7 @@ export default function ToolCard({
           variant="ghost"
           className="text-white border-1 border-white hover:bg-white hover:text-black ml-auto"
         >
-          <Link to={`/tools/generate/${type}`}>%%Genereer</Link>
+          <Link to={`/tools/generate/${type}`}>{t('generate')}</Link>
         </Button>
       </div>
     </div>

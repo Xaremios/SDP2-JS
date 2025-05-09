@@ -5,9 +5,11 @@ import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
 import { Button } from '../components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 export default function Navbar() {
-  
+  const { t } = useTranslation();
+
   const location = useLocation();
   const { user } = React.useContext(UserContext);
 
@@ -24,21 +26,21 @@ export default function Navbar() {
               ? 'text-red-800'
               : 'text-black group-hover:text-red-700'
           }`} />
-          <span>%%Dashboard</span>
+          <span>{t('dashboard')}</span>
         </>
       ),
     },
     !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
       to: '/sites',
-      label: '%%Sites',
+      label: t('sites'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
       to: '/tools',
-      label: '%%Tools',
+      label: t('tools'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
       to: '/maintenances',
-      label: '%%Maintenances',
+      label: t('maintenances'),
     },
   ];
 

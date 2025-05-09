@@ -2,8 +2,8 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
-import { columns as machineColumns } from '../components/MachinesTable/Columns';
-import { columns as maintenanceColumns } from '../components/MaintenancesTable/Columns';
+import { useMachineColumns } from '../components/MachinesTable/Columns';
+import { useMaintenanceColumns } from '../components/MaintenancesTable/Columns';
 //import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -18,9 +18,13 @@ import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
+import { useTranslation } from 'react-i18next';
 
 export default function SiteDetails() {
+  const { t } = useTranslation();
 
+  const machineColumns = useMachineColumns();
+  const maintenanceColumns = useMaintenanceColumns();
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
@@ -155,7 +159,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
               data-cy="go-back-button"
               onClick={() => window.history.back()}
               className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-            > ← %%Ga terug </button>
+            > ← {t('goBack')} </button>
 
             <div className="flex items-center pb-3 lg:pb-6">
               <h2 className="text-3xl font-bold">{site?.name}</h2>
@@ -179,7 +183,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
           <div className="order-3 lg:order-3 p-10 lg:p-0 lg:py-5 flex flex-col md:flex-row lg:flex-col">
             <div className="md:mr-auto lg:mr-0">
               <h3 className="text-sm text-gray-700 lg:pt-8 font-normal"
-                data-cy="responsible-heading">%%Verantwoordelijke:</h3>
+                data-cy="responsible-heading">{t('responsible')}:</h3>
               <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0
                 rounded-xl md:rounded-none">
                 <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center

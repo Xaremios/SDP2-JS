@@ -7,8 +7,10 @@ import { Download } from 'lucide-react';
 import { useContext } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
 import { hasRole } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function MaintenanceDetails() {
+  const { t } = useTranslation();
 
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
@@ -20,9 +22,9 @@ export default function MaintenanceDetails() {
   };
   
   const statusLabels: Record<string, string> = {
-    COMPLETED: '%%Voltooid',
-    IN_PROGRESS: '%%In uitvoering',
-    SCHEDULED: '%%Ingepland',
+    COMPLETED: t('completed'),
+    IN_PROGRESS: t('inProgress'),
+    SCHEDULED: t('planned'),
   };  
 
   const { 
@@ -43,10 +45,10 @@ export default function MaintenanceDetails() {
               <button
                 onClick={() => window.history.back()}
                 className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-              > ← %%Ga terug </button>
+              > ← {t('goBack')} </button>
               <div className="flex items-center gap-x-4 mb-3">
                 <h1 data-cy="maintenance_details_title"
-                  className="text-3xl font-bold text-left mb-0">%%Onderhoud {maintenance?.id}</h1>
+                  className="text-3xl font-bold text-left mb-0">{t('maintenance')} {maintenance?.id}</h1>
                 {maintenance?.report && (
                   <Button
                     variant='destructive'
@@ -68,14 +70,14 @@ export default function MaintenanceDetails() {
               <p className="text-sm mb-10">
                 {hasRole(user, 'TECHNICIAN') ? (
                   <span className="underline">
-                    {maintenance?.Machine.Site?.name}: %%Onderhouden
+                    {maintenance?.Machine.Site?.name}: {t('maintenances')}
                   </span>
                 ) : (
                   <Link
                     to={`/sites/${maintenance?.Machine.site_id}`}
                     className="underline"
                   >
-                    {maintenance?.Machine.Site?.name}: %%Onderhouden
+                    {maintenance?.Machine.Site?.name}: {t('maintenances')}
                   </Link>
                 )}
                 {' '} &gt; {maintenance?.id}
@@ -98,7 +100,7 @@ export default function MaintenanceDetails() {
               </p>
               <div className="flex flex-col items-start gap-x-4 gap-y-1 mt-3">
                 <p data-cy="maintenance_details_date">
-                  <span className="font-bold mr-3">%%Uitvoeringsdatum: </span>
+                  <span className="font-bold mr-3">{t('executionDate')}: </span>
                   {maintenance?.maintenancedate &&
                     new Date(maintenance.maintenancedate).toLocaleDateString(undefined, {
                       day: '2-digit',
@@ -107,7 +109,7 @@ export default function MaintenanceDetails() {
                     })}
                 </p>
                 <p data-cy="maintenance_details_starttime">
-                  <span className="font-bold mr-3">%%Starttijdstip: </span>
+                  <span className="font-bold mr-3">{t('startTime')}: </span>
                   {maintenance?.starttime &&
                     new Date(maintenance.starttime).toLocaleTimeString(undefined, {
                       hour: '2-digit',
@@ -115,7 +117,7 @@ export default function MaintenanceDetails() {
                     }).replace(':', 'u')}
                 </p>
                 <p data-cy="maintenance_details_endtime">
-                  <span className="font-bold mr-3">%%Eindtijdstip: </span>
+                  <span className="font-bold mr-3">{t('endTime')}: </span>
                   {maintenance?.endtime &&
                     new Date(maintenance.endtime).toLocaleTimeString(undefined, {
                       hour: '2-digit',
@@ -124,7 +126,7 @@ export default function MaintenanceDetails() {
                 </p>
                 {maintenance?.User && (
                   <div className="flex items-center gap-2">
-                    <span className="font-bold mr-3">%%Technieker:</span>
+                    <span className="font-bold mr-3">{t('technician')}:</span>
                     <div className="w-5 h-5 rounded-full text-white flex items-center 
                         justify-center text-xs bg-red-700"> 
                       {`${maintenance.User.firstname?.[0] ?? ''}${maintenance.User.lastname?.[0] ?? ''}`
@@ -135,11 +137,11 @@ export default function MaintenanceDetails() {
                   </div>
                 )}
                 <p data-cy="maintenance_details_machine">
-                  <span className="font-bold mr-3">%%Machine: </span>
+                  <span className="font-bold mr-3">{t('machine')}: </span>
                   {maintenance?.Machine.code}
                 </p>
                 <p className="mt-5 flex text-left">
-                  <span className="font-bold mr-3">%%Reden:</span>
+                  <span className="font-bold mr-3">{t('reason')}: </span>
                   <span className="flex-1" data-cy="maintenance_details_reason">
                     {maintenance?.reason}
                   </span>
@@ -147,7 +149,7 @@ export default function MaintenanceDetails() {
 
                 <p className="mt-5" data-cy="maintenance_details_remark">
                   <span className="font-bold mr-3">
-                    %%Opmerkingen: </span>
+                    {t('remarks')}: </span>
                   {maintenance?.remarks}
                 </p>
               </div>

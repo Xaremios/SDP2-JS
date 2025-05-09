@@ -1,6 +1,6 @@
 import {useSearchParams} from 'react-router-dom';
 import { DataTable as MaintenanceTable } from '../../site/components/MaintenancesTable/Table';
-import { columns as maintenanceColumns } from '../../site/components/MaintenancesTable/Columns';
+import { useMaintenanceColumns } from '../../site/components/MaintenancesTable/Columns';
 import { useDebounce } from 'use-debounce';
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
@@ -12,6 +12,8 @@ import {
 } from '../../site/components/MaintenancesTable/DataTableFilters';
 
 export default function MaintenancesOverview() {
+
+  const maintenanceColumns = useMaintenanceColumns();
 
   const [filterString, setFilterString] = useState<string>('');
   const [filterMaintenanceStatus, setFilterMaintenanceStatus] = useState<string>('');

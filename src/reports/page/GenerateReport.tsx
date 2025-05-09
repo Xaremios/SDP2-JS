@@ -2,8 +2,10 @@ import { useParams } from 'react-router-dom';
 import MaintenanceArchiveForm from '../components/MaintenanceArchiveForm';
 import SiteReportForm from '../components/SiteReportForm';
 import MachineStatusReport from '../components/MachineStatusReportForm';
+import { useTranslation } from 'react-i18next';
 
 export default function GenerateReport() {
+  const { t } = useTranslation();
 
   const { type } = useParams();
 
@@ -16,9 +18,9 @@ export default function GenerateReport() {
       case 'machine':
         return <MachineStatusReport />;
       case 'maintenance':
-        return <div>%%Onbekend formulier</div>;
+        return <div>{t('unknowForm')}</div>;
       default:
-        return <div>%%Onbekend formulier</div>;
+        return <div>{t('unknownForm')}</div>;
     }
   };
 
@@ -34,8 +36,8 @@ export default function GenerateReport() {
         <button
           onClick={() => window.history.back()}
           className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-        > ← %%Ga terug </button>
-        <h1 className="text-3xl font-bold mb-2">%%Rapport genereren</h1>
+        > ← {t('goBack')} </button>
+        <h1 className="text-3xl font-bold mb-2">{t('generateReport')}</h1>
       </div>
       {renderForm()}
     </div>

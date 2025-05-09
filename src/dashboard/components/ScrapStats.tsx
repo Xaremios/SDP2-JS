@@ -1,4 +1,5 @@
 import {ArrowDown, ArrowUp} from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   percentage: number;
@@ -11,6 +12,8 @@ export function ScrapStats({percentage, count}: Props) {
   const textColor = isNegative ? 'text-green-500' : 'text-red-500';
   const ArrowIcon = isNegative ? ArrowDown : ArrowUp;
 
+  const { t } = useTranslation();
+
   return (
     <div className="bg-white rounded-2xl shadow p-4 flex-1 min-w-50 text-center content-center">
       <div className="flex items-center justify-center gap-1 mb-2">
@@ -19,8 +22,8 @@ export function ScrapStats({percentage, count}: Props) {
           <span className={`${textColor} absolute top-0 left-12 font-semibold`}>{`${parseFloat((percentage * 100).toFixed(1))}%`}</span>
         </div>
       </div>
-      <div className="text-2xl font-bold mb-1">{count} {`${count === 1 ? '%%unit' : '%%units'}`}</div>
-      <div className="text-sm text-gray-500">%%of scrap on the site today</div>
+      <div className="text-2xl font-bold mb-1">{count} {`${count === 1 ? t('unit') : t('units')}`}</div>
+      <div className="text-sm text-gray-500">{t('ofScrapOnTheSiteToday')}</div>
     </div>
   );
 }

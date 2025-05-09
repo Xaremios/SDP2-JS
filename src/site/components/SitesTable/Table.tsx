@@ -23,6 +23,7 @@ import { hasRole } from '@/lib/utils';
 
 import { useNavigate } from 'react-router-dom';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface HasId {
   id: number | string;
@@ -43,6 +44,8 @@ export function DataTable<TData extends HasId, TValue>({
   pagination,
   onPaginationChange,
 }: DataTableProps<TData, TValue>) {
+  const { t } = useTranslation();
+
   const { user } = React.useContext(UserContext);
 
   const columnVisibility = React.useMemo(() => ({
@@ -74,7 +77,7 @@ export function DataTable<TData extends HasId, TValue>({
         {/* Table */}
         <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100">
           <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
-            %%Sites
+            {t('sites')}
           </div>
           <Table className="mb-4">
             <DataTableHeader headerGroups={table.getHeaderGroups()} />
@@ -111,7 +114,7 @@ export function DataTable<TData extends HasId, TValue>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            %%Previous
+            {t('previous')}
           </Button>
           <Button
             className="cursor-pointer"
@@ -120,7 +123,7 @@ export function DataTable<TData extends HasId, TValue>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            %%Next
+            {t('next')}
           </Button>
         </div>
       </div>

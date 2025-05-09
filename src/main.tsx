@@ -15,6 +15,8 @@ import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 import MaintenancesOverview from './maintenances/page/MaintenancesOverview.tsx';
 import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 import Logout from './navbar/Logout.tsx';
+import i18n from './i18n.ts';
+import { I18nextProvider } from 'react-i18next';
 
 const router = createBrowserRouter([
   {
@@ -131,6 +133,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router}/>
+    <I18nextProvider i18n={i18n}>
+      <RouterProvider router={router}/>
+    </I18nextProvider>
   </StrictMode>,
 );

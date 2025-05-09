@@ -6,12 +6,15 @@ import DelawareLogo from '../../assets/images/Delaware.svg';
 import LoginSplash from '../../assets/images/LoginSplash.png';
 import { Greeting } from '../components/Greeting';
 import Loader from '@/components/Loader';
+import { useTranslation } from 'react-i18next';
 
 export function LoginPage() {
   const {isAuthed, ready} = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [showExpiredMessage, setShowExpiredMessage] = useState(false);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -42,7 +45,7 @@ export function LoginPage() {
   // If ready and NOT logged in, render the actual login form.
   return (
     <>
-      <title>%%Login</title>
+      <title>{t('login')}</title>
       <div className="flex min-h-screen">
         <div
           className="hidden md:block md:w-1/2 bg-cover bg-center relative overflow-hidden"
@@ -56,14 +59,14 @@ export function LoginPage() {
           </div>
 
           <div className="w-full max-w-sm">
-            <p className="text-gray-500 text-m mb-1 text-left">%%Enter your details</p>
+            <p className="text-gray-500 text-m mb-1 text-left">{t('enterYourDetails')}</p>
             <h1 className="text-3xl font-bold mb-8 text-left">
               <Greeting/>
             </h1>
             {showExpiredMessage && (
               <div data-cy='expired_label_error'
                 className="mb-4 p-3 bg-yellow-100 text-yellow-800 border border-yellow-300 rounded text-center">
-                %%Your session has expired. Please log in again.
+                {t('yourSessionHasExpired')}. {t('pleaseLogInAgain')}.
               </div>
             )}
             <SignInForm/>
