@@ -9,7 +9,7 @@ const resources = {
   },
   nl: {
     translation: nl,
-  }
+  },
 } as const;
 
 i18n
