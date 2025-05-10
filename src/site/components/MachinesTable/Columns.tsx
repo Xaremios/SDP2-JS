@@ -96,7 +96,7 @@ export function useMachineColumns(
             id: machine.id,
             status: newStatus,
           }).then(() => {
-              mutateMachines();
+            mutateMachines();
           });
         };
 
