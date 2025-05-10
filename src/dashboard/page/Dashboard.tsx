@@ -11,8 +11,11 @@ import {ProductionTracking} from '@/dashboard/components/ProductionTracking.tsx'
 import {HealthStatus} from '@/dashboard/components/HealthStatus.tsx';
 import {AmountOfMachines} from '@/dashboard/components/AmountOfMachines.tsx';
 import {DowntimeTracking} from '@/dashboard/components/DowntimeTracking.tsx';
+import { useTranslation } from 'react-i18next';
 
 export function Dashboard() {
+  const { t } = useTranslation();
+
   const {
     data: sites = [],
     error: sitesError,
@@ -70,7 +73,7 @@ export function Dashboard() {
   const downtimeRecords = useMemo(() => computeDowntimeRecords(siteMetrics), [siteMetric]);
 
   return (<>
-    <title>%%Dashboard</title>
+    <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
       {/* Filters holder */}
       <AsyncData error={sitesError} loading={sitesLoading}>

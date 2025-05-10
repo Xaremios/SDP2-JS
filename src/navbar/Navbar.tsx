@@ -5,9 +5,12 @@ import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
 import { Button } from '../components/ui/button';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export default function Navbar() {
-  
+  const { t } = useTranslation();
+
   const location = useLocation();
   const { user } = React.useContext(UserContext);
 
@@ -24,21 +27,21 @@ export default function Navbar() {
               ? 'text-red-800'
               : 'text-black group-hover:text-red-700'
           }`} />
-          <span>%%Dashboard</span>
+          <span>{t('dashboard')}</span>
         </>
       ),
     },
     !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
       to: '/sites',
-      label: '%%Sites',
+      label: t('sites'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
       to: '/tools',
-      label: '%%Tools',
+      label: t('tools'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
       to: '/maintenances',
-      label: '%%Maintenances',
+      label: t('maintenances'),
     },
   ];
 
@@ -73,6 +76,9 @@ export default function Navbar() {
         </ul>
 
         <ul className='hidden md:flex space-x-2 items-center ml-14'>
+          <li>
+            <LanguageSwitcher />
+          </li>
           <li>
             <Link to='/'>
               <Bell className='bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200'/>

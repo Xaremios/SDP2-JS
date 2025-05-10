@@ -2,6 +2,7 @@ import {Smile} from 'lucide-react';
 import {useEffect, useRef} from 'react';
 import Chart from 'chart.js/auto';
 import 'chartjs-adapter-date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   iconSize?: number;
@@ -14,18 +15,20 @@ export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
   const avgDowntimeHours = Math.floor(avgDowntime);
   const avgDowntimeMinutes = Math.round((avgDowntime - avgDowntimeHours) * 60);
 
+  const { t } = useTranslation();
+
   return <div className="bg-white rounded-2xl shadow p-6 pt-0 flex flex-col flex-1 max-w-full lg:max-w-3xl">
     <div className="flex items-center justify-between gap-10 h-35">
       <div className="flex flex-col items-start">
-        <h3 className="text-lg font-bold text-gray-900">%%Downtime tracking</h3>
-        <p className="text-sm text-gray-400 mb-4">%%in hours</p>
+        <h3 className="text-lg font-bold text-gray-900">{t('downtimeTracking')}</h3>
+        <p className="text-sm text-gray-400 mb-4">{t('inHours')}</p>
       </div>
 
       <div
         className="rounded-xl p-4 flex items-center justify-center h-40 gap-5">
         <div className={'flex flex-col items-end text-right'}>
-          <span className="text-sm text-blue-400 mt-1">%%Average</span>
-          <span className="text-xl font-bold break-all">{`${avgDowntimeHours}%%h ${avgDowntimeMinutes}%%m`}</span>
+          <span className="text-sm text-blue-400 mt-1">{t('average')}</span>
+          <span className="text-xl font-bold break-all">{`${avgDowntimeHours}${t('hours')} ${avgDowntimeMinutes}${t('minutes')}`}</span>
         </div>
         <div className="bg-blue-500 rounded-full p-2 mb-2">
           <Smile className="text-white" size={iconSize}/>
@@ -40,6 +43,8 @@ export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
 function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
   const chartRef = useRef(null);
   const chartInstanceRef = useRef(null);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     const canvasElement = chartRef.current;
@@ -86,7 +91,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
     const data = {
       datasets: [{
         data: hoursPerDay,
-        label: '%%Amount Of Hours',
+        label: t('amountOfHours'),
         fill: true,
         backgroundColor: gradient,
         borderColor: '#fff',
@@ -123,13 +128,13 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
               displayFormats: { day: 'MMM d' },
             },
             ticks: { color: '#ccc' },
-            // adapters: { date: { locale: %%enUS } }
+            // adapters: { date: { locale: enUS } }
           },
           y: {
             beginAtZero: true,
             grid: { display: true, color: 'rgba(255, 255, 255, 0.1)' },
             ticks: { color: '#ccc' },
-            title: { display: true, text: '%%Downtime (Hours)', color: '#fff' },
+            title: { display: true, text: t('downtimeHours'), color: '#fff' },
           },
         },
       },

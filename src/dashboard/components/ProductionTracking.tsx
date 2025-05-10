@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 interface InfoPillProps {
   title: string;
   subtitle: string;
@@ -109,16 +111,18 @@ export function ProductionTracking({
   machineCode,
 }: Props) {
 
+  const { t } = useTranslation();
+
   return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
     <div className="flex flex-col max-w-70">
-      <h2 className="text-xl font-bold mb-4">%%Production tracking</h2>
-      <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? '%%unit' : '%%units'}`}
-        subtitle={'%%Produced on site'}/>
-      <InfoPill title={`+- ${unitsByMachine} ${unitsByMachine === 1 ? '%%unit' : '%%units'}`}
-        subtitle={`%%By ${machineCode}`}/>
+      <h2 className="text-xl font-bold mb-4">{t('productionTracking')}</h2>
+      <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? t('unit') : t('units')}`}
+        subtitle={t('producedOnSite')}/>
+      <InfoPill title={`+- ${unitsByMachine} ${unitsByMachine === 1 ? t('unit') : t('units')}`}
+        subtitle={`${t('by')} ${machineCode}`}/>
     </div>
     <div>
-      <CircularProgress percentage={parseFloat((uptimePercent * 100).toFixed(1))} label={'%%Machine Uptime'}
+      <CircularProgress percentage={parseFloat((uptimePercent * 100).toFixed(1))} label={t('machineUptime')}
         date={uptimeDate}/>
     </div>
   </div>;

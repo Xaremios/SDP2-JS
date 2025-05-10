@@ -2,6 +2,7 @@ import {ComboBox} from '@/dashboard/components/ComboBox.tsx';
 import {Site} from '@/types/site.ts';
 import {Machine} from '@/types/machine.ts';
 import {DatePicker} from '@/dashboard/components/DatePicker.tsx';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   sites: Site[];
@@ -17,14 +18,17 @@ interface Props {
 }
 
 export default function MetricFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, date, setDate}: Props) {
+
+  const { t } = useTranslation();
+
   return <div className={'flex gap-6 flex-wrap'}>
     <DatePicker date={date} setDate={setDate} />
     <div className={'flex gap-2 items-center'}>
-      %%Machine:
+      {t('machine')}:
       <ComboBox values={machines} selectedValue={selectedMachine} setSelectedValue={(selectedValue) => setSelectedMachine(machines.find((machine) => machine.id === selectedValue.id)!)} />
     </div>
     <div className={'flex gap-2 items-center'}>
-      %%Site:
+      {t('site')}:
       <ComboBox values={sites} selectedValue={selectedSite} setSelectedValue={(selectedValue) => setSelectedSite(sites.find((site) => site.id === selectedValue.id)!)} />
     </div>
   </div>;

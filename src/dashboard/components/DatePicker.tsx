@@ -11,6 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useTranslation } from 'react-i18next';
 
 interface Props {
   date: Date|undefined;
@@ -18,6 +19,8 @@ interface Props {
 }
 
 export function DatePicker({date, setDate}: Props) {
+  const { t } = useTranslation();
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -29,7 +32,7 @@ export function DatePicker({date, setDate}: Props) {
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
-          {date ? format(date, 'PPP') : <span>%%Pick a date</span>}
+          {date ? format(date, 'PPP') : <span>{t('pickADate')}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">

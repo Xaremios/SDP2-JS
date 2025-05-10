@@ -1,4 +1,4 @@
-import { columns } from '../components/SitesTable/Columns';
+import { useSiteColumns } from '../components/SitesTable/Columns';
 import { DataTable } from '../components/SitesTable/Table';
 import useSWR from 'swr';
 import { getAllWithCount } from '@/api';
@@ -10,6 +10,8 @@ import { DataTableFilters } from '../components/SitesTable/DataTableFilters';
 import { useEffect, useState } from 'react';
 
 export default function SitesOverview() {
+  const columns = useSiteColumns();
+
   const [filterActive, setFilterActive] = useState<boolean>(true);
   const [filterString, setFilterString] = useState<string>('');
 
