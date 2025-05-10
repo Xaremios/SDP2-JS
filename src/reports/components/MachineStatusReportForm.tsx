@@ -32,6 +32,9 @@ import {
 } from '@/components/ui/popover';
 import { Link } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
+import { pdf } from '@react-pdf/renderer';
+import ReactPDF from '@react-pdf/renderer';
+import MachineStatusPdf from './pdf/MachineStatusPdf';
 
 const formSchema = z.object({
   site_id: z.number({
@@ -78,9 +81,17 @@ export default function MachineStatusReportForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log('rapport genereren ...');
-    console.log(values);
+  async function handleSubmit() {
+    pdf(<MachineStatusPdf machine={selectedMachine} />)
+      .toBlob()
+      .then((blob) => {
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      })
+      .catch((err) => {
+        console.error('Failed to generate PDF:', err);
+      });
   }
 
   return (
@@ -91,7 +102,7 @@ export default function MachineStatusReportForm() {
             <div className="mb-6">
               <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
             </div>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
+            <form>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
                 <FormField
                   control={form.control}
@@ -215,6 +226,7 @@ export default function MachineStatusReportForm() {
                 <Button
                   type="submit"
                   className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
+                  onClick={handleSubmit}
                 >
                   Submit
                 </Button>
