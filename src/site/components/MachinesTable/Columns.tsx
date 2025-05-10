@@ -5,8 +5,13 @@ import { productionStatus } from '@/utils/productionStatus';
 import { CirclePlay , CirclePause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
+import { TriggerWithArgs } from 'swr/mutation';
+import { KeyedMutator } from 'swr';
 
-export function useMachineColumns() {
+export function useMachineColumns(
+  saveMachine: TriggerWithArgs<void, unknown, 'machines', {id?: number, status: machineStatus}>,
+  mutateMachines: KeyedMutator<{ items: Machine[]; totalCount: number }>,
+) {
   const { t } = useTranslation();
 
   return useMemo<ColumnDef<Machine>[]>(() => [
@@ -79,18 +84,21 @@ export function useMachineColumns() {
     },
     {
       id: 'startStop',
-      cell: ({ row/*, table*/ }) => {
+      cell: ({ row }) => {
         const machine = row.original;
 
-        /*
-      const handleToggle = (checked: boolean) => {
-        const newStatus: machineStatus = checked
-          ? machineStatus.RUNNING
-          : machineStatus.STOPPED_MANUAL;
+        const handleToggle = (checked: boolean) => {
+          const newStatus: machineStatus = checked
+            ? machineStatus.RUNNING
+            : machineStatus.STOPPED_MANUAL;
 
-        const saveMachine = table.options.meta?.saveMachine;
-        if (saveMachine) saveMachine(machine.id, newStatus);
-      };*/
+          saveMachine({
+            id: machine.id,
+            status: newStatus,
+          }).then(() => {
+              mutateMachines();
+          });
+        };
 
         const isRunning = machine.status === machineStatus.RUNNING;
 
@@ -99,7 +107,7 @@ export function useMachineColumns() {
             <button
               onClick={(e) => {
                 e.stopPropagation();
-              // handleToggle();
+                handleToggle(!isRunning);
               }}
               className={`
               block lg:hidden lg:group-hover:block
@@ -130,5 +138,5 @@ export function useMachineColumns() {
       header: '',
       enableHiding: true,
     },
-  ], [t]);
+  ], [t, saveMachine, mutateMachines]);
 }
