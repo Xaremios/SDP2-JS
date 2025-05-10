@@ -20,27 +20,27 @@ export function Dashboard() {
     data: sites = [],
     error: sitesError,
     isLoading: sitesLoading,
-  } = useSWR<Site[]>('sites?page=1&amount=999999&filterActive=true&filterString=', getAll);
+  } = useSWR<Site[]>('sites/overview', getAll);
 
   const [selectedSite, setSelectedSite] = useState<Site>();
   useEffect(() => {
     if (sites.length > 0 && !selectedSite) {
       setSelectedSite(sites[0]);
     }
-  }, [sitesLoading]);
+  }, [sitesLoading, selectedSite, sites]);
 
   const {
     data: machines = [],
     error: machinesError,
     isLoading: machinesLoading,
-  } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}?page=1&amount=999999&filterActive=true&filterString=&filterStatus=&filterProductionStatus=` : null, getAll);
+  } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}/overview` : null, getAll);
 
   const [selectedMachine, setSelectedMachine] = useState<Machine>();
   useEffect(() => {
     if (machines.length > 0 && !selectedMachine) {
       setSelectedMachine(machines[0]);
     }
-  }, [machinesLoading, selectedSite]);
+  }, [machinesLoading, selectedSite, selectedMachine, machines]);
 
   const siteMetricDates = useSWR<number[]>(
     selectedSite ? `/sites/${selectedSite.id}/metric/dates` : null,
