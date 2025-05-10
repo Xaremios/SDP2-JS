@@ -21,17 +21,17 @@ describe('Authentication success and fail', () => {
 
   it('should not login - wrong email', () => {
     cy.login('test@test.com', 'kaas');
-    cy.get('[data-cy=label_input_error]').contains('%%Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
   });
 
   it('should not login - wrong password', () => {
     cy.login('admin@example.com', 'falsePassword');
-    cy.get('[data-cy=label_input_error]').contains('%%Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
   });
 
   it('should not login - wrong username and password', () => {
     cy.login('falseEmail@false.com', 'falsePassword');
-    cy.get('[data-cy=label_input_error]').contains('%%Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
   });
 
   // Checking invalid inputs
@@ -44,7 +44,7 @@ describe('Authentication success and fail', () => {
     cy.get('[data-cy=password_input]').type('kaas');
     cy.get('[data-cy=submit_btn]').click();
   
-    cy.get('[data-cy=email_error]').contains('%%Invalid email');
+    cy.get('[data-cy=email_error]').contains('Invalid email');
   });
 
   it('should not login - empty password', () => {
@@ -54,7 +54,7 @@ describe('Authentication success and fail', () => {
     cy.get('[data-cy=password_input]').clear();
     cy.get('[data-cy=submit_btn]').click();
 
-    cy.get('[data-cy=password_error]').contains('%%Password cannot be empty');
+    cy.get('[data-cy=password_error]').contains('Password cannot be empty');
   });
 
   // Checking expired token
@@ -69,6 +69,6 @@ describe('Authentication success and fail', () => {
     cy.visit('http://localhost:5173/');
 
     cy.get('[data-cy=expired_label_error]', { timeout: 10000 })
-      .contains('%%Your session has expired. Please log in again.');
+      .contains('Your session has expired. Please log in again.');
   });
 })
