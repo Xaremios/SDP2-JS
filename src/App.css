@@ -24,6 +24,41 @@ main {
   min-height: 100vh;
 }
 
+.floor-plan-container {
+  position: relative;
+}
+
+.machine-circle {
+  fill: #3B82F6;
+  pointer-events: auto;
+  transition: fill 0.3s ease;
+  cursor: pointer;
+}
+
+.machine-circle:hover {
+  fill: #1D4ED8;
+}
+
+.machine-tooltip {
+  position: fixed;
+  background-color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.machine-tooltip-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--status-color);
+}
+
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
