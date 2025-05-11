@@ -2,14 +2,16 @@ import { Machine } from '@/types/machine';
 import { machineStatus } from '@/utils/machineStatus.ts';
 import { productionStatus } from '@/utils/productionStatus.ts';
 import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../../App.css';
 
 type FloorPlanProps = {
   machines: { items: Machine[] };
   floorplanSvg: string;
+  siteId: string | undefined;
 };
 
-export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
+export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanProps) {
   const [tooltip, setTooltip] = useState<{visible: boolean, x: number, y: number, text: string, color: string}>({
     visible: false,
     x: 0,
@@ -19,6 +21,7 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
   });
 
   const svgContainerRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!svgContainerRef.current) return;
@@ -41,6 +44,7 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
         circle.setAttribute('r', '20');
         circle.setAttribute('class', 'machine-circle');
         circle.setAttribute('data-machine-name', machine.name);
+        circle.setAttribute('data-machine-id', machine.id.toString());
         
         let color = '#EF4444';
         if (machine.status === machineStatus.RUNNING && machine.productionstatus === productionStatus.HEALTHY) 
@@ -57,6 +61,8 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
 
     const circles = svgContainerRef.current.querySelectorAll('.machine-circle');
     circles.forEach((circle) => {
+      const machineId = circle.getAttribute('data-machine-id');
+
       circle.addEventListener('mouseenter', (e) => {
         const target = e.target as SVGCircleElement;
         const rect = target.getBoundingClientRect();
@@ -72,15 +78,21 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
       circle.addEventListener('mouseleave', () => {
         setTooltip((prev) => ({...prev, visible: false}));
       });
+
+      circle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (siteId && machineId) {
+          navigate(`/sites/${siteId}/machines/${machineId}`);
+        }
+      });
     });
 
     return () => {
       circles.forEach((circle) => {
-        circle.removeEventListener('mouseenter', () => {});
-        circle.removeEventListener('mouseleave', () => {});
+        circle.replaceWith(circle.cloneNode(true)); // remove all listeners
       });
     };
-  }, [machines, floorplanSvg]);
+  }, [machines, floorplanSvg, siteId, navigate]);
 
   return (
     <div className="floor-plan-container" ref={svgContainerRef}>
