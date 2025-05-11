@@ -19,7 +19,7 @@ import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
 import { useTranslation } from 'react-i18next';
-import FloorPlanSvg from '@/assets/maps/plattegrond1.svg';
+import FloorPlanSvg from '@/assets/maps/plattegrond_site1.svg?raw';
 import FloorPlan from '../components/FloorPlan';
 
 export default function SiteDetails() {
@@ -64,6 +64,12 @@ export default function SiteDetails() {
     isLoading: isLoadingAllRunning,
     error: errorAllRunning,
   } = useSWR(numericId ? `sites/${id}/machine/allRunning` : null, getById);
+
+  const {
+    data: machinesFloorPlan,
+    isLoading: isLoadingMachinesFloorPlan,
+    error: errorMachinesFloorPlan,
+  } = useSWR(numericId ? `machines/sites/${id}/coordinates` : null, getById);
 
   const {
     data: machineData,
@@ -257,7 +263,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
 
             {/* Floor Plan Tab Content */}
             <TabsContent value="floorplan">
-              <FloorPlan floorplanSvg={FloorPlanSvg} machines={null}></FloorPlan>
+              <AsyncData loading={isLoadingMachinesFloorPlan} error={errorMachinesFloorPlan}>
+                <FloorPlan floorplanSvg={FloorPlanSvg} machines={machinesFloorPlan}></FloorPlan>
+              </AsyncData>
             </TabsContent>
           </Tabs>
         </div>
