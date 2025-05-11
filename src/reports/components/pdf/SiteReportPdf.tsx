@@ -34,34 +34,6 @@ interface SiteReportPdfProps {
 export default function SiteReportPdf({ site, siteMetrics }: SiteReportPdfProps) {
   const lastMetric = siteMetrics[siteMetrics.length - 1];
 
-  let imageSrc: string | null = null;
-
-  if (machine.image) {
-    if (machine.image.startsWith('data:image')) {
-      // If machine.image is already a full Data URL, use it directly
-      imageSrc = machine.image;
-    } else {
-      // Otherwise, assume machine.image is the raw Base64 data string
-      // and construct the Data URL.
-      // We can use machine.image_name to try and infer the MIME type.
-      let mimeType = 'image/jpeg'; // Default
-      if (machine.image_name) {
-        const extension = machine.image_name.split('.').pop()?.toLowerCase();
-        if (extension === 'png') {
-          mimeType = 'image/png';
-        } else if (extension === 'gif') {
-          mimeType = 'image/gif';
-        } else if (extension === 'webp') {
-          mimeType = 'image/webp';
-        } else if (extension === 'svg') {
-          mimeType = 'image/svg+xml';
-        }
-      }
-
-      imageSrc = `data:${mimeType};base64,${machine.image}`;
-    }
-  }
-
   return (
     <Document>
       <Page style={styles.page} wrap>
