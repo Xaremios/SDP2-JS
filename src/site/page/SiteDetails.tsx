@@ -19,6 +19,8 @@ import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
 import { useTranslation } from 'react-i18next';
+import FloorPlanSvg from '@/assets/maps/plattegrond1.svg';
+import FloorPlan from '../components/FloorPlan';
 
 export default function SiteDetails() {
   const { t } = useTranslation();
@@ -144,7 +146,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
     >
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
-        <div className="lg:w-[40%] lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
+        <div className="lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
           <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300
               flex items-center justify-center text-gray-500">
             <img
@@ -204,6 +206,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
             <TabsList className="flex space-x-4 mb-4">
               <TabsTrigger value="machines">Machines</TabsTrigger>
               <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
+              <TabsTrigger value="floorplan">Floor plan</TabsTrigger>
             </TabsList>
 
             {/* Machines Tab Content */}
@@ -250,6 +253,11 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
                   onPaginationChange={setMaintenancePagination}
                 />
               </AsyncData>
+            </TabsContent>
+
+            {/* Floor Plan Tab Content */}
+            <TabsContent value="floorplan">
+              <FloorPlan floorplanSvg={FloorPlanSvg} machines={null}></FloorPlan>
             </TabsContent>
           </Tabs>
         </div>
