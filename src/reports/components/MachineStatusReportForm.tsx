@@ -4,9 +4,9 @@ import {useEffect, useState} from 'react';
 import { z } from 'zod';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import useSWR from 'swr';
-import { getAll } from '@/api';
+import { getAll, getById } from '@/api';
 import type { Site } from '@/types/site';
-import type { Machine } from '@/types/machine';
+import type { Machine, MachineMetricWithDate } from '@/types/machine';
 import {
   Command,
   CommandEmpty,
@@ -33,7 +33,6 @@ import {
 import { Link } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
 import { pdf } from '@react-pdf/renderer';
-import ReactPDF from '@react-pdf/renderer';
 import MachineStatusPdf from './pdf/MachineStatusPdf';
 
 const formSchema = z.object({
@@ -81,28 +80,36 @@ export default function MachineStatusReportForm() {
     },
   });
 
-  async function handleSubmit() {
-    pdf(<MachineStatusPdf machine={selectedMachine} />)
-      .toBlob()
-      .then((blob) => {
-        const url = URL.createObjectURL(blob);
-        window.open(url, '_blank');
-        setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      })
-      .catch((err) => {
-        console.error('Failed to generate PDF:', err);
-      });
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const machine: Machine = await getById(`/machines/${values.machine_id}`);
+
+      const machineMetrics: MachineMetricWithDate[] = await getById(`/machines/${values.machine_id}/metrics`);
+
+      const blob = await pdf(
+        <MachineStatusPdf
+          machine={machine}
+          machineMetrics={machineMetrics}
+        />,
+      ).toBlob();
+
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err) {
+      console.error('Failed to generate PDF:', err);
+    }
   }
 
   return (
     <AsyncData error={sitesError} loading={sitesLoading}>
       <AsyncData error={machinesError} loading={machinesLoading}>
-        <Form {...form}>
+        <Form {...form} >
           <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
             <div className="mb-6">
               <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
             </div>
-            <form>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
                 <FormField
                   control={form.control}
@@ -226,7 +233,6 @@ export default function MachineStatusReportForm() {
                 <Button
                   type="submit"
                   className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
-                  onClick={handleSubmit}
                 >
                   Submit
                 </Button>

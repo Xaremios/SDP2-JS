@@ -17,3 +17,9 @@ export interface Machine extends Entity {
   image: string | null;
   image_name: string | null;
 }
+
+export interface MachineMetricWithDate {
+  date: number;
+  unitsProduced: number;
+  downtimeHours: number;
+}
