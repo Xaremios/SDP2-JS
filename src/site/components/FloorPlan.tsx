@@ -1,6 +1,6 @@
 import { Machine } from '@/types/machine';
-import { machineStatus } from '@/utils/machineStatus.ts';
-import { productionStatus } from '@/utils/productionStatus.ts';
+import { machineStatus } from '@/utils/machineStatus';
+import { productionStatus } from '@/utils/productionStatus';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../App.css';
@@ -8,107 +8,99 @@ import '../../App.css';
 type FloorPlanProps = {
   machines: { items: Machine[] };
   floorplanSvg: string;
-  siteId: string | undefined;
+  siteId?: string;
 };
 
 export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanProps) {
-  const [tooltip, setTooltip] = useState<{visible: boolean, x: number, y: number, text: string, color: string}>({
-    visible: false,
-    x: 0,
-    y: 0,
-    text: '',
-    color: '',
-  });
-
+  const [tooltip, setTooltip] = useState({ visible: false, x: 0, y: 0, text: '', color: '' });
   const svgContainerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!svgContainerRef.current) return;
 
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(floorplanSvg, 'image/svg+xml');
+    // Parse and prepare SVG
+    const doc = new DOMParser().parseFromString(floorplanSvg, 'image/svg+xml');
     const svgElement = doc.querySelector('svg');
-
     if (!svgElement) return;
 
+    // Set SVG attributes
     svgElement.setAttribute('viewBox', '0 0 1350 1350');
     svgElement.removeAttribute('width');
     svgElement.removeAttribute('height');
 
-    machines.items.forEach((machine) => {
-      if (machine.x !== null && machine.y != null) {
-        const circle = doc.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', machine.x.toString());
-        circle.setAttribute('cy', machine.y.toString());
-        circle.setAttribute('r', '20');
-        circle.setAttribute('class', 'machine-circle');
-        circle.setAttribute('data-machine-name', machine.name);
-        circle.setAttribute('data-machine-id', machine.id.toString());
-        
-        let color = '#EF4444';
-        if (machine.status === machineStatus.RUNNING && machine.productionstatus === productionStatus.HEALTHY) 
-          color = '#10B981';
+    // Add machine circles
+    machines.items.forEach(({ id, x, y, name, status, productionstatus }) => {
+      if (x == null || y == null) return;
 
-        circle.setAttribute('fill', color);
-        circle.setAttribute('data-status-color', color);
-        svgElement.appendChild(circle);
-      }
+      const color = (status === machineStatus.RUNNING && productionstatus === productionStatus.HEALTHY) 
+        ? '#10B981' : '#EF4444';
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      Object.entries({
+        cx: x.toString(),
+        cy: y.toString(),
+        r: '20',
+        class: 'machine-circle',
+        fill: color,
+        'data-machine-name': name,
+        'data-machine-id': id.toString(),
+        'data-status-color': color,
+      }).forEach(([key, value]) => circle.setAttribute(key, value));
+
+      svgElement.appendChild(circle);
     });
 
+    // Inject SVG into DOM
     svgContainerRef.current.innerHTML = '';
     svgContainerRef.current.appendChild(svgElement);
 
-    const circles = svgContainerRef.current.querySelectorAll('.machine-circle');
-    circles.forEach((circle) => {
-      const machineId = circle.getAttribute('data-machine-id');
-
-      circle.addEventListener('mouseenter', (e) => {
-        const target = e.target as SVGCircleElement;
-        const rect = target.getBoundingClientRect();
-        setTooltip({
-          visible: true,
-          x: rect.left,
-          y: rect.top - 40,
-          text: target.getAttribute('data-machine-name') || '',
-          color: target.getAttribute('data-status-color') || '#3B82F6',
-        });
-      });
-
-      circle.addEventListener('mouseleave', () => {
-        setTooltip((prev) => ({...prev, visible: false}));
-      });
-
-      circle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (siteId && machineId) {
-          navigate(`/sites/${siteId}/machines/${machineId}`);
-        }
-      });
-    });
-
-    return () => {
-      circles.forEach((circle) => {
-        circle.replaceWith(circle.cloneNode(true)); // remove all listeners
+    // Add event listeners
+    const handleMouseEnter = (e: Event) => {
+      const target = e.target as SVGCircleElement;
+      const { left, top } = target.getBoundingClientRect();
+      setTooltip({
+        visible: true,
+        x: left,
+        y: top - 40,
+        text: target.getAttribute('data-machine-name') || '',
+        color: target.getAttribute('data-status-color') || '#3B82F6',
       });
     };
+
+    const handleClick = (e: Event) => {
+      e.stopPropagation();
+      const machineId = (e.target as SVGCircleElement).getAttribute('data-machine-id');
+      if (siteId && machineId) navigate(`/sites/${siteId}/machines/${machineId}`);
+    };
+
+    const circles = svgContainerRef.current.querySelectorAll('.machine-circle');
+    circles.forEach((circle) => {
+      circle.addEventListener('mouseenter', handleMouseEnter);
+      circle.addEventListener('mouseleave', () => setTooltip((prev) => ({ ...prev, visible: false })));
+      circle.addEventListener('click', handleClick);
+    });
+
+    return () => circles.forEach((circle) => {
+      circle.removeEventListener('mouseenter', handleMouseEnter);
+      circle.removeEventListener('mouseleave', () => {});
+      circle.removeEventListener('click', handleClick);
+    });
   }, [machines, floorplanSvg, siteId, navigate]);
+
+  if (!tooltip.visible) 
+    return <div className="floor-plan-container" ref={svgContainerRef} />;
 
   return (
     <div className="floor-plan-container" ref={svgContainerRef}>
-      {tooltip.visible && (
-        <div 
-          className="machine-tooltip"
-          data-color={tooltip.color === '#10B981' ? 'green' : 'red'}
-          style={{
-            left: `${tooltip.x}px`,
-            top: `${tooltip.y}px`,
-          }}
-        >
-          <div className="machine-tooltip-indicator" />
-          <span>{tooltip.text}</span>
-        </div>
-      )}
+      <div 
+        className="machine-tooltip"
+        data-color={tooltip.color === '#10B981' ? 'green' : 'red'}
+        style={{ left: `${tooltip.x}px`, top: `${tooltip.y}px` }}
+      >
+        <div className="machine-tooltip-indicator" />
+        <span>{tooltip.text}</span>
+      </div>
     </div>
   );
 }
