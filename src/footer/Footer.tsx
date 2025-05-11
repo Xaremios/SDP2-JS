@@ -4,27 +4,29 @@ import { hasRole } from '@/lib/utils';
 import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
   const location = useLocation();
   const { user } = React.useContext(UserContext);
+  const { t } = useTranslation();
 
   const menuItems = [
     {
       to: '/dashboard',
-      label: 'Dashboard',
+      label: t('dashboard'),
     },
     !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
       to: '/sites',
-      label: 'Sites',
+      label: t('sites'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
       to: '/tools',
-      label: 'Tools',
+      label: t('tools'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
       to: '/maintenances',
-      label: 'Maintenances',
+      label: t('maintenances'),
     },
   ];
 
@@ -39,7 +41,7 @@ export default function Footer() {
             className="h-[24px] w-auto self-center md:self-start mb-6"
           />
           <p className="text-sm italic text-gray-600 mb-4">
-            We help companies take the next step in their digital transformation journey.
+            {t('infoTextFooter')}
           </p>
           <p className="mt-4 text-sm text-gray-600">
             © {new Date().getFullYear()} delaware. All rights reserved.
