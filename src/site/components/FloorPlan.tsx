@@ -17,12 +17,14 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!svgContainerRef.current) return;
+    if (!svgContainerRef.current) 
+      return;
 
     // Parse and prepare SVG
     const doc = new DOMParser().parseFromString(floorplanSvg, 'image/svg+xml');
     const svgElement = doc.querySelector('svg');
-    if (!svgElement) return;
+    if (!svgElement) 
+      return;
 
     // Set SVG attributes
     svgElement.setAttribute('viewBox', '0 0 1350 1350');
@@ -31,22 +33,21 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
 
     // Add machine circles
     machines.items.forEach(({ id, x, y, name, status, productionstatus }) => {
-      if (x == null || y == null) return;
+      if (x == null || y == null) 
+        return;
 
       const color = (status === machineStatus.RUNNING && productionstatus === productionStatus.HEALTHY) 
         ? '#10B981' : '#EF4444';
 
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      Object.entries({
-        cx: x.toString(),
-        cy: y.toString(),
-        r: '20',
-        class: 'machine-circle',
-        fill: color,
-        'data-machine-name': name,
-        'data-machine-id': id.toString(),
-        'data-status-color': color,
-      }).forEach(([key, value]) => circle.setAttribute(key, value));
+      circle.setAttribute('cx', x.toString());
+      circle.setAttribute('cy', y.toString());
+      circle.setAttribute('r', '20');
+      circle.setAttribute('class', 'machine-circle');
+      circle.setAttribute('fill', color);
+      circle.setAttribute('data-machine-name', name);
+      circle.setAttribute('data-machine-id', id.toString());
+      circle.setAttribute('data-status-color', color);
 
       svgElement.appendChild(circle);
     });
@@ -71,7 +72,8 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
     const handleClick = (e: Event) => {
       e.stopPropagation();
       const machineId = (e.target as SVGCircleElement).getAttribute('data-machine-id');
-      if (siteId && machineId) navigate(`/sites/${siteId}/machines/${machineId}`);
+      if (siteId && machineId) 
+        navigate(`/sites/${siteId}/machines/${machineId}`);
     };
 
     const circles = svgContainerRef.current.querySelectorAll('.machine-circle');
