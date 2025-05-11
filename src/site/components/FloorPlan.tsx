@@ -2,7 +2,7 @@ import { Machine } from '@/types/machine';
 import { machineStatus } from '@/utils/machineStatus.ts';
 import { productionStatus } from '@/utils/productionStatus.ts';
 import { useState, useRef, useEffect } from 'react';
-import '../../App.css'; // Importeer de CSS file
+import '../../App.css';
 
 type FloorPlanProps = {
   machines: { items: Machine[] };
@@ -40,15 +40,11 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
         circle.setAttribute('cy', machine.y.toString());
         circle.setAttribute('r', '20');
         circle.setAttribute('class', 'machine-circle');
-        circle.setAttribute('data-machine-id', machine.id);
         circle.setAttribute('data-machine-name', machine.name);
         
-        let color = '#3B82F6'; // default blauw
-        if (machine.status === machineStatus.RUNNING && machine.productionstatus === productionStatus.HEALTHY) {
-          color = '#10B981'; // groen
-        } else {
-          color = '#EF4444'; // rood
-        }
+        let color = '#EF4444';
+        if (machine.status === machineStatus.RUNNING && machine.productionstatus === productionStatus.HEALTHY) 
+          color = '#10B981';
 
         circle.setAttribute('fill', color);
         circle.setAttribute('data-status-color', color);
@@ -91,10 +87,10 @@ export default function FloorPlan({ machines, floorplanSvg }: FloorPlanProps) {
       {tooltip.visible && (
         <div 
           className="machine-tooltip"
+          data-color={tooltip.color === '#10B981' ? 'green' : 'red'}
           style={{
             left: `${tooltip.x}px`,
             top: `${tooltip.y}px`,
-            '--status-color': tooltip.color,
           }}
         >
           <div className="machine-tooltip-indicator" />

@@ -56,7 +56,14 @@ main {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: var(--status-color);
+  background-color: currentColor;
+}
+
+.machine-tooltip[data-color="green"] .machine-tooltip-indicator {
+  color: #10B981;
+}
+.machine-tooltip[data-color="red"] .machine-tooltip-indicator {
+  color: #EF4444;
 }
 
 @keyframes logo-spin {
