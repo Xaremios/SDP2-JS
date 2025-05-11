@@ -30,6 +30,10 @@ import {
 } from '@/components/ui/popover';
 import { Link } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
+import SiteReportPdf from './pdf/SiteReportPdf';
+import { pdf } from '@react-pdf/renderer';
+import { getById } from '@/api';
+import type { SiteMetric } from '@/types/site';
 
 const formSchema = z.object({
   site_id: z.number({
@@ -53,8 +57,24 @@ export default function SiteReportForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log('rapport genereren ...');
-    console.log(values);
+    try {
+      const site: Site = await getById(`/sites/${values.site_id}`);
+
+      const siteMetrics: SiteMetric[] = await getById(`/sites/${values.site_id}/metrics`);
+
+      const blob = await pdf(
+        <SiteReportPdf
+          site={site}
+          siteMetrics={siteMetrics}
+        />,
+      ).toBlob();
+
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err) {
+      console.error('Failed to generate PDF:', err);
+    }
   }
 
   return (
