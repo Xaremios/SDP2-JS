@@ -264,7 +264,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
             {/* Floor Plan Tab Content */}
             <TabsContent value="floorplan">
               <AsyncData loading={isLoadingMachinesFloorPlan} error={errorMachinesFloorPlan}>
-                <FloorPlan floorplanSvg={FloorPlanSvg} machines={machinesFloorPlan}></FloorPlan>
+                <div className='w-[100%] lg:w-[75%] xl:w-[55%] 2xl:w-[45%]'>
+                  <FloorPlan floorplanSvg={FloorPlanSvg} machines={machinesFloorPlan}></FloorPlan>
+                </div>
               </AsyncData>
             </TabsContent>
           </Tabs>
