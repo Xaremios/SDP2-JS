@@ -10,7 +10,7 @@ RUN corepack enable
 RUN yarn set version berry
 RUN yarn install
 COPY . ./
-ENV VITE_API_URL="https://sdp2-backend.kittycloud.eu"
+ENV VITE_API_URL="https://sdp2-backend.kittycloud.eu/api"
 RUN yarn build
 
 FROM nginx:alpine
