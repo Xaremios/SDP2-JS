@@ -104,5 +104,6 @@
     "invalidEmailAddress": "Invalid email address",
     "invalidPassword": "Password cannot be empty",
     "yourSessionHasExpired": "Your session has expired",
-    "pleaseLogInAgain": "Please log in again"
+    "pleaseLogInAgain": "Please log in again",
+    "infoTextFooter": "Taking traditional manufacturing to the next level with smart digital tools."
 }

@@ -16,6 +16,8 @@ export interface Machine extends Entity {
   active: boolean;
   image: string | null;
   image_name: string | null;
+  x: number | null;
+  y: number | null;
 }
 
 export interface MachineMetricWithDate {

@@ -2,8 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 const languages = [
-  { code: 'en', label: 'English' },
-  { code: 'nl', label: 'Nederlands' },
+  { code: 'en', label: 'Eng' },
+  { code: 'nl', label: 'Nl' },
 ];
 
 export function LanguageSwitcher() {

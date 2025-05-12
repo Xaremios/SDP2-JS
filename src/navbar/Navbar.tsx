@@ -55,10 +55,13 @@ export default function Navbar() {
         />
         <div className='flex-grow'></div>
 
-        <Button className='md:hidden bg-transparent shadow-none border-1 hover:bg-gray-100 transition-colors duration-200' onClick={toggleMenu}>
-          {menuOpen ? (<X className='w-6 h-6 text-black' />) : 
-            (<Menu className='w-6 h-6 text-black' />)}
-        </Button>
+        <div className='flex gap-3 md:hidden'>
+          <LanguageSwitcher />
+          <Button className='bg-transparent shadow-none border-1 hover:bg-gray-100 transition-colors duration-200' onClick={toggleMenu}>
+            {menuOpen ? (<X className='w-6 h-6 text-black' />) : 
+              (<Menu className='w-6 h-6 text-black' />)}
+          </Button>
+        </div>
 
         <ul className='hidden md:flex space-x-6 font-medium items-center'>
           {menuItems.map((menuItem) => 
