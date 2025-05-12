@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Laag_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1345.3 1345.3">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke-width: .5px;
+      }
+
+      .st0, .st1 {
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st1, .st2 {
+        fill: none;
+        stroke: #000;
+      }
+
+      .st1 {
+        stroke-width: 12px;
+      }
+
+      .st3 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+
+      .st2 {
+        stroke-miterlimit: 2.6;
+        stroke-width: 4.9px;
+      }
+    </style>
+  </defs>
+  <path class="st1" d="M405.6,7.4v398.2M270.6,405.5H6"/>
+  <g>
+    <path class="st3" d="M672.3,1071v-124.8c-73.6,0-133.3,55.9-133.3,124.8h133.3"/>
+    <path class="st3" d="M672.3,1071v-7h-133.3v7h133.3"/>
+    <path class="st2" d="M672.3,1068.5v-121.3c-73.6,0-133.3,54.3-133.3,121.3h133.3Z"/>
+    <path class="st2" d="M672.3,1068.5v-6.8h-133.3v6.8h133.3Z"/>
+  </g>
+  <path class="st3" d="M1342.2,546.7v-7.7h-137.8v7.7h137.8"/>
+  <path class="st2" d="M1344.9,541.9v128.1c-76.1,0-137.8-57.4-137.8-128.1h137.8Z"/>
+  <path class="st0" d="M1344.9,549.5v-7.6h-137.4v7.6h137.4Z"/>
+  <path d="M678.7,1071.1v274.2H0V0h803.6v12H12v1321.3h654.7v-262.2h12,0ZM932.3,0h413v538.6h-12V12h-401V0ZM1345.3,672.1v271.7h-672.7v-12h660.7v-259.7h12"/>
+  <line class="st1" x1="733.5" y1="937.6" x2="271.9" y2="937.6"/>
+  <g>
+    <path class="st3" d="M268.6,411.5v-124.8c73.6,0,133.3,55.9,133.3,124.8h-133.3"/>
+    <path class="st3" d="M268.6,411.5v-7h133.3v7h-133.3"/>
+    <path class="st2" d="M268.6,409v-121.3c73.6,0,133.3,54.3,133.3,121.3h-133.3Z"/>
+    <path class="st2" d="M268.6,409v-6.8h133.3v6.8h-133.3Z"/>
+  </g>
+  <g>
+    <path class="st3" d="M800,.5v124.8c73.6,0,133.3-55.9,133.3-124.8h-133.3"/>
+    <path class="st3" d="M800,.5v7h133.3V.5h-133.3"/>
+    <path class="st2" d="M800,3.1v121.3c73.6,0,133.3-54.3,133.3-121.3h-133.3Z"/>
+    <path class="st2" d="M800,3.1v6.8h133.3V3.1h-133.3Z"/>
+  </g>
+</svg>
