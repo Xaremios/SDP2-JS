@@ -7,6 +7,7 @@ import {
   Image,
 } from '@react-pdf/renderer';
 import type { Machine, MachineMetricWithDate } from '@/types/machine';
+import {useTranslation} from "react-i18next";
 
 const styles = StyleSheet.create({
   page: { padding: 20, fontSize: 11, lineHeight: 1.4 },
@@ -66,6 +67,8 @@ export default function MaintenanceReportPdf({
   machineMetrics = [],
   report,
 }: MaintenanceReportPdfProps) {
+  const { t } = useTranslation();
+
   let imageUrl: string | undefined;
   if (machine.image) {
     const byteArray = new Uint8Array(Object.values(machine.image as unknown as Uint8Array));
@@ -130,7 +133,7 @@ export default function MaintenanceReportPdf({
             report.actionsPerformed.map((action) => (
               <View key={action} style={{ flexDirection: 'row', marginBottom: 2 }}>
                 <Text style={{ width: 10 }}>•</Text>
-                <Text style={{ flex: 1 }}>{action}</Text>
+                <Text style={{ flex: 1 }}>{t(action, {lng: 'en'})}</Text>
               </View>
             ))
           ) : (

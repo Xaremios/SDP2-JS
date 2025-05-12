@@ -40,13 +40,13 @@ import { pdf } from '@react-pdf/renderer';
 import MaintenanceReportPdf from './pdf/MaintenanceReportPdf';
 
 const actionsList = [
-  'Reinigen van machine',
-  'Vervangen onderdeel',
-  'Veiligheidscontrole',
-  'Software-update',
-  'Herkalibratie',
-  'Reset',
-  'Andere',
+  'actions.cleanMachine',
+  'actions.replacePart',
+  'actions.safetyCheck',
+  'actions.softwareUpdate',
+  'actions.recalibration',
+  'actions.reset',
+  'actions.other',
 ] as const;
 
 function useFormSchema() {
@@ -137,7 +137,7 @@ export default function MaintenanceReportForm() {
       console.error('Failed to generate PDF:', err);
     }
 
-  };
+  }
 
   return (
     <Form {...form}>
@@ -381,7 +381,7 @@ export default function MaintenanceReportForm() {
                           field.onChange(next);
                         }}
                       />
-                      <span>{action}</span>
+                      <span>{t(action)}</span>
                     </label>
                   ))}
                 </div>
