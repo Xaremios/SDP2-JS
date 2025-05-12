@@ -105,7 +105,7 @@ export function SignInForm() {
           loading={loading}
           data-cy='submit_btn'
         >
-            {t('logIn')}
+          {t('logIn')}
         </Button>
       </form>
     </Form>
