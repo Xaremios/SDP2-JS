@@ -60,6 +60,7 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
     const handleMouseEnter = (e: Event) => {
       const target = e.target as SVGCircleElement;
       const { left, top } = target.getBoundingClientRect();
+      
       setTooltip({
         visible: true,
         x: left,
