@@ -20,6 +20,8 @@ import { DataTableFilters as MaintenanceDataTableFilters } from '../components/M
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
 import { useTranslation } from 'react-i18next';
 import useSWRMutation from 'swr/mutation';
+import FloorPlanSvg from '@/assets/maps/plattegrond_site1.svg?raw';
+import FloorPlan from '../components/FloorPlan';
 
 export default function SiteDetails() {
   const { t } = useTranslation();
@@ -62,6 +64,12 @@ export default function SiteDetails() {
     isLoading: isLoadingAllRunning,
     error: errorAllRunning,
   } = useSWR(numericId ? `sites/${id}/machine/allRunning` : null, getById);
+
+  const {
+    data: machinesFloorPlan,
+    isLoading: isLoadingMachinesFloorPlan,
+    error: errorMachinesFloorPlan,
+  } = useSWR(numericId ? `machines/sites/${id}/coordinates` : null, getById);
 
   const {
     data: machineData,
@@ -147,7 +155,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
     >
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
-        <div className="lg:w-[40%] lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
+        <div className="lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
           <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300
               flex items-center justify-center text-gray-500">
             <img
@@ -207,6 +215,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
             <TabsList className="flex space-x-4 mb-4">
               <TabsTrigger value="machines">Machines</TabsTrigger>
               <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
+              <TabsTrigger value="floorplan">Floor plan</TabsTrigger>
             </TabsList>
 
             {/* Machines Tab Content */}
@@ -252,6 +261,15 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
                   pagination={maintenancePagination}
                   onPaginationChange={setMaintenancePagination}
                 />
+              </AsyncData>
+            </TabsContent>
+
+            {/* Floor Plan Tab Content */}
+            <TabsContent value="floorplan">
+              <AsyncData loading={isLoadingMachinesFloorPlan} error={errorMachinesFloorPlan}>
+                <div className='w-[100%] lg:w-[75%] xl:w-[55%] 2xl:w-[45%]'>
+                  <FloorPlan floorplanSvg={FloorPlanSvg} machines={machinesFloorPlan} siteId={id}></FloorPlan>
+                </div>
               </AsyncData>
             </TabsContent>
           </Tabs>
