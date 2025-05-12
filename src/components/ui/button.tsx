@@ -1,8 +1,8 @@
-import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import {ComponentProps, useMemo} from "react";
 
 const buttonVariants = cva(
     "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
@@ -40,23 +40,18 @@ function Button({
                   variant,
                   size,
                   asChild = false,
-                  disableAfterClick = false,
+                  loading = false,
                   onClick,
                   ...props
-                }: React.ComponentProps<"button"> &
+                }: ComponentProps<"button"> &
     VariantProps<typeof buttonVariants> & {
   asChild?: boolean,
-  disableAfterClick?: boolean
+  loading?: boolean
 }) {
   const Comp = asChild ? Slot : "button";
 
-  const [isClicked, setIsClicked] = React.useState(false);
-
-  const debouncedOnClick = React.useMemo(() => {
-    return onClick ? debounce((e: React.MouseEvent<HTMLButtonElement>) => {
-      setIsClicked(true);
-      onClick(e);
-    }, 200) : undefined
+  const debouncedOnClick = useMemo(() => {
+    return onClick ? debounce(onClick, 200) : undefined
   }, [onClick])
 
   return (
@@ -64,7 +59,7 @@ function Button({
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       onClick={debouncedOnClick}
-      disabled={disableAfterClick && isClicked}
+      disabled={loading}
       {...props}
     />
   )
