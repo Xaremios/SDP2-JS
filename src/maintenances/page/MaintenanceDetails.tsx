@@ -8,6 +8,7 @@ import { useContext } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
 import { hasRole } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import MaintenanceDetailsBg from '@/assets/images/maintenanceDetailsBG.png';
 
 export default function MaintenanceDetails() {
   const { t } = useTranslation();
@@ -157,7 +158,7 @@ export default function MaintenanceDetails() {
           </div>
           <div className="flex-1 flex justify-end items-center">
             <img
-              src="../../../src/assets/images/maintenanceDetailsBG.png"
+              src={MaintenanceDetailsBg}
               alt="Onderhoud afbeelding"
               className="max-w-full max-h-[80vh] hidden lg:block"
             />

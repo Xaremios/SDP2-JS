@@ -5,6 +5,7 @@ import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
 import { useTranslation } from 'react-i18next';
+import DelawareLogo from '@/assets/images/delaware-logo.png'
 
 export default function Footer() {
   const location = useLocation();
@@ -36,7 +37,7 @@ export default function Footer() {
         {/* Info */}
         <div className='flex flex-col justify-center md:justify-start'>
           <img 
-            src="../src/assets/images/delaware-logo.png" 
+            src={DelawareLogo}
             alt="delaware-logo"
             className="h-[24px] w-auto self-center md:self-start mb-6"
           />
