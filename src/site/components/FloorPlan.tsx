@@ -69,6 +69,10 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
       });
     };
 
+    const handleMouseLeave = () => {
+      setTooltip((prev) => ({...prev, visible: false}));
+    };
+
     const handleClick = (e: Event) => {
       e.stopPropagation();
       const machineId = (e.target as SVGCircleElement).getAttribute('data-machine-id');
@@ -79,13 +83,13 @@ export default function FloorPlan({ machines, floorplanSvg, siteId }: FloorPlanP
     const circles = svgContainerRef.current.querySelectorAll('.machine-circle');
     circles.forEach((circle) => {
       circle.addEventListener('mouseenter', handleMouseEnter);
-      circle.addEventListener('mouseleave', () => setTooltip((prev) => ({ ...prev, visible: false })));
+      circle.addEventListener('mouseleave', handleMouseLeave);
       circle.addEventListener('click', handleClick);
     });
 
     return () => circles.forEach((circle) => {
       circle.removeEventListener('mouseenter', handleMouseEnter);
-      circle.removeEventListener('mouseleave', () => {});
+      circle.removeEventListener('mouseleave', handleMouseLeave);
       circle.removeEventListener('click', handleClick);
     });
   }, [machines, floorplanSvg, siteId, navigate]);
