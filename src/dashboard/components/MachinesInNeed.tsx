@@ -10,7 +10,7 @@ export function MachinesInNeed({ count, onShowMachines }: Props) {
 
   return (
     <div className="bg-white rounded-2xl shadow p-6 flex flex-col items-start">
-      <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl w-14 h-14 flex items-center justify-center mb-3">
+      <div className="bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl w-14 h-14 flex items-center justify-center mx-auto mb-3">
         <span className="text-white text-3xl font-bold">{count}</span>
       </div>
       <div className="mb-1">
