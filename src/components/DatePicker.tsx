@@ -20,9 +20,9 @@ interface Props {
 }
 
 export function DatePicker({date, setDate}: Props) {
-    const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
-    const locale = i18n.language === 'nl' ? nl : enUS;
+  const locale = i18n.language === 'nl' ? nl : enUS;
 
   return (
     <Popover>
