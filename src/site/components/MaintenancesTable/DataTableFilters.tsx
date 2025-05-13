@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input';
 import { maintenanceStatus } from '@/utils/maintenanceStatus';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTranslation } from 'react-i18next';
+import { useEnumLabel } from '@/utils/useEnumLabel';
 
 type DataTableFiltersProps = {
   filterLatest: boolean
@@ -27,6 +28,8 @@ export function DataTableFilters({
   const toggleLatestFilter = (checked: boolean) => {
     onFilterLatestChange(checked);
   };
+
+  const getMaintenanceStatusLabel = useEnumLabel<typeof maintenanceStatus>('maintenanceStatus');
 
   return (
     <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
@@ -62,7 +65,7 @@ export function DataTableFilters({
               <option value="">{t('allStatuses')}</option>
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {getMaintenanceStatusLabel(status)}
                 </option>
               ))}
             </select>

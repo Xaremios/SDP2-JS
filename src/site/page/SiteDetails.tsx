@@ -214,9 +214,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
         <div className="p-10 lg:w-2/3 xl:w-3/4 bg-gray-50 lg:pb-10 pb-30">
           <Tabs defaultValue="machines">
             <TabsList className="flex space-x-4 mb-4">
-              <TabsTrigger value="machines">Machines</TabsTrigger>
-              <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
-              <TabsTrigger value="floorplan">Floor plan</TabsTrigger>
+              <TabsTrigger value="machines">{t('machines')}</TabsTrigger>
+              <TabsTrigger value="maintenances" data-cy="maintenance_tab">{t('maintenances')}</TabsTrigger>
+              <TabsTrigger value="floorplan">{t('floorplan')}</TabsTrigger>
             </TabsList>
 
             {/* Machines Tab Content */}

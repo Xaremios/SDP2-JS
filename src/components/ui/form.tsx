@@ -13,6 +13,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
+import { useTranslation } from "react-i18next"
 
 const Form = FormProvider
 
@@ -133,24 +134,34 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
-  const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
+  const { error, formMessageId } = useFormField();
+  const { t } = useTranslation();
 
-  if (!body) {
-    return null
+  let message = error?.message;
+
+  if (
+    typeof message === 'string' &&
+    message.toLowerCase().includes('expected number') &&
+    message.toLowerCase().includes('nan')
+  ) {
+    message = 'errors.invalidNumber';
   }
+
+  const translated = message ? t(message, message) : props.children;
+
+  if (!translated) return null;
 
   return (
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn("text-destructive text-sm", className)}
+      className={cn('text-destructive text-sm text-left', className)}
       {...props}
     >
-      {body}
+      {translated}
     </p>
-  )
+  );
 }
 
 export {

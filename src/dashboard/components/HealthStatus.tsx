@@ -15,7 +15,7 @@ export function HealthStatus({
 
   const { t } = useTranslation();
 
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-between gap-10 flex-2">
+  return <div className="bg-white rounded-2xl shadow p-6 text-left flex items-center justify-between gap-10 flex-2">
     <div className="flex flex-col justify-between h-full">
       <div>
         <h3 className="text-lg font-bold text-gray-900">{t('health')}</h3>
@@ -33,7 +33,7 @@ export function HealthStatus({
         <Smile className="text-white" size={iconSize}/>
       </div>
       <span className="text-3xl font-bold text-white">{`${parseFloat((healthPercent * 100).toFixed(0))}%`}</span>
-      <span className="text-xs text-blue-200 mt-1">{t('basedOnDowntime')}</span>
+      <span className="text-xs text-blue-200 mt-1 text-center">{t('basedOnDowntime')}</span>
     </div>
   </div>;
 }
