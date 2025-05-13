@@ -1,10 +1,15 @@
 import { AxiosError, isAxiosError } from 'axios';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface ErrorProps {
   error: Error | AxiosError
 }
 
 export default function Error({ error }: ErrorProps) {
+  const { t } = useTranslation();
+
   if (isAxiosError(error)) {
     return (
       <div className="absolute inset-0 bg-black/75 flex justify-center items-center z-50" data-cy="axios_error_message">
@@ -19,6 +24,11 @@ export default function Error({ error }: ErrorProps) {
               </>
             )}
           </p>
+          <Link to='/'>
+            <Button className="cursor-pointer bg-red-700 text-white hover:bg-red-800 mt-10">
+              {t('goHome')}
+            </Button>
+          </Link>
         </div>
       </div>
     );
