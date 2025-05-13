@@ -11,7 +11,7 @@
   "thisSiteHas": "Deze locatie heeft",
   "machine": "Machine",
   "machines": "Machines",
-  "site": "Locatie",
+  "site": "Site",
   "downtimeHours": "Uitvaltijd (uren)",
   "amountOfHours": "Aantal uren",
   "hours": "u",
@@ -23,30 +23,30 @@
   "healthiestMachine": "Gezondste machine",
   "of": "Van",
   "health": "Gezondheid",
-  "ofScrapOnTheSiteToday": "Afkeur op de locatie vandaag",
+  "ofScrapOnTheSiteToday": "afgekeurd op de site vandaag",
   "personalizeDashboard": "Dashboard personaliseren",
   "welcome": "Welkom",
   "dashboard": "Dashboard",
   "niceToSeeYouAgain": "Fijn je weer te zien",
   "viewLastMaintenance": "Bekijk laatste onderhoud",
-  "daysAgo": "Dagen geleden",
+  "daysAgo": "dagen geleden",
   "theLastTimeThisMachineHadMaintenanceWas": "De laatste keer dat deze machine onderhoud had was",
   "maintenanceNeeded": "Onderhoud nodig",
   "productInfo": "Productinformatie",
   "stop": "Stop",
   "start": "Start",
   "code": "Code",
-  "technician": "Technicus",
+  "technician": "Technieker",
   "goBack": "Ga terug",
   "requestMaintenance": "Onderhoud aanvragen",
-  "maintenances": "Onderhoudingen",
-  "tools": "Gereedschappen",
-  "sites": "Locaties",
+  "maintenances": "Onderhouden",
+  "tools": "Rapporten",
+  "sites": "Sites",
   "needsMaintenance": "Heeft onderhoud nodig",
   "failing": "Falend",
   "healthy": "Gezond",
   "allStatuses": "Alle statussen",
-  "productionStatus": "Productiestatus",
+  "productionStatusLabel": "Productiestatus",
   "status": "Status",
   "active": "Actief",
   "start/stop": "Start/stop",
@@ -64,7 +64,7 @@
   "cancel": "Annuleren",
   "submit": "Verzenden",
   "perMachine": "Per machine",
-  "overviewMaintenances": "Overzicht onderhoudingen",
+  "overviewMaintenances": "Overzicht onderhouden",
   "planned": "Gepland",
   "reporter": "Melder",
   "date": "Datum",
@@ -72,7 +72,7 @@
   "completed": "Voltooid",
   "headsUp": "Let op",
   "noResults": "Geen resultaten",
-  "overviewSites": "Overzicht locaties",
+  "overviewSites": "Overzicht sites",
   "address": "Adres",
   "remarks": "Opmerkingen",
   "reason": "Reden",
@@ -108,5 +108,57 @@
   "infoTextfooter": "Samen brengen we traditionele productie naar het digitale tijdperk.",
   "askLogout": "Weet je zeker dat je wilt uitloggen?",
   "logoutAction": "Je wordt uitgelogd en doorgestuurd.",
-  "logout": "Uitloggen"
+  "logout": "Uitloggen",
+  "infoTextFooter": "Samen brengen we traditionele productie naar het digitale tijdperk.",
+  "floorplan": "Grondplan",
+  "rights": "Alle rechten voorbehouden.",
+
+  "machineStatus": {
+    "RUNNING": "Draait",
+    "STOPPED_AUTO": "Automatisch gestopt",
+    "STOPPED_MANUAL": "Manueel gestopt",
+    "STARTABLE": "Startklaar",
+    "IN_MAINTENANCE": "In onderhoud"
+  },
+
+  "maintenanceStatus": {
+    "COMPLETED": "Uitgevoerd",
+    "IN_PROGRESS": "In uitvoering",
+    "SCHEDULED": "Gepland"
+  },
+
+  "productionStatus": {
+    "HEALTHY": "Gezond",
+    "NEEDS_MAINTENANCE": "Heeft onderhoud nodig",
+    "FAILING": "In storing"
+  },
+
+  "role": {
+    "administrator": "Beheerder",
+    "manager": "Manager",
+    "responsible": "Verantwoordelijke",
+    "technician": "Technieker"
+  },
+
+  "responsibleSelect": "Selecteer verantwoordelijke",
+
+  "errors": {
+    "required": "Verplicht veld",
+    "responsibleRequired": "Gelieve een verantwoordelijke te selecteren",
+    "usernameMinLength": "Gebruikersnaam moet minstens {{min}} karakters bevatten.",
+    "invalidNumber": "Ongeldig getal"
+  },
+
+  "uptime": "Uptime",
+  "lastMaintenance": "Laatste onderhoud",
+  "generateReport": "Rapport genereren",
+  "formAsk": "Vul onderstaande gegevens in",
+  "editSite": "Site bijwerken",
+  "addSite": "Site toevoegen",
+  "selectSite": "Selecteer een site",
+  "searchSite": "Zoek een site...",
+  "noSite": "Geen site gevonden.",
+  "selectMachine": "Selecteer een machine",
+  "searchMachine": "Zoek een machine...",
+  "noMachine": "Geen machine gevonden."
 }
