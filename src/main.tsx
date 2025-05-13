@@ -49,7 +49,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/sites',
-        element: <PrivateRoute />,
+        element: <PrivateRoute requiredRole={['administrator','manager','responsible']}/>,
         children: [
           {
             index: true,
@@ -57,7 +57,13 @@ const router = createBrowserRouter([
           },
           {
             path: 'new',
-            element: <AddOrEditSite />,
+            element: <PrivateRoute requiredRole={['administrator', 'manager']} />,
+            children: [
+              {
+                index: true,
+                element: <AddOrEditSite />,
+              },
+            ],
           },
           {
             path: ':id',
@@ -69,7 +75,13 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <AddOrEditSite />,
+                element: <PrivateRoute requiredRole={['administrator', 'manager']} />,
+                children: [
+                  {
+                    index: true,
+                    element: <AddOrEditSite />,
+                  },
+                ],
               },
               {
                 path: 'machines',
@@ -93,27 +105,27 @@ const router = createBrowserRouter([
       },
       {
         path: '/maintenances',
-        element: <PrivateRoute />,
+        element: <PrivateRoute requiredRole={['administrator', 'technician']}/>,
         children: [
           {
             index: true,
             element: <MaintenancesOverview />,
           },
+        ],
+      },
+      {
+        path: '/maintenances/:id',
+        element: <PrivateRoute />,
+        children: [
           {
-            path: ':id',
-            element: <PrivateRoute />,
-            children: [
-              {
-                index: true,
-                element: <MaintenanceDetails />,
-              },
-            ],
+            index: true,
+            element: <MaintenanceDetails />,
           },
         ],
       },
       {
         path: '/reports',
-        element: <PrivateRoute />,
+        element: <PrivateRoute requiredRole={['administrator', 'manager']}/>,
         children: [
           {
             index: true,
