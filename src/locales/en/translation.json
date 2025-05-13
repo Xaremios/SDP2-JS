@@ -105,5 +105,8 @@
     "invalidPassword": "Password cannot be empty",
     "yourSessionHasExpired": "Your session has expired",
     "pleaseLogInAgain": "Please log in again",
-    "infoTextFooter": "Taking traditional manufacturing to the next level with smart digital tools."
+    "infoTextFooter": "Taking traditional manufacturing to the next level with smart digital tools.",
+    "askLogout": "Are you sure you want to log out?",
+    "logoutAction": "You will be logged out and redirected.",
+    "logout": "Log out"
 }
