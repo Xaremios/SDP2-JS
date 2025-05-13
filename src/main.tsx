@@ -17,9 +17,10 @@ import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 import Logout from './navbar/Logout.tsx';
 import i18n from './i18n.ts';
 import { I18nextProvider } from 'react-i18next';
-import NotAuthorized from './errorPages/NotAuthorized.tsx';
-import NotFound from './errorPages/NotFound.tsx';
+import NotAuthorized from '@/errorPages/NotAuthorized.tsx';
+import NotFound from '@/errorPages/NotFound.tsx';
 import { Navigate } from 'react-router-dom';
+import { role } from '@/utils/role';
 
 const router = createBrowserRouter([
   {
@@ -49,7 +50,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/sites',
-        element: <PrivateRoute requiredRole={['administrator','manager','responsible']}/>,
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR,role.MANAGER,role.RESPONSIBLE]}/>,
         children: [
           {
             index: true,
@@ -57,7 +58,7 @@ const router = createBrowserRouter([
           },
           {
             path: 'new',
-            element: <PrivateRoute requiredRole={['administrator', 'manager']} />,
+            element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]} />,
             children: [
               {
                 index: true,
@@ -75,7 +76,7 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <PrivateRoute requiredRole={['administrator', 'manager']} />,
+                element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]} />,
                 children: [
                   {
                     index: true,
@@ -105,7 +106,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/maintenances',
-        element: <PrivateRoute requiredRole={['administrator', 'technician']}/>,
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.TECHNICIAN]}/>,
         children: [
           {
             index: true,
@@ -125,7 +126,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/reports',
-        element: <PrivateRoute requiredRole={['administrator', 'manager']}/>,
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]}/>,
         children: [
           {
             index: true,

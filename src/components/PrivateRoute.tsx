@@ -25,7 +25,7 @@ export default function PrivateRoute({ requiredRole } : PrivateRouteProps) {
   }
 
   if (isAuthed) {
-    if (!requiredRole || requiredRole.includes(user?.role || ''))
+    if (!requiredRole || requiredRole.includes(user?.role.toLowerCase() || ''))
       return <Outlet />; // Renders the component defined in the child route
     else return <Navigate replace to = {'/not-authorized'} />;
   }
