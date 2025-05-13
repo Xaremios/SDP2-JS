@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/popover';
 import { Link } from 'react-router-dom';
 import AsyncData from '@/components/AsyncData';
+import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
   site_id: z.number({
@@ -78,6 +79,8 @@ export default function MachineStatusReportForm() {
     },
   });
 
+  const { t } = useTranslation();
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log('rapport genereren ...');
     console.log(values);
@@ -89,7 +92,7 @@ export default function MachineStatusReportForm() {
         <Form {...form}>
           <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
             <div className="mb-6">
-              <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+              <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
             </div>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">

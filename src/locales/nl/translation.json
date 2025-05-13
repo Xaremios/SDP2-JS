@@ -146,5 +146,9 @@
   },
 
   "uptime": "Uptime",
-  "lastMaintenance": "Laatste onderhoud"
+  "lastMaintenance": "Laatste onderhoud",
+  "generateReport": "Rapport genereren",
+  "formAsk": "Vul onderstaande gegevens in",
+  "editSite": "Site bijwerken",
+  "addSite": "Site toevoegen"
 }

@@ -130,7 +130,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
     <Form {...form}>
       <div className="bg-white p-6 rounded-lg shadow-md lg:w-[70%]">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+          <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="flex flex-wrap w-full gap-4">
