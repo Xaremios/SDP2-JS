@@ -39,7 +39,7 @@ export function DateRangePicker({dateRange, setDateRange}: Props) {
           {dateRange?.from ? (
             dateRange.to ? (
               <>
-                {format(dateRange.from, 'LLL dd, y', { locale })} - {format(dateRange.to, 'LLL dd, y')}
+                {format(dateRange.from, 'LLL dd, y', { locale })} - {format(dateRange.to, 'LLL dd, y', { locale })}
               </>
             ) : (
               format(dateRange.from, 'LLL dd, y', { locale })
