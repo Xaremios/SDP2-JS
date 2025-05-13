@@ -163,7 +163,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                             ? responsibles.find(
                               (responsible) => responsible.id === field.value,
                             )?.firstname
-                            : 'Select responsible'}
+                            : t('responsibleSelect')}
                           <ChevronsUpDown className="opacity-50" />
                         </Button>
                       </FormControl>

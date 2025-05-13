@@ -134,5 +134,7 @@
         "manager": "Manager",
         "responsible": "Responsible",
         "technician": "Technician"
-    }
+    },
+
+    "responsibleSelect": "Select responsible"
 }

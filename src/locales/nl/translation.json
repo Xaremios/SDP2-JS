@@ -134,5 +134,7 @@
     "manager": "Manager",
     "responsible": "Verantwoordelijke",
     "technician": "Technieker"
-  }
+  },
+
+  "responsibleSelect": "Selecteer verantwoordelijke"
 }
