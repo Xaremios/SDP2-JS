@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import useSWRMutation from 'swr/mutation';
 import { Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import MachinePlaceholder from '@/assets/images/machine-placeholder.jpg';
 
 export default function MachineDetails() {
   const { t } = useTranslation();
@@ -238,7 +239,7 @@ export default function MachineDetails() {
               />
             ) : (
               <img
-                src="../../../src/assets/images/machine-placeholder.jpg"
+                src={MachinePlaceholder}
                 alt="Description of image"
                 className="w-full h-full object-cover"
                 data-cy="machine_img_placeholder"
