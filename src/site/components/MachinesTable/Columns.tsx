@@ -7,12 +7,16 @@ import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
 import { TriggerWithArgs } from 'swr/mutation';
 import { KeyedMutator } from 'swr';
+import { useEnumLabel } from '@/utils/useEnumLabel';
 
 export function useMachineColumns(
   saveMachine: TriggerWithArgs<void, unknown, 'machines', {id?: number, status: machineStatus}>,
   mutateMachines: KeyedMutator<{ items: Machine[]; totalCount: number }>,
 ) {
   const { t } = useTranslation();
+
+  const getMachineStatusLabel = useEnumLabel<typeof machineStatus>('machineStatus');
+  const getProductionStatusLabel = useEnumLabel<typeof productionStatus>('productionStatus');
 
   return useMemo<ColumnDef<Machine>[]>(() => [
     {
@@ -33,20 +37,20 @@ export function useMachineColumns(
           [machineStatus.IN_MAINTENANCE]: 'text-blue-400',
         };
 
-        const statusLabels: Record<machineStatus, string> = {
-          [machineStatus.RUNNING]: 'Draait',
-          [machineStatus.STOPPED_AUTO]: 'Automatisch Gestopt',
-          [machineStatus.STOPPED_MANUAL]: 'Manueel Gestopt',
-          [machineStatus.STARTABLE]: 'Startklaar',
-          [machineStatus.IN_MAINTENANCE]: 'In Onderhoud',
-        };
+        // const statusLabels: Record<machineStatus, string> = {
+        //   [machineStatus.RUNNING]: 'Draait',
+        //   [machineStatus.STOPPED_AUTO]: 'Automatisch Gestopt',
+        //   [machineStatus.STOPPED_MANUAL]: 'Manueel Gestopt',
+        //   [machineStatus.STARTABLE]: 'Startklaar',
+        //   [machineStatus.IN_MAINTENANCE]: 'In Onderhoud',
+        // };
 
         return (
           <span
             className={`px-2 py-1 rounded font-semibold
             ${statusColors[status] || 'text-gray-400'}`}
           >
-            {statusLabels[status] || status}
+            {getMachineStatusLabel(status) || status}
           </span>
         );
       },
@@ -65,15 +69,15 @@ export function useMachineColumns(
       cell: ({ getValue }) => {
         const status = getValue() as productionStatus;
 
-        const statusLabels: Record<productionStatus, string> = {
-          [productionStatus.HEALTHY]: t('healthy'),
-          [productionStatus.FAILING]: t('failing'),
-          [productionStatus.NEEDS_MAINTENANCE]: t('needsMaintenance'),
-        };
+        // const statusLabels: Record<productionStatus, string> = {
+        //   [productionStatus.HEALTHY]: t('healthy'),
+        //   [productionStatus.FAILING]: t('failing'),
+        //   [productionStatus.NEEDS_MAINTENANCE]: t('needsMaintenance'),
+        // };
 
         return (
           <span className="bg-gray-50 text-gray-400 font-medium px-5 py-1 rounded-full">
-            {statusLabels[status] || status}
+            {getProductionStatusLabel(status) || status}
           </span>
         );
       },
