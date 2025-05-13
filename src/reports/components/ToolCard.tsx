@@ -52,7 +52,7 @@ export default function ToolCard({
           variant="ghost"
           className="text-white border-1 border-white hover:bg-white hover:text-black ml-auto"
         >
-          <Link to={`/tools/generate/${type}`}>{t('generate')}</Link>
+          <Link to={`/reports/generate/${type}`}>{t('generate')}</Link>
         </Button>
       </div>
     </div>
