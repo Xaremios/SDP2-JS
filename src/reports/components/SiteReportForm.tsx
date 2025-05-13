@@ -74,7 +74,7 @@ export default function SiteReportForm() {
                 name="site_id"
                 render={({ field }) => (
                   <FormItem className="w-full">
-                    <FormLabel>Select a site</FormLabel>
+                    <FormLabel>{t('selectSite')}</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -88,16 +88,16 @@ export default function SiteReportForm() {
                           >
                             {field.value
                               ? sites.find((site) => site.id === field.value)?.name
-                              : 'Select site'}
+                              : t('selectSite')}
                             <ChevronsUpDown className="opacity-50" />
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
                       <PopoverContent className="w-full p-0">
                         <Command>
-                          <CommandInput placeholder="Search site..." />
+                          <CommandInput placeholder={t('searchSite')} />
                           <CommandList>
-                            <CommandEmpty>No site found.</CommandEmpty>
+                            <CommandEmpty>{t('noSite')}</CommandEmpty>
                             <CommandGroup>
                               {sites?.map((site) => (
                                 <CommandItem
@@ -126,13 +126,13 @@ export default function SiteReportForm() {
             </div>
             <div className="flex justify-end mt-10">
               <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
-                <Link to={'/tools'}>Cancel</Link>
+                <Link to={'/tools'}>{t('cancel')}</Link>
               </Button>
               <Button
                 type="submit"
                 className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
               >
-                Submit
+                {t('submit')}
               </Button>
             </div>
           </form>
