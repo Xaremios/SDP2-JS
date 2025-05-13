@@ -11,7 +11,8 @@ import {ProductionTracking} from '@/dashboard/components/ProductionTracking.tsx'
 import {HealthStatus} from '@/dashboard/components/HealthStatus.tsx';
 import {AmountOfMachines} from '@/dashboard/components/AmountOfMachines.tsx';
 import {DowntimeTracking} from '@/dashboard/components/DowntimeTracking.tsx';
-import { useTranslation } from 'react-i18next';
+import {useTranslation} from 'react-i18next';
+import {DateRange} from 'react-day-picker';
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -47,30 +48,83 @@ export function Dashboard() {
     getById,
   ).data?.map((unixTimestamp) => new Date(unixTimestamp)) ?? [];
 
-  const [date, setDate] = useState<Date>();
+  const [dateRange, setDateRange] = useState<DateRange>();
   useEffect(() => {
-    if (siteMetricDates && !date) {
-      setDate(siteMetricDates[0]);
+    if (siteMetricDates.length > 0 && !dateRange) {
+      // Set initial date range to latest date available
+      setDateRange({ from: siteMetricDates[0], to: siteMetricDates[0] });
     }
-  }, [siteMetricDates, selectedSite]);
+  }, [siteMetricDates, selectedSite, dateRange]);
 
   const {
-    data: siteMetric,
-  } = useSWR<SiteMetric>(
-    selectedSite && date ? `/sites/${selectedSite.id}/metric?date=${date.getTime()}` : null,
+    data: siteMetrics = [],
+  } = useSWR<SiteMetric[]>(
+    selectedSite && dateRange?.from ? 
+      `/sites/${selectedSite.id}/metrics?startDate=${dateRange.from.getTime()}&endDate=${dateRange.to ? dateRange.to.getTime() : dateRange.from.getTime()}` : 
+      null,
     getById,
   );
 
-  const machineMetric = useMemo(() =>
-    siteMetric?.machines?.find((machine) => machine.id === selectedMachine?.id), [siteMetric, selectedMachine],
-  );
+  // Calculate accumulated metrics across the date range
+  const aggregatedMetrics = useMemo(() => {
+    if (!siteMetrics || siteMetrics.length === 0) {
+      return undefined;
+    }
+    
+    let totalScrap = 0;
+    let totalUnitsProduced = 0;
+    const machineUnitsMap = new Map<number, number>();
+    const machineDowntimeMap = new Map<number, number>();
+    
+    siteMetrics.forEach(metric => {
+      totalScrap += metric.scrap || 0;
+      
+      metric.machines.forEach(machine => {
+        totalUnitsProduced += machine.unitsProduced || 0;
+        
+        const currentUnits = machineUnitsMap.get(machine.id) || 0;
+        machineUnitsMap.set(machine.id, currentUnits + (machine.unitsProduced || 0));
+        
+        const currentDowntime = machineDowntimeMap.get(machine.id) || 0;
+        machineDowntimeMap.set(machine.id, currentDowntime + (machine.downtimeHours || 0));
+      });
+    });
+    
 
-  const siteMetrics = useSWR<SiteMetric[]>(
-    selectedSite ? `/sites/${selectedSite.id}/metrics` : null,
-    getById,
-  ).data;
+    let healthiestMachineId = -1;
+    let lowestAverageDowntime = Number.MAX_VALUE;
+    
+    machineDowntimeMap.forEach((totalDowntime, machineId) => {
+      const avgDowntime = totalDowntime / siteMetrics.length;
+      if (avgDowntime < lowestAverageDowntime) {
+        lowestAverageDowntime = avgDowntime;
+        healthiestMachineId = machineId;
+      }
+    });
+    
+    const totalDays = siteMetrics.length;
+    const totalMachines = siteMetrics[0].machines.length;
+    const totalPossibleUptime = totalDays * totalMachines * 24;
+    const totalDowntime = [...machineDowntimeMap.values()].reduce((sum, hours) => sum + hours, 0);
+    const healthPercent = (totalPossibleUptime - totalDowntime) / totalPossibleUptime;
+    
+    const selectedMachineUnits = selectedMachine ? (machineUnitsMap.get(selectedMachine.id) || 0) : 0;
+    
+    return {
+      totalScrap,
+      totalUnitsProduced,
+      selectedMachineUnits,
+      healthiestMachineId,
+      healthPercent
+    };
+  }, [siteMetrics, selectedMachine]);
 
-  const downtimeRecords = useMemo(() => computeDowntimeRecords(siteMetrics), [siteMetric]);
+  const downtimeRecords = useMemo(() => computeDowntimeRecords(siteMetrics), [siteMetrics]);
+
+  const healthiestMachineCode = useMemo(() => {
+    if (!aggregatedMetrics?.healthiestMachineId) return '';
+    return machines.find(m => m.id === aggregatedMetrics.healthiestMachineId)?.code || '';
+  }, [aggregatedMetrics, machines]);
 
   return (<>
     <title>{t('dashboard')}</title>
@@ -83,35 +137,41 @@ export function Dashboard() {
               setSelectedSite={(site) => {
                 setSelectedSite(site);
                 setSelectedMachine(undefined);
-                setDate(undefined);
+                setDateRange(undefined);
               }} machines={machines}
               selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
-              date={date} setDate={setDate}/>
+              dateRange={dateRange} setDateRange={setDateRange}/>
           </div>
         </AsyncData>
       </AsyncData>
       <div className={'flex gap-6 flex-wrap'}>
         <WelcomeCard/>
-        <ScrapStats count={siteMetric?.scrap ?? 0} percentage={siteMetric?.scrapPercentageChange ?? 0}/>
-        <ProductionTracking unitsByMachine={machineMetric?.unitsProduced ?? 0}
-          machineCode={machines.find((machine) => machine.id === machineMetric?.id)?.code ?? ''}
-          unitsOnSite={siteMetric?.machines?.reduce((sum, machine) =>
-            sum + machine.unitsProduced, 0) ?? 0}
-          uptimeDate={new Intl.DateTimeFormat('en-GB').format(date)}
-          uptimePercent={Math.random()}/>
-        {/* If the site metric is falsy, return 0 otherwise; map the list of machines inside `siteMetric` to a list of numbers representing the amount of hours of uptime per machine. Each number is then divided by 24 to get the uptime as a percentage for a given machine on one day. These percentages then get summed and divided by the amount of machines to obtain the average uptime of the site, based on the uptime of all the machines on said site */}
+        <ScrapStats 
+          count={aggregatedMetrics?.totalScrap ?? 0} 
+          percentage={siteMetrics[0]?.scrapPercentageChange ?? 0}
+        />
+        <ProductionTracking 
+          unitsByMachine={aggregatedMetrics?.selectedMachineUnits ?? 0}
+          machineCode={selectedMachine?.code ?? ''}
+          unitsOnSite={aggregatedMetrics?.totalUnitsProduced ?? 0}
+          uptimeDate={dateRange?.from && dateRange?.to ? 
+            `${new Intl.DateTimeFormat('en-GB').format(dateRange.from)} - ${new Intl.DateTimeFormat('en-GB').format(dateRange.to)}` :
+            dateRange?.from ? new Intl.DateTimeFormat('en-GB').format(dateRange.from) : ''}
+          uptimePercent={aggregatedMetrics?.healthPercent ?? 0}
+        />
         <AmountOfMachines amountOfMachines={machines.length}/>
         <HealthStatus
-          healthPercent={siteMetric ? siteMetric.machines.map((machine) => (24 - machine.downtimeHours) / 24).reduce((sum, uptime) => sum + uptime) / siteMetric.machines.length : 0}
-          healthiestMachineCode={machines.find((machine) => machine.id === machineMetric?.id)?.code ?? ''}/>
-        {Object.values(downtimeRecords).length && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
+          healthPercent={aggregatedMetrics?.healthPercent ?? 0}
+          healthiestMachineCode={healthiestMachineCode}
+        />
+        {Object.values(downtimeRecords).length > 0 && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
       </div>
     </div>
   </>);
 }
 
 function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
-  if (!siteMetrics) {
+  if (!siteMetrics || siteMetrics.length === 0) {
     return {};
   }
 
@@ -119,7 +179,7 @@ function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, numb
 
   siteMetrics.forEach((siteMetric) =>
     siteMetric.machines.forEach((machine) =>
-      downtimeRecords[siteMetric.date] = (downtimeRecords[siteMetric.date] || 0) + machine.downtimeHours,
+      downtimeRecords[siteMetric.date] = (downtimeRecords[siteMetric.date] || 0) + (machine.downtimeHours || 0),
     ),
   );
 

@@ -3,6 +3,7 @@ import {Site} from '@/types/site.ts';
 import {Machine} from '@/types/machine.ts';
 import {DatePicker} from '@/dashboard/components/DatePicker.tsx';
 import { useTranslation } from 'react-i18next';
+import { DateRange } from 'react-day-picker';
 
 interface Props {
   sites: Site[];
@@ -13,16 +14,16 @@ interface Props {
   selectedMachine: Machine|undefined;
   setSelectedMachine: (machine: Machine) => void;
 
-  date: Date|undefined;
-  setDate: (date: Date|undefined) => void;
+  dateRange: DateRange|undefined;
+  setDateRange: (dateRange: DateRange|undefined) => void;
 }
 
-export default function MetricFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, date, setDate}: Props) {
+export default function MetricFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, dateRange, setDateRange}: Props) {
 
   const { t } = useTranslation();
 
   return <div className={'flex gap-6 flex-wrap'}>
-    <DatePicker date={date} setDate={setDate} />
+    <DatePicker dateRange={dateRange} setDateRange={setDateRange} />
     <div className={'flex gap-2 items-center'}>
       {t('machine')}:
       <ComboBox values={machines} selectedValue={selectedMachine} setSelectedValue={(selectedValue) => setSelectedMachine(machines.find((machine) => machine.id === selectedValue.id)!)} />
