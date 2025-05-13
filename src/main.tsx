@@ -17,7 +17,8 @@ import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 import Logout from './navbar/Logout.tsx';
 import i18n from './i18n.ts';
 import { I18nextProvider } from 'react-i18next';
-import NotAuthorized from './limitedAccess/NotAuthorized.tsx';
+import NotAuthorized from './errorPages/NotAuthorized.tsx';
+import NotFound from './errorPages/NotFound.tsx';
 import { Navigate } from 'react-router-dom';
 
 const router = createBrowserRouter([
@@ -129,6 +130,14 @@ const router = createBrowserRouter([
             ],
           },
         ],
+      },
+      {
+        path: '/not-authorized', 
+        element: <NotAuthorized />,
+      },
+      { 
+        path: '*', 
+        element: <NotFound />,
       },
     ],
   },
