@@ -20,7 +20,7 @@ interface Props {
   setDateRange: (dateRange: DateRange | undefined) => void;
 }
 
-export function DatePicker({dateRange, setDateRange}: Props) {
+export function DateRangePicker({dateRange, setDateRange}: Props) {
   const { t, i18n } = useTranslation();
 
   const locale = i18n.language === 'nl' ? nl : enUS;
