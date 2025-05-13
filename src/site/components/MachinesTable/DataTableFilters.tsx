@@ -91,7 +91,7 @@ export function DataTableFilters({
 
           {/* Production Status filter */}
           <div className="flex items-center space-x-2 w-full lg:w-auto">
-            <span className="text-sm">{t('productionStatus')}: </span>
+            <span className="text-sm">{t('productionStatusLabel')}: </span>
             <select
               value={filterProductionStatus}
               onChange={(e) => onFilterProductionStatusChange(String(e.target.value))}

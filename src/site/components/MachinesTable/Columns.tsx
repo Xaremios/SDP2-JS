@@ -57,7 +57,7 @@ export function useMachineColumns(
     },
     {
       accessorKey: 'productionstatus',
-      header: t('productionStatus'),
+      header: t('productionStatusLabel'),
       filterFn: (row, id, value) => {
         if (!value || value.length === 0) return true;
         return value.includes(row.getValue(id));

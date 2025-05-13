@@ -46,7 +46,7 @@
     "failing": "Failing",
     "healthy": "Healthy",
     "allStatuses": "All statuses",
-    "productionStatus": "Production status",
+    "productionStatusLabel": "Production status",
     "status": "status",
     "active": "Active",
     "start/stop": "start/stop",
@@ -107,5 +107,32 @@
     "pleaseLogInAgain": "Please log in again",
     "infoTextFooter": "Taking traditional manufacturing to the next level with smart digital tools.",
     "floorplan": "Floor plan",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+
+    "machineStatus": {
+        "RUNNING": "Running",
+        "STOPPED_AUTO": "Stopped (Auto)",
+        "STOPPED_MANUAL": "Stopped (Manual)",
+        "STARTABLE": "Startable",
+        "IN_MAINTENANCE": "In Maintenance"
+    },
+
+    "maintenanceStatus": {
+        "COMPLETED": "Completed",
+        "IN_PROGRESS": "In progress",
+        "SCHEDULED": "Scheduled"
+    },
+
+    "productionStatus": {
+        "HEALTHY": "Healthy",
+        "NEEDS_MAINTENANCE": "Needs maintenance",
+        "FAILING": "Failing"
+    },
+
+    "role": {
+        "administrator": "Administrator",
+        "manager": "Manager",
+        "responsible": "Responsible",
+        "technician": "Technician"
+    }
 }

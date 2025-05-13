@@ -46,7 +46,7 @@
   "failing": "Falend",
   "healthy": "Gezond",
   "allStatuses": "Alle statussen",
-  "productionStatus": "Productiestatus",
+  "productionStatusLabel": "Productiestatus",
   "status": "Status",
   "active": "Actief",
   "start/stop": "Start/stop",
@@ -107,5 +107,32 @@
   "pleaseLogInAgain": "Log alstublieft opnieuw in",
   "infoTextFooter": "Samen brengen we traditionele productie naar het digitale tijdperk.",
   "floorplan": "Grondplan",
-  "rights": "Alle rechten voorbehouden."
+  "rights": "Alle rechten voorbehouden.",
+
+  "machineStatus": {
+    "RUNNING": "Draait",
+    "STOPPED_AUTO": "Automatisch gestopt",
+    "STOPPED_MANUAL": "Manueel gestopt",
+    "STARTABLE": "Startklaar",
+    "IN_MAINTENANCE": "In onderhoud"
+  },
+
+  "maintenanceStatus": {
+    "COMPLETED": "Uitgevoerd",
+    "IN_PROGRESS": "In uitvoering",
+    "SCHEDULED": "Gepland"
+  },
+
+  "productionStatus": {
+    "HEALTHY": "Gezond",
+    "NEEDS_MAINTENANCE": "Heeft onderhoud nodig",
+    "FAILING": "In storing"
+  },
+
+  "role": {
+    "administrator": "Beheerder",
+    "manager": "Manager",
+    "responsible": "Verantwoordelijke",
+    "technician": "Technieker"
+  }
 }
