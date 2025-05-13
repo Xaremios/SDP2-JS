@@ -114,5 +114,7 @@
     "notAuthorized": "Not authorized!",
     "notAuthorizedDescription": "You do not have access to this page!",
     "401Error": "Access denied!",
-    "401ErrorDescription": "You do not have permission to view this page. Contact the administrator if you believe this is a mistake."
+    "401ErrorDescription": "You do not have permission to view this page. Contact the administrator if you believe this is a mistake.",
+    "oops": "Oops, something went wrong",
+    "loading": "Loading..."
 }
