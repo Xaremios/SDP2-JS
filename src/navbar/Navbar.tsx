@@ -7,6 +7,7 @@ import { role } from '../utils/role';
 import { Button } from '../components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import DelawareLogo from '@/assets/images/delaware-logo.png';
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ export default function Navbar() {
     <nav className='px-6 lg:px-18 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
       <div className='mx-auto py-8 relative flex items-center justify-between'>
         <img 
-          src="../src/assets/images/delaware-logo.png" 
+          src={DelawareLogo}
           alt="delaware-logo"
           className="h-[20px] pl-6 md:pl-0"
         />

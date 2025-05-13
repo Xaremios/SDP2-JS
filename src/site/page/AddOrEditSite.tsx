@@ -6,6 +6,7 @@ import useSWR from 'swr';
 import { Site } from '@/types/site';
 import AsyncData from '@/components/AsyncData';
 import { useTranslation } from 'react-i18next';
+import SiteFormBg from '@/assets/images/siteFormBG.png';
 
 export default function AddOrEditSite() {
   const { id } = useParams();
@@ -27,7 +28,7 @@ export default function AddOrEditSite() {
     <div 
       className="relative p-6 pb-20 lg:p-18 bg-gray-50"
       style={{
-        backgroundImage: 'url("../../../src/assets/images/siteFormBG.png")',
+        backgroundImage: SiteFormBg,
         backgroundSize: 'contain',
         backgroundPosition: 'right center',
         backgroundRepeat: 'no-repeat',

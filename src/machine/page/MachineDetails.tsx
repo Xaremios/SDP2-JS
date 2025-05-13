@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useEnumLabel } from '@/utils/useEnumLabel';
 import { machineStatus } from '@/utils/machineStatus';
 import { productionStatus } from '@/utils/productionStatus';
+import MachinePlaceholder from '@/assets/images/machine-placeholder.jpg';
 
 export default function MachineDetails() {
   const { t } = useTranslation();
@@ -244,7 +245,7 @@ export default function MachineDetails() {
               />
             ) : (
               <img
-                src="../../../src/assets/images/machine-placeholder.jpg"
+                src={MachinePlaceholder}
                 alt="Description of image"
                 className="w-full h-full object-cover"
                 data-cy="machine_img_placeholder"

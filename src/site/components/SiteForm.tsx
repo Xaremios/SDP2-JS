@@ -82,7 +82,7 @@ const EMPTY_SITE = {
 
 type propsType = {
   site: typeof EMPTY_SITE | Site | undefined,
-  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number | undefined }>,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id?: number | undefined }>,
 };
 
 export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {

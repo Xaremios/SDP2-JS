@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 import useSWRMutation from 'swr/mutation';
 import FloorPlanSvg from '@/assets/maps/plattegrond_site1.svg?raw';
 import FloorPlan from '../components/FloorPlan';
+import SitePlaceholder from '@/assets/images/site-placeholder.jpg';
 
 export default function SiteDetails() {
   const { t } = useTranslation();
@@ -160,7 +161,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
               flex items-center justify-center text-gray-500">
             <img
               data-cy="site-image"
-              src="../../../src/assets/images/site-placeholder.jpg"
+              src={SitePlaceholder}
               alt="Description of image"
               className="w-full h-full object-cover"
             />
