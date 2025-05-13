@@ -150,5 +150,11 @@
   "generateReport": "Rapport genereren",
   "formAsk": "Vul onderstaande gegevens in",
   "editSite": "Site bijwerken",
-  "addSite": "Site toevoegen"
+  "addSite": "Site toevoegen",
+  "selectSite": "Selecteer een site",
+  "searchSite": "Zoek een site...",
+  "noSite": "Geen site gevonden.",
+  "selectMachine": "Selecteer een machine",
+  "searchMachine": "Zoek een machine...",
+  "noMachine": "Geen machine gevonden."
 }

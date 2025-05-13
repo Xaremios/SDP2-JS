@@ -150,5 +150,11 @@
     "generateReport": "Generate report",
     "formAsk": "Fill in the details below",
     "editSite": "Edit site",
-    "addSite": "Add site"
+    "addSite": "Add site",
+    "selectSite": "Select a site",
+    "searchSite": "Search site...",
+    "noSite": "No site found.",
+    "selectMachine": "Select a machine",
+    "searchMachine": "Search machine...",
+    "noMachine": "No machine found."
 }
