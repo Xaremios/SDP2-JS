@@ -6,6 +6,8 @@ import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { useTranslation } from 'react-i18next';
 
+import { useEnumLabel } from '@/utils/useEnumLabel';
+
 type DataTableFiltersProps = {
   filterActive: boolean
   filterString: string
@@ -35,6 +37,8 @@ export function DataTableFilters({
   };
 
   const { t } = useTranslation();
+  const getStatusLabel = useEnumLabel<typeof machineStatus>('machineStatus');
+  const getProductionStatusLabel = useEnumLabel<typeof productionStatus>('productionStatus');
 
   return (
     <>
@@ -83,7 +87,7 @@ export function DataTableFilters({
               <option value="">{t('allStatuses')}</option>
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {getStatusLabel(status)}
                 </option>
               ))}
             </select>
@@ -91,7 +95,7 @@ export function DataTableFilters({
 
           {/* Production Status filter */}
           <div className="flex items-center space-x-2 w-full lg:w-auto">
-            <span className="text-sm">{t('productionStatus')}: </span>
+            <span className="text-sm">{t('productionStatusLabel')}: </span>
             <select
               value={filterProductionStatus}
               onChange={(e) => onFilterProductionStatusChange(String(e.target.value))}
@@ -102,7 +106,7 @@ export function DataTableFilters({
               <option value="">{t('allStatuses')}</option>
               {productionStatusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {getProductionStatusLabel(status)}
                 </option>
               ))}
             </select>

@@ -37,31 +37,35 @@ import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: 'Username must be at least 2 characters.',
-  }),
-  responsible_id: z.number({
-    required_error: 'Please select a responsible',
-  }),
-  street: z.string({
-    required_error: 'Required field',
-  }),
-  streetnumber: z.coerce.number({
-    required_error: 'Required field',
-  }),
-  box: z.string().optional(),
-  zipcode: z.coerce.number({
-    required_error: 'Required field',
-  }),
-  city: z.string({
-    required_error: 'Required field',
-  }),
-  country: z.string({
-    required_error: 'Required field',
-  }),
-});
+const getFormSchema = (t: TFunction) =>
+  z.object({
+    name: z.string({
+      required_error: t('errors.required'),
+    }).min(2, {
+      message: t('errors.usernameMinLength', { min: 2 }),
+    }),
+    responsible_id: z.number({
+      required_error: t('errors.responsibleRequired'),
+    }),
+    street: z.string({
+      required_error: t('errors.required'),
+    }),
+    streetnumber: z.coerce.number({
+      required_error: t('errors.required'),
+    }),
+    box: z.string().optional(),
+    zipcode: z.coerce.number({
+      required_error: t('errors.required'),
+    }),
+    city: z.string({
+      required_error: t('errors.required'),
+    }),
+    country: z.string({
+      required_error: t('errors.required'),
+    }),
+  });
 
 const EMPTY_SITE = {
   id: undefined,
@@ -91,6 +95,8 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
   const {
     data: responsibles = [],
   } = useSWR<User[]>('users?role=responsible', getAll);
+
+  const formSchema = getFormSchema(t);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -124,7 +130,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
     <Form {...form}>
       <div className="bg-white p-6 rounded-lg shadow-md lg:w-[70%]">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+          <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="flex flex-wrap w-full gap-4">
@@ -163,7 +169,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                             ? responsibles.find(
                               (responsible) => responsible.id === field.value,
                             )?.firstname
-                            : 'Select responsible'}
+                            : t('responsibleSelect')}
                           <ChevronsUpDown className="opacity-50" />
                         </Button>
                       </FormControl>

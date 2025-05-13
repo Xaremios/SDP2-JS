@@ -6,10 +6,16 @@ import { Button } from '@/components/ui/button';
 import useSWRMutation from 'swr/mutation';
 import { Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useEnumLabel } from '@/utils/useEnumLabel';
+import { machineStatus } from '@/utils/machineStatus';
+import { productionStatus } from '@/utils/productionStatus';
 import MachinePlaceholder from '@/assets/images/machine-placeholder.jpg';
 
 export default function MachineDetails() {
   const { t } = useTranslation();
+
+  const getMachineStatusLabel = useEnumLabel<typeof machineStatus>('machineStatus');
+  const getProductionStatusLabel = useEnumLabel<typeof productionStatus>('productionStatus');
 
   const navigate = useNavigate();
 
@@ -158,11 +164,11 @@ export default function MachineDetails() {
             {/* Overall information */}
             <div className="mt-6 text-sm">
               <div className="grid grid-cols-2">
-                <span className="font-bold">Site:</span>
+                <span className="font-bold">{t('site')}:</span>
                 <span>{machine?.Site?.name || '—'}</span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Locatie:</span>
+                <span className="font-bold">{t('location')}:</span>
                 <p>
                   {machine?.Site?.street ? 
                     `${machine?.Site?.street ?? ''} 
@@ -174,36 +180,36 @@ export default function MachineDetails() {
                 </p>
               </div>
               <div className="grid grid-cols-2">
-                <span className="font-bold">Status:</span>
+                <span className="font-bold">{t('status')}:</span>
                 <span className="flex items-center">
                   <span className={`w-3 h-3 rounded-full mr-2 
                       ${statusColors[machine?.status ?? '']?.split(' ')[1] || 'bg-gray-300'}`}></span>
                   <span className={`font-bold 
                       ${statusColors[machine?.status ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
-                    {machine?.status || '—'}
+                    {getMachineStatusLabel(machine?.status) || '—'}
                   </span>
                 </span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Productiestatus:</span>
+                <span className="font-bold">{t('productionStatusLabel')}:</span>
                 <span className="flex items-center">
                   <span className={`w-3 h-3 rounded-full mr-2 
                       ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[1] || 'bg-gray-300'}`}>
                   </span>
                   <span className={`font-bold 
                       ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
-                    {machine?.productionstatus || '—'}
+                    {getProductionStatusLabel(machine?.productionstatus) || '—'}
                   </span>
                 </span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Uptime:</span>
+                <span className="font-bold">{t('uptime')}:</span>
                 <span className="text-red-500 font-bold">
                   {machine?.last_downtime ? formatUptime(machine.last_downtime) : '—'}
                 </span>
               </div>
               <div className="grid grid-cols-2">
-                <span className="font-bold">Laatste onderhoud:</span>
+                <span className="font-bold">{t('lastMaintenance')}:</span>
                 <span data-cy="machine_lmdate">
                   {lastMaintenance ? formatLastMaintenanceDate(lastMaintenance.maintenancedate) : '—'}</span>
               </div>

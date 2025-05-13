@@ -45,7 +45,7 @@ export default function Footer() {
             {t('infoTextFooter')}
           </p>
           <p className="mt-4 text-sm text-gray-600">
-            © {new Date().getFullYear()} delaware. All rights reserved.
+            © {new Date().getFullYear()} delaware. {t('rights')}
           </p>
         </div>
 
