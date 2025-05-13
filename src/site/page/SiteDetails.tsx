@@ -70,7 +70,7 @@ export default function SiteDetails() {
     data: machinesFloorPlan,
     isLoading: isLoadingMachinesFloorPlan,
     error: errorMachinesFloorPlan,
-  } = useSWR(numericId ? `machines/sites/${id}/coordinates` : null, getById);
+  } = useSWR(numericId ? `sites/${id}/machines/coordinates` : null, getById);
 
   const {
     data: machineData,
@@ -78,7 +78,7 @@ export default function SiteDetails() {
     error: errorMachines,
     mutate: mutateMachines,
   } = useSWR<{items: Machine[], totalCount: number}>(
-    `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedMachineFilterString}&
+    `/sites/${id}/machines?filterActive=${filterActive}&filterString=${debouncedMachineFilterString}&
 filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${machinePageIndex + 1}&amount=${machinePageSize}`,
     getAllWithCount);
 
