@@ -11,7 +11,7 @@
     "thisSiteHas": "This site has",
     "machine": "Machine",
     "machines": "Machines",
-    "site": "site",
+    "site": "Site",
     "downtimeHours": "downtime (hours)",
     "amountOfHours": "amount of hours",
     "hours": "h",
@@ -47,7 +47,7 @@
     "healthy": "Healthy",
     "allStatuses": "All statuses",
     "productionStatusLabel": "Production status",
-    "status": "status",
+    "status": "Status",
     "active": "Active",
     "start/stop": "start/stop",
     "location": "Location",
@@ -143,5 +143,8 @@
         "responsibleRequired": "Please select a responsible",
         "usernameMinLength": "Username must be at least {{min}} characters.",
         "invalidNumber": "Invalid number"
-    }
+    },
+
+    "uptime": "Uptime",
+    "lastMaintenance": "Last maintenance"
 }

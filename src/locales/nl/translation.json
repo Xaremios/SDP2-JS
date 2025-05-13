@@ -11,7 +11,7 @@
   "thisSiteHas": "Deze locatie heeft",
   "machine": "Machine",
   "machines": "Machines",
-  "site": "Locatie",
+  "site": "Site",
   "downtimeHours": "Uitvaltijd (uren)",
   "amountOfHours": "Aantal uren",
   "hours": "u",
@@ -29,14 +29,14 @@
   "dashboard": "Dashboard",
   "niceToSeeYouAgain": "Fijn je weer te zien",
   "viewLastMaintenance": "Bekijk laatste onderhoud",
-  "daysAgo": "Dagen geleden",
+  "daysAgo": "dagen geleden",
   "theLastTimeThisMachineHadMaintenanceWas": "De laatste keer dat deze machine onderhoud had was",
   "maintenanceNeeded": "Onderhoud nodig",
   "productInfo": "Productinformatie",
   "stop": "Stop",
   "start": "Start",
   "code": "Code",
-  "technician": "Technicus",
+  "technician": "Technieker",
   "goBack": "Ga terug",
   "requestMaintenance": "Onderhoud aanvragen",
   "maintenances": "Onderhouden",
@@ -143,5 +143,8 @@
     "responsibleRequired": "Gelieve een verantwoordelijke te selecteren",
     "usernameMinLength": "Gebruikersnaam moet minstens {{min}} karakters bevatten.",
     "invalidNumber": "Ongeldig getal"
-  }
+  },
+
+  "uptime": "Uptime",
+  "lastMaintenance": "Laatste onderhoud"
 }
