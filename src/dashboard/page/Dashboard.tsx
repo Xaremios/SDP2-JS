@@ -76,10 +76,10 @@ export function Dashboard() {
     const machineUnitsMap = new Map<number, number>();
     const machineDowntimeMap = new Map<number, number>();
     
-    siteMetrics.forEach(metric => {
+    siteMetrics.forEach((metric) => {
       totalScrap += metric.scrap || 0;
       
-      metric.machines.forEach(machine => {
+      metric.machines.forEach((machine) => {
         totalUnitsProduced += machine.unitsProduced || 0;
         
         const currentUnits = machineUnitsMap.get(machine.id) || 0;
@@ -89,7 +89,6 @@ export function Dashboard() {
         machineDowntimeMap.set(machine.id, currentDowntime + (machine.downtimeHours || 0));
       });
     });
-    
 
     let healthiestMachineId = -1;
     let lowestAverageDowntime = Number.MAX_VALUE;
@@ -115,7 +114,7 @@ export function Dashboard() {
       totalUnitsProduced,
       selectedMachineUnits,
       healthiestMachineId,
-      healthPercent
+      healthPercent,
     };
   }, [siteMetrics, selectedMachine]);
 
@@ -123,7 +122,7 @@ export function Dashboard() {
 
   const healthiestMachineCode = useMemo(() => {
     if (!aggregatedMetrics?.healthiestMachineId) return '';
-    return machines.find(m => m.id === aggregatedMetrics.healthiestMachineId)?.code || '';
+    return machines.find((m) => m.id === aggregatedMetrics.healthiestMachineId)?.code || '';
   }, [aggregatedMetrics, machines]);
 
   return (<>
