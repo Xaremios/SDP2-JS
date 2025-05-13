@@ -23,7 +23,7 @@
   "healthiestMachine": "Gezondste machine",
   "of": "Van",
   "health": "Gezondheid",
-  "ofScrapOnTheSiteToday": "Afkeur op de locatie vandaag",
+  "ofScrapOnTheSiteToday": "afgekeurd op de site vandaag",
   "personalizeDashboard": "Dashboard personaliseren",
   "welcome": "Welkom",
   "dashboard": "Dashboard",
@@ -105,6 +105,7 @@
   "invalidPassword": "Wachtwoord mag niet leeg zijn",
   "yourSessionHasExpired": "Uw sessie is verlopen",
   "pleaseLogInAgain": "Log alstublieft opnieuw in",
-  "infoTextfooter": "Samen brengen we traditionele productie naar het digitale tijdperk.",
-  "floorplan": "Grondplan"
+  "infoTextFooter": "Samen brengen we traditionele productie naar het digitale tijdperk.",
+  "floorplan": "Grondplan",
+  "rights": "Alle rechten voorbehouden."
 }

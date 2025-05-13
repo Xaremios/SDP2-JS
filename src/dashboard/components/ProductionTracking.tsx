@@ -113,7 +113,7 @@ export function ProductionTracking({
 
   const { t } = useTranslation();
 
-  return <div className="bg-white rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
+  return <div className="bg-white text-left rounded-2xl shadow p-6 flex items-center justify-center gap-8 flex-1 max-w-full">
     <div className="flex flex-col max-w-70">
       <h2 className="text-xl font-bold mb-4">{t('productionTracking')}</h2>
       <InfoPill title={`${unitsOnSite} ${unitsOnSite === 1 ? t('unit') : t('units')}`}
