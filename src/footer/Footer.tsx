@@ -5,7 +5,7 @@ import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
 import { useTranslation } from 'react-i18next';
-import DelawareLogo from '@/assets/images/delaware-logo.png'
+import DelawareLogo from '@/assets/images/delaware-logo.png';
 
 export default function Footer() {
   const location = useLocation();
