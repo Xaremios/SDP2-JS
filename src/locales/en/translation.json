@@ -160,5 +160,8 @@
     "noSite": "No site found.",
     "selectMachine": "Select a machine",
     "searchMachine": "Search machine...",
-    "noMachine": "No machine found."
+    "noMachine": "No machine found.",
+    "machinesInNood": "Machines in need",
+    "machinesInNoodSubtitle": "Number of machines that need maintenance.",
+    "showMachinesInNood": "Show machines in need"
 }

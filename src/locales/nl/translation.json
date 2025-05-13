@@ -161,5 +161,8 @@
   "noSite": "Geen site gevonden.",
   "selectMachine": "Selecteer een machine",
   "searchMachine": "Zoek een machine...",
-  "noMachine": "Geen machine gevonden."
+  "noMachine": "Geen machine gevonden.",
+  "machinesInNood": "Machines in nood",
+  "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
+  "showMachinesInNood": "Toon machines in nood"
 }

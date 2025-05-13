@@ -13,9 +13,12 @@ import {AmountOfMachines} from '@/dashboard/components/AmountOfMachines.tsx';
 import {DowntimeTracking} from '@/dashboard/components/DowntimeTracking.tsx';
 import {useTranslation} from 'react-i18next';
 import {DateRange} from 'react-day-picker';
+import {MachinesInNeed} from '@/dashboard/components/MachinesInNeed.tsx';
+import {useNavigate} from 'react-router-dom';
 
 export function Dashboard() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const {
     data: sites = [],
@@ -157,6 +160,10 @@ export function Dashboard() {
             `${new Intl.DateTimeFormat('en-GB').format(dateRange.from)} - ${new Intl.DateTimeFormat('en-GB').format(dateRange.to)}` :
             dateRange?.from ? new Intl.DateTimeFormat('en-GB').format(dateRange.from) : ''}
           uptimePercent={aggregatedMetrics?.healthPercent ?? 0}
+        />
+        <MachinesInNeed
+          count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+          onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
         />
         <AmountOfMachines amountOfMachines={machines.length}/>
         <HealthStatus
