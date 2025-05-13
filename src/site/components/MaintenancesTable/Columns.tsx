@@ -3,6 +3,7 @@ import { ColumnDef } from '@tanstack/react-table';
 import { maintenanceStatus } from '../../../utils/maintenanceStatus';
 import { useTranslation } from 'react-i18next';
 import { useMemo } from 'react';
+import { useEnumLabel } from '@/utils/useEnumLabel';
 
 const formatDate = (dateString: string | null): string => {
   if (!dateString) return '—';
@@ -17,6 +18,8 @@ const formatDate = (dateString: string | null): string => {
 
 export function useMaintenanceColumns() {
   const { t } = useTranslation();
+  
+  const getMaintenanceStatusLabel = useEnumLabel<typeof maintenanceStatus>('maintenanceStatus');
 
   return useMemo<ColumnDef<Maintenance>[]>(() => [
     {
@@ -72,24 +75,18 @@ export function useMaintenanceColumns() {
           SCHEDULED: 'text-blue-500 bg-blue-500',
         };
 
-        const statusLabels: Record<maintenanceStatus, string> = {
-          [maintenanceStatus.COMPLETED]: t('completed'),
-          [maintenanceStatus.IN_PROGRESS]: t('inProgress'),
-          [maintenanceStatus.SCHEDULED]: t('planned'),
-        };
-
         return (
           <span className="flex items-center">
             <span className={`w-3 h-3 rounded-full mr-2
           ${statusColors[status ?? '']?.split(' ')[1] || 'bg-gray-300'}`}></span>
             <span className={`font-bold
           ${statusColors[status ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
-              {statusLabels[status] || '—'}
+              {getMaintenanceStatusLabel(status) || '—'}
             </span>
           </span>
         );
       },
     },
-  ], [t],
+  ], [t, getMaintenanceStatusLabel],
   );
 }

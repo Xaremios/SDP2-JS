@@ -37,14 +37,6 @@ export function useMachineColumns(
           [machineStatus.IN_MAINTENANCE]: 'text-blue-400',
         };
 
-        // const statusLabels: Record<machineStatus, string> = {
-        //   [machineStatus.RUNNING]: 'Draait',
-        //   [machineStatus.STOPPED_AUTO]: 'Automatisch Gestopt',
-        //   [machineStatus.STOPPED_MANUAL]: 'Manueel Gestopt',
-        //   [machineStatus.STARTABLE]: 'Startklaar',
-        //   [machineStatus.IN_MAINTENANCE]: 'In Onderhoud',
-        // };
-
         return (
           <span
             className={`px-2 py-1 rounded font-semibold
@@ -68,12 +60,6 @@ export function useMachineColumns(
       },
       cell: ({ getValue }) => {
         const status = getValue() as productionStatus;
-
-        // const statusLabels: Record<productionStatus, string> = {
-        //   [productionStatus.HEALTHY]: t('healthy'),
-        //   [productionStatus.FAILING]: t('failing'),
-        //   [productionStatus.NEEDS_MAINTENANCE]: t('needsMaintenance'),
-        // };
 
         return (
           <span className="bg-gray-50 text-gray-400 font-medium px-5 py-1 rounded-full">
