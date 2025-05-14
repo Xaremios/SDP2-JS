@@ -223,12 +223,12 @@ export function Dashboard() {
       {(user?.role === 'TECHNICIAN' || user?.role === 'RESPONSIBLE') &&
           <div className={'flex gap-6 flex-wrap'}>
             <WelcomeCard/>
+            <MachinesInNeed
+                count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+                onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
+            />
             {user.role === 'TECHNICIAN' ?
               <>
-                <MachinesInNeed
-                  count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
-                  onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
-                />
                 <MaintenanceHistory
                   maintenances={technicianMaintenances.items}
                 />
