@@ -165,5 +165,6 @@
   "machinesInNood": "Machines in nood",
   "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
   "showMachinesInNood": "Toon machines in nood",
-  "allMachineStatuses": "Alle machinestatussen"
+  "allMachineStatuses": "Alle machinestatussen",
+  "machinesOverview": "Overzicht machines"
 }

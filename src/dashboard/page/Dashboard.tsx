@@ -17,6 +17,7 @@ import {MachinesInNeed} from '@/dashboard/components/MachinesInNeed.tsx';
 import {useNavigate} from 'react-router-dom';
 import {UserContext} from '@/contexts/Auth.context';
 import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersManager.tsx';
+import MachinesOverviewCard from '@/dashboard/components/MachinesOverviewCard';
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -65,8 +66,8 @@ export function Dashboard() {
   const {
     data: siteMetrics = [],
   } = useSWR<SiteMetric[]>(
-    selectedSite && dateRange?.from ? 
-      `/sites/${selectedSite.id}/metrics?startDate=${dateRange.from.getTime()}&endDate=${dateRange.to ? dateRange.to.getTime() : dateRange.from.getTime()}` : 
+    selectedSite && dateRange?.from ?
+      `/sites/${selectedSite.id}/metrics?startDate=${dateRange.from.getTime()}&endDate=${dateRange.to ? dateRange.to.getTime() : dateRange.from.getTime()}` :
       null,
     getById,
   );
@@ -76,21 +77,21 @@ export function Dashboard() {
     if (!siteMetrics || siteMetrics.length === 0) {
       return undefined;
     }
-    
+
     let totalScrap = 0;
     let totalUnitsProduced = 0;
     const machineUnitsMap = new Map<number, number>();
     const machineDowntimeMap = new Map<number, number>();
-    
+
     siteMetrics.forEach((metric) => {
       totalScrap += metric.scrap || 0;
-      
+
       metric.machines.forEach((machine) => {
         totalUnitsProduced += machine.unitsProduced || 0;
-        
+
         const currentUnits = machineUnitsMap.get(machine.id) || 0;
         machineUnitsMap.set(machine.id, currentUnits + (machine.unitsProduced || 0));
-        
+
         const currentDowntime = machineDowntimeMap.get(machine.id) || 0;
         machineDowntimeMap.set(machine.id, currentDowntime + (machine.downtimeHours || 0));
       });
@@ -98,7 +99,7 @@ export function Dashboard() {
 
     let healthiestMachineId = -1;
     let lowestAverageDowntime = Number.MAX_VALUE;
-    
+
     machineDowntimeMap.forEach((totalDowntime, machineId) => {
       const avgDowntime = totalDowntime / siteMetrics.length;
       if (avgDowntime < lowestAverageDowntime) {
@@ -106,15 +107,15 @@ export function Dashboard() {
         healthiestMachineId = machineId;
       }
     });
-    
+
     const totalDays = siteMetrics.length;
     const totalMachines = siteMetrics[0].machines.length;
     const totalPossibleUptime = totalDays * totalMachines * 24;
     const totalDowntime = [...machineDowntimeMap.values()].reduce((sum, hours) => sum + hours, 0);
     const healthPercent = (totalPossibleUptime - totalDowntime) / totalPossibleUptime;
-    
+
     const selectedMachineUnits = selectedMachine ? (machineUnitsMap.get(selectedMachine.id) || 0) : 0;
-    
+
     return {
       totalScrap,
       totalUnitsProduced,
@@ -194,16 +195,20 @@ export function Dashboard() {
         </div>
       }
       {user?.role === "TECHNICIAN" &&
-          <MachinesInNeed
-              count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
-              onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
-          />
+          <div className={'flex gap-6 flex-wrap'}>
+            <WelcomeCard/>
+              <MachinesInNeed
+                  count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+                  onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
+              />
+              <MachinesOverviewCard filteredMachines={filteredMachines}/>
+          </div>
+            }
+          </div>
+        </>);
       }
-    </div>
-  </>);
-}
 
-function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
+      function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
   if (!siteMetrics || siteMetrics.length === 0) {
     return {};
   }
