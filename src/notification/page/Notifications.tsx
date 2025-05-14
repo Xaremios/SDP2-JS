@@ -67,7 +67,7 @@ export default function NotificationsPage() {
         <AsyncData loading={notificationsLoading} error={notificationsError}>
           <div>
             {notifications.length === 0 && !notificationsLoading && (
-              <div className="text-gray-400 mt-8">Geen notificaties gevonden.</div>
+              <div className="text-gray-400 mt-8">%%Geen notificaties gevonden.</div>
             )}
             {notifications.map((notification) => (
               <NotificationCard
