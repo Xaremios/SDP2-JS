@@ -1,6 +1,6 @@
 import {Check, X} from 'lucide-react';
 import {useTranslation} from 'react-i18next';
-import {Maintenance} from "@/types/maintenance.ts";
+import {Maintenance} from '@/types/maintenance.ts';
 
 interface Props {
   maintenances: Maintenance[];
@@ -14,7 +14,7 @@ export function MaintenanceHistory({ maintenances }: Props) {
       <h2 className="text-xl font-bold mb-1 text-left">{t('maintenanceHistory')}</h2>
       <div className="text-gray-400 text-sm mb-4 text-left">{t('recentMaintenances')}</div>
       <div className="flex flex-col gap-3 overflow-y-auto pr-1" style={{ maxHeight: '18em' }}>
-        {maintenances.map(maintenance => (
+        {maintenances.map((maintenance) => (
           <div
             key={maintenance.id}
             className={`rounded-xl p-3 border flex flex-col gap-1 shadow-sm ${
@@ -32,7 +32,7 @@ export function MaintenanceHistory({ maintenances }: Props) {
               <span>{new Date(maintenance.maintenancedate).toLocaleDateString('en-GB')} - {maintenance.id}</span>
             </div>
             <div className={`font-bold text-base text-left ${maintenance.status === 'COMPLETED' ? 'text-green-700' : 'text-red-700'}`}>{maintenance.Machine?.code}</div>
-            <div className="text-xs text-gray-500 leading-tight text-left">{maintenance.reason ?? t("noReasonForMaintenance")}</div>
+            <div className="text-xs text-gray-500 leading-tight text-left">{maintenance.reason ?? t('noReasonForMaintenance')}</div>
           </div>
         ))}
       </div>

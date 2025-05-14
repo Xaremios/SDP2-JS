@@ -19,7 +19,7 @@ import {UserContext} from '@/contexts/Auth.context';
 import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersManager.tsx';
 import MachinesOverview from '@/dashboard/components/MachinesOverview.tsx';
 import {MaintenanceHistory} from '@/dashboard/components/MaintenanceHistory.tsx';
-import {Maintenance} from "@/types/maintenance.ts";
+import {Maintenance} from '@/types/maintenance.ts';
 import {PlannedMaintenances} from '@/dashboard/components/PlannedMaintenances';
 
 export function Dashboard() {
@@ -139,7 +139,7 @@ export function Dashboard() {
 
   // Filter machines for technician view
   const filteredMachines = useMemo(() => {
-    return selectedStatus.value === 'ALL' ? machines : machines.filter(m => m.productionstatus === selectedStatus.value);
+    return selectedStatus.value === 'ALL' ? machines : machines.filter((m) => m.productionstatus === selectedStatus.value);
   }, [machines, selectedStatus]);
 
   const {
@@ -153,7 +153,7 @@ export function Dashboard() {
     selectedSite
       ? `/sites/${selectedSite.id}/maintenances?filterLatest=${false}&page=1&amount=999999`
       : null,
-    getAllWithCount
+    getAllWithCount,
   );
 
   return (<>
@@ -163,7 +163,7 @@ export function Dashboard() {
       <AsyncData error={sitesError} loading={sitesLoading}>
         <AsyncData error={machinesError} loading={machinesLoading}>
           <div>
-            {user?.role === "MANAGER" ? <MetricFiltersManager
+            {user?.role === 'MANAGER' ? <MetricFiltersManager
               sites={sites} selectedSite={selectedSite}
               setSelectedSite={(site) => {
                 setSelectedSite(site);
@@ -172,7 +172,7 @@ export function Dashboard() {
               }} machines={machines}
               selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
               dateRange={dateRange} setDateRange={setDateRange}/> :
-              user?.role === "TECHNICIAN" ? <TechnicianFiltersManager
+              user?.role === 'TECHNICIAN' ? <TechnicianFiltersManager
                 sites={sites}
                 selectedSite={selectedSite}
                 setSelectedSite={(site) => {
@@ -187,7 +187,7 @@ export function Dashboard() {
           </div>
         </AsyncData>
       </AsyncData>
-      {user?.role === "MANAGER" &&
+      {user?.role === 'MANAGER' &&
         <div className={'flex gap-6 flex-wrap'}>
           <WelcomeCard/>
           <ScrapStats
@@ -211,29 +211,29 @@ export function Dashboard() {
           {Object.values(downtimeRecords).length > 0 && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
         </div>
       }
-      {user?.role === "TECHNICIAN" &&
+      {user?.role === 'TECHNICIAN' &&
           <div className={'flex gap-6 flex-wrap'}>
             <WelcomeCard/>
-              <MachinesInNeed
-                  count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
-                  onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
-              />
-              <MachinesOverview filteredMachines={filteredMachines}/>
-              <MaintenanceHistory
-            maintenances={technicianMaintenances.items}
-          />
-          <PlannedMaintenances
-              siteName={selectedSite?.name ?? ""}
+            <MachinesInNeed
+              count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+              onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
+            />
+            <MachinesOverview filteredMachines={filteredMachines}/>
+            <MaintenanceHistory
+              maintenances={technicianMaintenances.items}
+            />
+            <PlannedMaintenances
+              siteName={selectedSite?.name ?? ''}
               maintenances={siteMaintenances.items
-                  .filter(maintenance => new Date(maintenance.maintenancedate) > new Date())}
-          />
+                .filter((maintenance) => new Date(maintenance.maintenancedate) > new Date(2020, 1, 1))}
+            />
           </div>
-        }
-    </div>
-        </>);
       }
+    </div>
+  </>);
+}
 
-      function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
+function computeDowntimeRecords(siteMetrics?: SiteMetric[]): Record<string, number> {
   if (!siteMetrics || siteMetrics.length === 0) {
     return {};
   }

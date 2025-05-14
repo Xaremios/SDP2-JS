@@ -27,10 +27,10 @@ export default function TechnicianFiltersManager({
   const { t } = useTranslation();
 
   const statusOptions: StatusOption[] = useMemo(() => [
-    { id: 0, value: 'ALL', name: t("allMachineStatuses") },
-    { id: 1, value: 'HEALTHY', name: t("productionStatus.HEALTHY") },
-    { id: 2, value: 'NEEDS_MAINTENANCE', name: t("productionStatus.NEEDS_MAINTENANCE") },
-    { id: 3, value: 'FAILING', name: t("productionStatus.FAILING") },
+    { id: 0, value: 'ALL', name: t('allMachineStatuses') },
+    { id: 1, value: 'HEALTHY', name: t('productionStatus.HEALTHY') },
+    { id: 2, value: 'NEEDS_MAINTENANCE', name: t('productionStatus.NEEDS_MAINTENANCE') },
+    { id: 3, value: 'FAILING', name: t('productionStatus.FAILING') },
   ], [t]);
 
   return (
