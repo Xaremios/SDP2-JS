@@ -1,6 +1,6 @@
 import {WelcomeCard} from '@/dashboard/components/WelcomeCard.tsx';
 import useSWR from 'swr';
-import {getAll, getById, getAllWithCount} from '@/api';
+import {getAll, getAllWithCount, getById} from '@/api';
 import {Site, SiteMetric} from '@/types/site.ts';
 import {useContext, useEffect, useMemo, useState} from 'react';
 import MetricFiltersManager from '@/dashboard/components/MetricFiltersManager.tsx';
@@ -20,6 +20,7 @@ import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersMa
 import MachinesOverview from '@/dashboard/components/MachinesOverview.tsx';
 import {MaintenanceHistory} from '@/dashboard/components/MaintenanceHistory.tsx';
 import {Maintenance} from "@/types/maintenance.ts";
+import {PlannedMaintenances} from '@/dashboard/components/PlannedMaintenances';
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -145,6 +146,16 @@ export function Dashboard() {
     data: technicianMaintenances = { items: [], totalCount: 0 },
   } = useSWR<{ items: Maintenance[]; totalCount: number }>(user?.role === 'TECHNICIAN' ? '/users/me/maintenances?page=1&amount=999999&filterLatest=false' : null, getAllWithCount);
 
+  const {
+    data: siteMaintenances = { items: [], totalCount: 0 },
+  } = useSWR<{items: Maintenance[],
+    totalCount: number}>(
+    selectedSite
+      ? `/sites/${selectedSite.id}/maintenances?filterLatest=${false}&page=1&amount=999999`
+      : null,
+    getAllWithCount
+  );
+
   return (<>
     <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
@@ -210,6 +221,11 @@ export function Dashboard() {
               <MachinesOverview filteredMachines={filteredMachines}/>
               <MaintenanceHistory
             maintenances={technicianMaintenances.items}
+          />
+          <PlannedMaintenances
+              siteName={selectedSite?.name ?? ""}
+              maintenances={siteMaintenances.items
+                  .filter(maintenance => new Date(maintenance.maintenancedate) > new Date(2020, 1, 1))}
           />
           </div>
         }

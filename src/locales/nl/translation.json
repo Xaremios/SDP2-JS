@@ -169,5 +169,8 @@
   "machinesOverview": "Overzicht machines",
   "noReasonForMaintenance": "Er werd geen reden voorzien voor dit onderhoud.",
   "maintenanceHistory": "Historie onderhouden",
-  "recentMaintenances": "Recentste onderhouden"
+  "recentMaintenances": "Recentste onderhouden",
+  "upcomingMaintenances": "Aankomende onderhouden",
+  "plannedServices": "Geplande beurten",
+  "noPlannedMaintenances": "Geen geplande onderhouden."
 }

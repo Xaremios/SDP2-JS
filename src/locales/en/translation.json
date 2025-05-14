@@ -168,5 +168,8 @@
     "showMachinesInNood": "Show machines in need",
     "noReasonForMaintenance": "No reason was provided for this maintenance.",
     "maintenanceHistory": "Maintenance history",
-    "recentMaintenances": "Most recent maintenances"
+    "recentMaintenances": "Most recent maintenances",
+    "upcomingMaintenances": "Upcoming maintenances",
+    "plannedServices": "Planned services",
+    "noPlannedMaintenances": "No planned maintenances."
 }
