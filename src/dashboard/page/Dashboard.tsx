@@ -225,7 +225,7 @@ export function Dashboard() {
           <PlannedMaintenances
               siteName={selectedSite?.name ?? ""}
               maintenances={siteMaintenances.items
-                  .filter(maintenance => new Date(maintenance.maintenancedate) > new Date(2020, 1, 1))}
+                  .filter(maintenance => new Date(maintenance.maintenancedate) > new Date())}
           />
           </div>
         }
