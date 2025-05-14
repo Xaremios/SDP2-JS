@@ -114,6 +114,11 @@
     "rights": "All rights reserved.",
     "allMachineStatuses": "All machine statuses",
     "machinesOverview": "Machines overview",
+    "healthiestMachines": "Healthiest machines",
+    "failingMachines": "Failing machines",
+    "top5": "Top 5",
+    "worst5": "Worst 5",
+    "noMachines": "No machines found.",
 
     "machineStatus": {
         "RUNNING": "Running",

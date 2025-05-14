@@ -172,5 +172,10 @@
   "recentMaintenances": "Recentste onderhouden",
   "upcomingMaintenances": "Aankomende onderhouden",
   "plannedServices": "Geplande beurten",
-  "noPlannedMaintenances": "Geen geplande onderhouden."
+  "noPlannedMaintenances": "Geen geplande onderhouden.",
+  "healthiestMachines": "Gezondste machines",
+  "failingMachines": "Falende machines",
+  "top5": "Top 5",
+  "worst5": "Slechtste 5",
+  "noMachines": "Geen machines gevonden."
 }
