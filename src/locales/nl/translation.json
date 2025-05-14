@@ -164,5 +164,6 @@
   "noMachine": "Geen machine gevonden.",
   "machinesInNood": "Machines in nood",
   "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
-  "showMachinesInNood": "Toon machines in nood"
+  "showMachinesInNood": "Toon machines in nood",
+  "allMachineStatuses": "Alle machinestatussen"
 }

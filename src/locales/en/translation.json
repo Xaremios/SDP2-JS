@@ -112,6 +112,7 @@
     "logout": "Log out",
     "floorplan": "Floor plan",
     "rights": "All rights reserved.",
+    "allMachineStatuses": "All machine statuses",
 
     "machineStatus": {
         "RUNNING": "Running",

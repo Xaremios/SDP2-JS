@@ -2,8 +2,8 @@ import {WelcomeCard} from '@/dashboard/components/WelcomeCard.tsx';
 import useSWR from 'swr';
 import {getAll, getById} from '@/api';
 import {Site, SiteMetric} from '@/types/site.ts';
-import {useEffect, useMemo, useState} from 'react';
-import MetricFilters from '@/dashboard/components/MetricFilters.tsx';
+import {useContext, useEffect, useMemo, useState} from 'react';
+import MetricFiltersManager from '@/dashboard/components/MetricFiltersManager.tsx';
 import AsyncData from '@/components/AsyncData.tsx';
 import {Machine} from '@/types/machine.ts';
 import {ScrapStats} from '@/dashboard/components/ScrapStats.tsx';
@@ -15,10 +15,13 @@ import {useTranslation} from 'react-i18next';
 import {DateRange} from 'react-day-picker';
 import {MachinesInNeed} from '@/dashboard/components/MachinesInNeed.tsx';
 import {useNavigate} from 'react-router-dom';
+import {UserContext} from '@/contexts/Auth.context';
+import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersManager.tsx';
 
 export function Dashboard() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useContext(UserContext);
 
   const {
     data: sites = [],
@@ -128,6 +131,13 @@ export function Dashboard() {
     return machines.find((m) => m.id === aggregatedMetrics.healthiestMachineId)?.code || '';
   }, [aggregatedMetrics, machines]);
 
+  const [selectedStatus, setSelectedStatus] = useState({ id: 0, value: 'ALL', name: t('allMachineStatuses') });
+
+  // Filter machines for technician view
+  const filteredMachines = useMemo(() => {
+    return selectedStatus.value === 'ALL' ? machines : machines.filter(m => m.productionstatus === selectedStatus.value);
+  }, [machines, selectedStatus]);
+
   return (<>
     <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
@@ -135,43 +145,60 @@ export function Dashboard() {
       <AsyncData error={sitesError} loading={sitesLoading}>
         <AsyncData error={machinesError} loading={machinesLoading}>
           <div>
-            <MetricFilters sites={sites} selectedSite={selectedSite}
+            {user?.role === "MANAGER" ? <MetricFiltersManager
+              sites={sites} selectedSite={selectedSite}
               setSelectedSite={(site) => {
                 setSelectedSite(site);
                 setSelectedMachine(undefined);
                 setDateRange(undefined);
               }} machines={machines}
               selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
-              dateRange={dateRange} setDateRange={setDateRange}/>
+              dateRange={dateRange} setDateRange={setDateRange}/> :
+              user?.role === "TECHNICIAN" ? <TechnicianFiltersManager
+                sites={sites}
+                selectedSite={selectedSite}
+                setSelectedSite={(site) => {
+                  setSelectedSite(site);
+                  setSelectedMachine(undefined);
+                  setDateRange(undefined);
+                }}
+                selectedStatus={selectedStatus}
+                setSelectedStatus={setSelectedStatus}
+              /> : <div></div>
+            }
           </div>
         </AsyncData>
       </AsyncData>
-      <div className={'flex gap-6 flex-wrap'}>
-        <WelcomeCard/>
-        <ScrapStats 
-          count={aggregatedMetrics?.totalScrap ?? 0} 
-          percentage={siteMetrics[0]?.scrapPercentageChange ?? 0}
-        />
-        <ProductionTracking 
-          unitsByMachine={aggregatedMetrics?.selectedMachineUnits ?? 0}
-          machineCode={selectedMachine?.code ?? ''}
-          unitsOnSite={aggregatedMetrics?.totalUnitsProduced ?? 0}
-          uptimeDate={dateRange?.from && dateRange?.to ? 
-            `${new Intl.DateTimeFormat('en-GB').format(dateRange.from)} - ${new Intl.DateTimeFormat('en-GB').format(dateRange.to)}` :
-            dateRange?.from ? new Intl.DateTimeFormat('en-GB').format(dateRange.from) : ''}
-          uptimePercent={aggregatedMetrics?.healthPercent ?? 0}
-        />
-        <MachinesInNeed
-          count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
-          onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
-        />
-        <AmountOfMachines amountOfMachines={machines.length}/>
-        <HealthStatus
-          healthPercent={aggregatedMetrics?.healthPercent ?? 0}
-          healthiestMachineCode={healthiestMachineCode}
-        />
-        {Object.values(downtimeRecords).length > 0 && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
-      </div>
+      {user?.role === "MANAGER" &&
+        <div className={'flex gap-6 flex-wrap'}>
+          <WelcomeCard/>
+          <ScrapStats
+            count={aggregatedMetrics?.totalScrap ?? 0}
+            percentage={siteMetrics[0]?.scrapPercentageChange ?? 0}
+          />
+          <ProductionTracking
+            unitsByMachine={aggregatedMetrics?.selectedMachineUnits ?? 0}
+            machineCode={selectedMachine?.code ?? ''}
+            unitsOnSite={aggregatedMetrics?.totalUnitsProduced ?? 0}
+            uptimeDate={dateRange?.from && dateRange?.to ?
+              `${new Intl.DateTimeFormat('en-GB').format(dateRange.from)} - ${new Intl.DateTimeFormat('en-GB').format(dateRange.to)}` :
+              dateRange?.from ? new Intl.DateTimeFormat('en-GB').format(dateRange.from) : ''}
+            uptimePercent={aggregatedMetrics?.healthPercent ?? 0}
+          />
+          <AmountOfMachines amountOfMachines={machines.length}/>
+          <HealthStatus
+            healthPercent={aggregatedMetrics?.healthPercent ?? 0}
+            healthiestMachineCode={healthiestMachineCode}
+          />
+          {Object.values(downtimeRecords).length > 0 && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
+        </div>
+      }
+      {user?.role === "TECHNICIAN" &&
+          <MachinesInNeed
+              count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+              onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
+          />
+      }
     </div>
   </>);
 }
