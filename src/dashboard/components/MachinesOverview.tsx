@@ -9,7 +9,7 @@ interface Props {
   filteredMachines: Machine[];
 }
 
-export default function MachinesOverviewCard({ filteredMachines }: Props) {
+export default function MachinesOverview({ filteredMachines }: Props) {
   const { t } = useTranslation();
   const getMachineStatusLabel = useEnumLabel<typeof machineStatus>('machineStatus');
   const getProductionStatusLabel = useEnumLabel<typeof productionStatus>('productionStatus');
@@ -23,7 +23,7 @@ export default function MachinesOverviewCard({ filteredMachines }: Props) {
 
   return (
     <div className="bg-white rounded-2xl shadow p-8 mt-2 w-full max-w-4xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6">{t('machinesOverview')}</h2>
+      <h2 className="text-2xl font-bold mb-6 text-left">{t('machinesOverview')}</h2>
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>

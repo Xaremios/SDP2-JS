@@ -166,5 +166,8 @@
   "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
   "showMachinesInNood": "Toon machines in nood",
   "allMachineStatuses": "Alle machinestatussen",
-  "machinesOverview": "Overzicht machines"
+  "machinesOverview": "Overzicht machines",
+  "noReasonForMaintenance": "Er werd geen reden voorzien voor dit onderhoud.",
+  "maintenanceHistory": "Historie onderhouden",
+  "recentMaintenances": "Recentste onderhouden"
 }

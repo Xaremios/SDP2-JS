@@ -1,6 +1,6 @@
 import {WelcomeCard} from '@/dashboard/components/WelcomeCard.tsx';
 import useSWR from 'swr';
-import {getAll, getById} from '@/api';
+import {getAll, getById, getAllWithCount} from '@/api';
 import {Site, SiteMetric} from '@/types/site.ts';
 import {useContext, useEffect, useMemo, useState} from 'react';
 import MetricFiltersManager from '@/dashboard/components/MetricFiltersManager.tsx';
@@ -17,7 +17,9 @@ import {MachinesInNeed} from '@/dashboard/components/MachinesInNeed.tsx';
 import {useNavigate} from 'react-router-dom';
 import {UserContext} from '@/contexts/Auth.context';
 import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersManager.tsx';
-import MachinesOverviewCard from '@/dashboard/components/MachinesOverviewCard';
+import MachinesOverview from '@/dashboard/components/MachinesOverview.tsx';
+import {MaintenanceHistory} from '@/dashboard/components/MaintenanceHistory.tsx';
+import {Maintenance} from "@/types/maintenance.ts";
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -139,6 +141,10 @@ export function Dashboard() {
     return selectedStatus.value === 'ALL' ? machines : machines.filter(m => m.productionstatus === selectedStatus.value);
   }, [machines, selectedStatus]);
 
+  const {
+    data: technicianMaintenances = { items: [], totalCount: 0 },
+  } = useSWR<{ items: Maintenance[]; totalCount: number }>(user?.role === 'TECHNICIAN' ? '/users/me/maintenances?page=1&amount=999999&filterLatest=false' : null, getAllWithCount);
+
   return (<>
     <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
@@ -201,10 +207,13 @@ export function Dashboard() {
                   count={machines.filter(m => m.productionstatus === 'NEEDS_MAINTENANCE').length}
                   onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
               />
-              <MachinesOverviewCard filteredMachines={filteredMachines}/>
+              <MachinesOverview filteredMachines={filteredMachines}/>
+              <MaintenanceHistory
+            maintenances={technicianMaintenances.items}
+          />
           </div>
-            }
-          </div>
+        }
+    </div>
         </>);
       }
 
