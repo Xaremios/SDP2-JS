@@ -7,6 +7,7 @@ import { hasRole } from '@/lib/utils';
 import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../../../utils/role';
+import { useTranslation } from 'react-i18next';
 
 type DataTableFiltersProps = {
   filterActive: boolean
@@ -22,12 +23,14 @@ DataTableFiltersProps) {
     onFilterActiveChange(checked);
   };
 
+  const { t } = useTranslation();
+
   const { user } = React.useContext(UserContext);
 
   return (
     <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
       <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
-        <h1 className="text-3xl font-bold mb-0">%%Overzicht sites</h1>
+        <h1 className="text-3xl font-bold mb-0">{t('overviewSites')}</h1>
         {(hasRole(user, role.MANAGER.toUpperCase()) || hasRole(user, role.ADMINISTRATOR.toUpperCase())) && (
           <Link to="/sites/new">
             <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">
@@ -38,7 +41,7 @@ DataTableFiltersProps) {
       </div>
       <div className="flex items-center justify-center lg:justify-end gap-4 mt-8 lg:mt-0 w-full">
         <div className="flex items-center space-x-2">
-          <span className="text-sm">%%Actief: </span>
+          <span className="text-sm">{t('active')}: </span>
           <Switch
             checked={filterActive}
             onCheckedChange={toggleActiveFilter}

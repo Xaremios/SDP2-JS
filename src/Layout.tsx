@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/Auth.context';
 import Navbar from './navbar/Navbar';
+import Footer from './footer/Footer';
 
 export function Layout() {
   const location = useLocation();
@@ -14,6 +15,7 @@ export function Layout() {
       <main className={`${!isLoginPage ? 'mt-25 bg-gray-50 min-h-[87vh]' : 'bg-gray-50 min-h-[87vh]'}`}>
         {!isLoginPage && <Navbar />}
         <Outlet />
+        {!isLoginPage && <Footer />}
       </main>
     </AuthProvider>
   );

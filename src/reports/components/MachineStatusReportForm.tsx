@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import {useEffect, useState} from 'react';
 import { z } from 'zod';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import useSWR from 'swr';
@@ -30,7 +31,8 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Link } from 'react-router-dom';
-/*import AsyncData from '@/components/AsyncData';*/
+import AsyncData from '@/components/AsyncData';
+import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
   site_id: z.number({
@@ -44,24 +46,40 @@ const formSchema = z.object({
 export default function MachineStatusReportForm() {
 
   const {
-    data:sites,
-    /*error: sitesError,
-    isLoading: sitesLoading,*/
-  } = useSWR<Site[]>('sites', getAll);
+    data: sites = [],
+    error: sitesError,
+    isLoading: sitesLoading,
+  } = useSWR<Site[]>('sites/overview', getAll);
+
+  const [selectedSite, setSelectedSite] = useState<Site>();
+  useEffect(() => {
+    if (sites.length > 0 && !selectedSite) {
+      setSelectedSite(sites[0]);
+    }
+  }, [sitesLoading, selectedSite, sites]);
 
   const {
-    data:machines,
-    /*error: sitesError,
-    isLoading: sitesLoading,*/
-  } = useSWR<Machine[]>('machines', getAll);
+    data: machines = [],
+    error: machinesError,
+    isLoading: machinesLoading,
+  } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}/overview` : null, getAll);
+
+  const [selectedMachine, setSelectedMachine] = useState<Machine>();
+  useEffect(() => {
+    if (machines.length > 0 && !selectedMachine) {
+      setSelectedMachine(machines[0]);
+    }
+  }, [machinesLoading, selectedSite, selectedMachine, machines]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      site_id: undefined,
-      machine_id: undefined,
+      site_id: selectedSite?.id ?? undefined,
+      machine_id: selectedMachine?.id ?? undefined,
     },
   });
+
+  const { t } = useTranslation();
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log('rapport genereren ...');
@@ -69,137 +87,145 @@ export default function MachineStatusReportForm() {
   }
 
   return (
-    /*<AsyncData error={sitesError} loading={sitesLoading}>*/
-    <Form {...form}>
-      <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
-        </div>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
-            <FormField
-              control={form.control}
-              name="site_id"
-              render={({ field }) => (
-                <FormItem className="w-full">
-                  <FormLabel>Select a site</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant="outline"
-                          role="combobox"
-                          className={cn(
-                            'w-full justify-between',
-                            !field.value && 'text-muted-foreground',
-                          )}
-                        >
-                          {field.value
-                            ? sites.find((site) => site.id === field.value)?.name
-                            : 'Select site'}
-                          <ChevronsUpDown className="opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-full p-0">
-                      <Command>
-                        <CommandInput placeholder="Search site..." />
-                        <CommandList>
-                          <CommandEmpty>No site found.</CommandEmpty>
-                          <CommandGroup>
-                            {sites?.map((site) => (
-                              <CommandItem
-                                key={site.id}
-                                value={site.name}
-                                onSelect={() => field.onChange(site.id)}
-                              >
-                                {site.name}
-                                <Check
-                                  className={cn(
-                                    'ml-auto',
-                                    site.id === field.value ? 'opacity-100' : 'opacity-0',
-                                  )}
-                                />
-                              </CommandItem>
-                            ))}
-                          </CommandGroup>
-                        </CommandList>
-                      </Command>
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="machine_id"
-              render={({ field }) => (
-                <FormItem className="w-full">
-                  <FormLabel>Select a machine</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant="outline"
-                          role="combobox"
-                          className={cn(
-                            'w-full justify-between',
-                            !field.value && 'text-muted-foreground',
-                          )}
-                        >
-                          {field.value
-                            ? machines.find((machine) => machine.id === field.value)?.name
-                            : 'Select machine'}
-                          <ChevronsUpDown className="opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-full p-0">
-                      <Command>
-                        <CommandInput placeholder="Search machine..." />
-                        <CommandList>
-                          <CommandEmpty>No machine found.</CommandEmpty>
-                          <CommandGroup>
-                            {machines?.map((machine) => (
-                              <CommandItem
-                                key={machine.id}
-                                value={machine.name}
-                                onSelect={() => field.onChange(machine.id)}
-                              >
-                                {machine.name}
-                                <Check
-                                  className={cn(
-                                    'ml-auto',
-                                    machine.id === field.value ? 'opacity-100' : 'opacity-0',
-                                  )}
-                                />
-                              </CommandItem>
-                            ))}
-                          </CommandGroup>
-                        </CommandList>
-                      </Command>
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+    <AsyncData error={sitesError} loading={sitesLoading}>
+      <AsyncData error={machinesError} loading={machinesLoading}>
+        <Form {...form}>
+          <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
+            </div>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
+                <FormField
+                  control={form.control}
+                  name="site_id"
+                  render={({ field }) => (
+                    <FormItem className="w-full">
+                      <FormLabel>{t('selectSite')}</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                'w-full justify-between',
+                                !field.value && 'text-muted-foreground',
+                              )}
+                            >
+                              {field.value
+                                ? sites.find((site) => site.id === field.value)?.name
+                                : t('selectSite')}
+                              <ChevronsUpDown className="opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-full p-0">
+                          <Command>
+                            <CommandInput placeholder={t('searchSite')} />
+                            <CommandList>
+                              <CommandEmpty>{t('noSite')}</CommandEmpty>
+                              <CommandGroup>
+                                {sites?.map((site) => (
+                                  <CommandItem
+                                    key={site.id}
+                                    value={site.name}
+                                    onSelect={() => {
+                                      field.onChange(site.id);
+                                      setSelectedSite(site);
+                                    }}
+                                  >
+                                    {site.name}
+                                    <Check
+                                      className={cn(
+                                        'ml-auto',
+                                        site.id === field.value ? 'opacity-100' : 'opacity-0',
+                                      )}
+                                    />
+                                  </CommandItem>
+                                ))}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="machine_id"
+                  render={({ field }) => (
+                    <FormItem className="w-full">
+                      <FormLabel>{t('selectMachine')}</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                'w-full justify-between',
+                                !field.value && 'text-muted-foreground',
+                              )}
+                            >
+                              {field.value
+                                ? machines.find((machine) => machine.id === field.value)?.name
+                                : t('selectMachine')}
+                              <ChevronsUpDown className="opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-full p-0">
+                          <Command>
+                            <CommandInput placeholder={t('searchMachine')} />
+                            <CommandList>
+                              <CommandEmpty>{t('noMachine')}</CommandEmpty>
+                              <CommandGroup>
+                                {machines?.map((machine) => (
+                                  <CommandItem
+                                    key={machine.id}
+                                    value={machine.name}
+                                    onSelect={() => {
+                                      field.onChange(machine.id);
+                                      setSelectedMachine(machine);
+                                    }}
+                                  >
+                                    {machine.name}
+                                    <Check
+                                      className={cn(
+                                        'ml-auto',
+                                        machine.id === field.value ? 'opacity-100' : 'opacity-0',
+                                      )}
+                                    />
+                                  </CommandItem>
+                                ))}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className="flex justify-end mt-10">
+                <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
+                  <Link to={'/tools'}>{t('cancel')}</Link>
+                </Button>
+                <Button
+                  type="submit"
+                  className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
+                >
+                  {t('submit')}
+                </Button>
+              </div>
+            </form>
           </div>
-          <div className="flex justify-end mt-10">
-            <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
-              <Link to={'/tools'}>Cancel</Link>
-            </Button>
-            <Button
-              type="submit"
-              className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
-            >
-              Submit
-            </Button>
-          </div>
-        </form>
-      </div>
-    </Form>
-    /*</AsyncData>*/
+        </Form>
+      </AsyncData>
+    </AsyncData>
   );
 }

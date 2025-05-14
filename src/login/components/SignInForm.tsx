@@ -14,13 +14,23 @@ import { Input } from '@/components/ui/input.tsx';
 import {PasswordInput} from '@/login/components/PasswordInput.tsx';
 import {useNavigate} from 'react-router';
 import {useAuth} from '@/contexts/auth.ts';
+import { useTranslation } from 'react-i18next';
+import { useMemo } from 'react';
 
-const formSchema = z.object({
-  email: z.string().email({message: '%%Invalid email address'}),
-  password: z.string().min(1, { message: '%%Password cannot be empty' }),
-});
+function useFormSchema() {
+  const { t } = useTranslation();
+
+  return useMemo(() => z.object({
+    email: z.string().email({message: t('invalidEmailAddress')}),
+    password: z.string().min(1, { message: t('invalidPassword') }),
+  }), [t]);
+}
 
 export function SignInForm() {
+  const { t } = useTranslation();
+
+  const formSchema = useFormSchema();
+
   const { login, loading, error } = useAuth();
   const navigate = useNavigate();
 
@@ -50,7 +60,7 @@ export function SignInForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-gray-700 font-medium">%%Email</FormLabel>
+              <FormLabel className="text-gray-700 font-medium">{t('email')}</FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -67,7 +77,7 @@ export function SignInForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-gray-700 font-medium">%%Password</FormLabel>
+              <FormLabel className="text-gray-700 font-medium">{t('password')}</FormLabel>
               <FormControl>
                 <PasswordInput
                   autoComplete="current-password"
@@ -83,8 +93,8 @@ export function SignInForm() {
         {error && (
           <div className="text-red-600 text-sm text-center pt-2"
             data-cy='label_input_error'>
-            %%Incorrect email and password combination.<br/>
-            %%Please try again
+            {t('incorrectEmailAndPasswordCombination')}.<br/>
+            {t('pleaseTryAgain')}
           </div>
         )}
 
@@ -94,7 +104,7 @@ export function SignInForm() {
           type="submit"
           disabled={loading}
           data-cy='submit_btn'>
-          {loading ? '%%Logging in...' : '%%Log in'}
+          {loading ? t('loggingIn') + '...' : t('logIn')}
         </Button>
       </form>
     </Form>

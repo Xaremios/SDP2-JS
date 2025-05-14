@@ -5,14 +5,32 @@ import { UserContext } from '@/contexts/Auth.context';
 import * as React from 'react';
 import { role } from '../utils/role';
 import { Button } from '../components/ui/button';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import DelawareLogo from '@/assets/images/delaware-logo.png';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 export default function Navbar() {
-  
+  const { t } = useTranslation();
+
   const location = useLocation();
   const { user } = React.useContext(UserContext);
 
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [isAlertOpen, setIsAlertOpen] = React.useState(false);
   const toggleMenu = () => setMenuOpen(!menuOpen);
+
+  const handleLogout = () => {
+    window.location.href = '/logout';
+  };
 
   const menuItems = [
     {
@@ -24,21 +42,21 @@ export default function Navbar() {
               ? 'text-red-800'
               : 'text-black group-hover:text-red-700'
           }`} />
-          <span>%%Dashboard</span>
+          <span>{t('dashboard')}</span>
         </>
       ),
     },
     !hasRole(user, role.TECHNICIAN.toUpperCase()) && {
       to: '/sites',
-      label: '%%Sites',
+      label: t('sites'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
       to: '/tools',
-      label: '%%Tools',
+      label: t('tools'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {
       to: '/maintenances',
-      label: '%%Maintenances',
+      label: t('maintenances'),
     },
   ];
 
@@ -46,16 +64,19 @@ export default function Navbar() {
     <nav className='px-6 lg:px-18 w-full bg-white shadow-md z-50 fixed top-0 left-0'>
       <div className='mx-auto py-8 relative flex items-center justify-between'>
         <img 
-          src="../src/assets/images/delaware-logo.png" 
+          src={DelawareLogo}
           alt="delaware-logo"
           className="h-[20px] pl-6 md:pl-0"
         />
         <div className='flex-grow'></div>
 
-        <Button className='md:hidden bg-transparent shadow-none border-1 hover:bg-gray-100 transition-colors duration-200' onClick={toggleMenu}>
-          {menuOpen ? (<X className='w-6 h-6 text-black' />) : 
-            (<Menu className='w-6 h-6 text-black' />)}
-        </Button>
+        <div className='flex gap-3 md:hidden'>
+          <LanguageSwitcher />
+          <Button className='bg-transparent shadow-none border-1 hover:bg-gray-100 transition-colors duration-200' onClick={toggleMenu}>
+            {menuOpen ? (<X className='w-6 h-6 text-black' />) : 
+              (<Menu className='w-6 h-6 text-black' />)}
+          </Button>
+        </div>
 
         <ul className='hidden md:flex space-x-6 font-medium items-center'>
           {menuItems.map((menuItem) => 
@@ -74,14 +95,29 @@ export default function Navbar() {
 
         <ul className='hidden md:flex space-x-2 items-center ml-14'>
           <li>
+            <LanguageSwitcher />
+          </li>
+          <li>
             <Link to='/'>
               <Bell className='bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200'/>
             </Link>
           </li>
-          <li>
-            <Link to='/logout'>
-              <LogOut className='bg-red-700 p-2.5 h-9 w-9 rounded-full text-white hover:bg-red-800 transition-colors duration-200'/>
-            </Link>
+          <li className='items-end h-9 w-9'>
+            <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+              <AlertDialogTrigger>
+                <LogOut className='cursor-pointer bg-red-700 p-2.5 h-9 w-9 rounded-full text-white hover:bg-red-800 transition-colors duration-200'/>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogTitle>{t('askLogout')}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t('logoutAction')}
+                </AlertDialogDescription>
+                <div className='flex justify-end gap-4'>
+                  <AlertDialogCancel className='cursor-pointer' onClick={() => setIsAlertOpen(false)}>{t('cancel')}</AlertDialogCancel>
+                  <AlertDialogAction className='cursor-pointer' onClick={handleLogout}>{t('logout')}</AlertDialogAction>
+                </div>
+              </AlertDialogContent>
+            </AlertDialog>
           </li>
         </ul>
       </div>
@@ -111,11 +147,25 @@ export default function Navbar() {
                 <span>Notifications</span>
               </Link>
             </li>
-            <li>
-              <Link to='/logout' className='px-5 pt-5 border-t flex items-center space-x-2 text-red-700'>
-                <LogOut className='w-5 h-5' />
-                <span>Logout</span>
-              </Link>
+            <li className='cursor-pointer px-5 pt-5 border-t flex text-red-700'>
+              <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+                <AlertDialogTrigger>
+                  <div className='cursor-pointer flex items-center space-x-2'>
+                    <LogOut className='w-5 h-5'/>
+                    <span>{t('logout')}</span>
+                  </div>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogTitle>{t('askLogout')}</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {t('logoutAction')}
+                  </AlertDialogDescription>
+                  <div className='flex justify-end gap-4'>
+                    <AlertDialogCancel className='cursor-pointer' onClick={() => setIsAlertOpen(false)}>{t('cancel')}</AlertDialogCancel>
+                    <AlertDialogAction className='cursor-pointer' onClick={handleLogout}>{t('logout')}</AlertDialogAction>
+                  </div>
+                </AlertDialogContent>
+              </AlertDialog>
             </li>
           </ul>
         </div>

@@ -29,7 +29,8 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { Link } from 'react-router-dom';
-/*import AsyncData from '@/components/AsyncData';*/
+import AsyncData from '@/components/AsyncData';
+import { useTranslation } from 'react-i18next';
 
 const formSchema = z.object({
   site_id: z.number({
@@ -40,10 +41,10 @@ const formSchema = z.object({
 export default function MaintenanceArchiveForm() {
 
   const {
-    data:sites,
-    /*error: sitesError,
-    isLoading: sitesLoading,*/
-  } = useSWR<Site[]>('sites', getAll);
+    data: sites = [],
+    error: sitesError,
+    isLoading: sitesLoading,
+  } = useSWR<Site[]>('sites/overview', getAll);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,89 +53,91 @@ export default function MaintenanceArchiveForm() {
     },
   });
 
+  const { t } = useTranslation();
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log('rapport genereren ...');
     console.log(values);
   }
 
   return (
-    /*<AsyncData error={sitesError} loading={sitesLoading}>*/
-    <Form {...form}>
-      <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+    <AsyncData error={sitesError} loading={sitesLoading}>
+      <Form {...form}>
+        <div className="bg-white p-6 rounded-lg shadow-md w-full lg:w-[70%]">
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
+          </div>
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            <div className="flex flex-wrap w-full gap-4">
+              <FormField
+                control={form.control}
+                name="site_id"
+                render={({ field }) => (
+                  <FormItem className="w-full">
+                    <FormLabel>{t('selectSite')}</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            className={cn(
+                              'w-full justify-between',
+                              !field.value && 'text-muted-foreground',
+                            )}
+                          >
+                            {field.value
+                              ? sites.find((site) => site.id === field.value)?.name
+                              : t('selectSite')}
+                            <ChevronsUpDown className="opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-full p-0">
+                        <Command>
+                          <CommandInput placeholder={t('searchSite')} />
+                          <CommandList>
+                            <CommandEmpty>{t('noSite')}</CommandEmpty>
+                            <CommandGroup>
+                              {sites?.map((site) => (
+                                <CommandItem
+                                  key={site.id}
+                                  value={site.name}
+                                  onSelect={() => field.onChange(site.id)}
+                                >
+                                  {site.name}
+                                  <Check
+                                    className={cn(
+                                      'ml-auto',
+                                      site.id === field.value ? 'opacity-100' : 'opacity-0',
+                                    )}
+                                  />
+                                </CommandItem>
+                              ))}
+                            </CommandGroup>
+                          </CommandList>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="flex justify-end mt-10">
+              <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
+                <Link to={'/tools'}>{t('cancel')}</Link>
+              </Button>
+              <Button
+                type="submit"
+                className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
+              >
+                {t('submit')}
+              </Button>
+            </div>
+          </form>
         </div>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <div className="flex flex-wrap w-full gap-4">
-            <FormField
-              control={form.control}
-              name="site_id"
-              render={({ field }) => (
-                <FormItem className="w-full">
-                  <FormLabel>Select a site</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant="outline"
-                          role="combobox"
-                          className={cn(
-                            'w-full justify-between',
-                            !field.value && 'text-muted-foreground',
-                          )}
-                        >
-                          {field.value
-                            ? sites.find((site) => site.id === field.value)?.name
-                            : 'Select site'}
-                          <ChevronsUpDown className="opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-full p-0">
-                      <Command>
-                        <CommandInput placeholder="Search site..." />
-                        <CommandList>
-                          <CommandEmpty>No site found.</CommandEmpty>
-                          <CommandGroup>
-                            {sites?.map((site) => (
-                              <CommandItem
-                                key={site.id}
-                                value={site.name}
-                                onSelect={() => field.onChange(site.id)}
-                              >
-                                {site.name}
-                                <Check
-                                  className={cn(
-                                    'ml-auto',
-                                    site.id === field.value ? 'opacity-100' : 'opacity-0',
-                                  )}
-                                />
-                              </CommandItem>
-                            ))}
-                          </CommandGroup>
-                        </CommandList>
-                      </Command>
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-          <div className="flex justify-end mt-10">
-            <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
-              <Link to={'/tools'}>Cancel</Link>
-            </Button>
-            <Button
-              type="submit"
-              className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
-            >
-              Submit
-            </Button>
-          </div>
-        </form>
-      </div>
-    </Form>
-    /*</AsyncData>*/
+      </Form>
+    </AsyncData>
   );
 }

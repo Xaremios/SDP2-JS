@@ -2,9 +2,9 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
-import { columns as machineColumns } from '../components/MachinesTable/Columns';
-import { columns as maintenanceColumns } from '../components/MaintenancesTable/Columns';
-//import { machineStatus } from '@/utils/machineStatus.ts';
+import { useMachineColumns } from '../components/MachinesTable/Columns';
+import { useMaintenanceColumns } from '../components/MaintenancesTable/Columns';
+import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FilePenIcon } from 'lucide-react';
@@ -12,15 +12,22 @@ import { useDebounce } from 'use-debounce';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById, getAllWithCount } from '@/api';
+import { getById, getAllWithCount, save } from '@/api';
 import { Machine } from '@/types/machine';
 import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
+import { useTranslation } from 'react-i18next';
+import useSWRMutation from 'swr/mutation';
+import FloorPlanSvg from '@/assets/maps/plattegrond_site1.svg?raw';
+import FloorPlan from '../components/FloorPlan';
+import SitePlaceholder from '@/assets/images/site-placeholder.jpg';
 
 export default function SiteDetails() {
+  const { t } = useTranslation();
 
+  const maintenanceColumns = useMaintenanceColumns();
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
 
@@ -60,9 +67,16 @@ export default function SiteDetails() {
   } = useSWR(numericId ? `sites/${id}/machine/allRunning` : null, getById);
 
   const {
+    data: machinesFloorPlan,
+    isLoading: isLoadingMachinesFloorPlan,
+    error: errorMachinesFloorPlan,
+  } = useSWR(numericId ? `machines/sites/${id}/coordinates` : null, getById);
+
+  const {
     data: machineData,
     isLoading: isLoadingMachines,
     error: errorMachines,
+    mutate: mutateMachines,
   } = useSWR<{items: Machine[], totalCount: number}>(
     `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedMachineFilterString}&
 filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${machinePageIndex + 1}&amount=${machinePageSize}`,
@@ -84,7 +98,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
   const totalMaintenancesCount: number = maintenanceData?.totalCount ?? 0;
   const maintenancePageCount = Math.ceil(totalMaintenancesCount / maintenancePageSize);
 
-  /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
+  const { trigger: saveMachine, error: saveError } = useSWRMutation<void, unknown, string, {id?: number, status: machineStatus}>('machines', save);
+
+  const machineColumns = useMachineColumns(saveMachine, mutateMachines);
 
   // this should be an api call. right now this would need fetching of every single machine, which is not recommended
   // GET /api/site/1/machine/allRunning
@@ -136,16 +152,16 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
   return (
     <AsyncData
       loading={isLoadingSites || isLoadingAllRunning}
-      error={errorSites || errorAllRunning}
+      error={errorSites || errorAllRunning || saveError}
     >
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
-        <div className="lg:w-[40%] lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
+        <div className="lg:w-1/3 xl:w-1/4 bg-white lg:p-10 text-left flex flex-col">
           <div className="order-1 lg:order-2 w-full h-50 lg:h-80 bg-gray-300
               flex items-center justify-center text-gray-500">
             <img
               data-cy="site-image"
-              src="../../../src/assets/images/site-placeholder.jpg"
+              src={SitePlaceholder}
               alt="Description of image"
               className="w-full h-full object-cover"
             />
@@ -155,7 +171,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
               data-cy="go-back-button"
               onClick={() => window.history.back()}
               className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-            > ← %%Ga terug </button>
+            > ← {t('goBack')} </button>
 
             <div className="flex items-center pb-3 lg:pb-6">
               <h2 className="text-3xl font-bold">{site?.name}</h2>
@@ -179,7 +195,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
           <div className="order-3 lg:order-3 p-10 lg:p-0 lg:py-5 flex flex-col md:flex-row lg:flex-col">
             <div className="md:mr-auto lg:mr-0">
               <h3 className="text-sm text-gray-700 lg:pt-8 font-normal"
-                data-cy="responsible-heading">%%Verantwoordelijke:</h3>
+                data-cy="responsible-heading">{t('responsible')}:</h3>
               <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0
                 rounded-xl md:rounded-none">
                 <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center
@@ -198,8 +214,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
         <div className="p-10 lg:w-2/3 xl:w-3/4 bg-gray-50 lg:pb-10 pb-30">
           <Tabs defaultValue="machines">
             <TabsList className="flex space-x-4 mb-4">
-              <TabsTrigger value="machines">Machines</TabsTrigger>
-              <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
+              <TabsTrigger value="machines">{t('machines')}</TabsTrigger>
+              <TabsTrigger value="maintenances" data-cy="maintenance_tab">{t('maintenances')}</TabsTrigger>
+              <TabsTrigger value="floorplan">{t('floorplan')}</TabsTrigger>
             </TabsList>
 
             {/* Machines Tab Content */}
@@ -245,6 +262,15 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
                   pagination={maintenancePagination}
                   onPaginationChange={setMaintenancePagination}
                 />
+              </AsyncData>
+            </TabsContent>
+
+            {/* Floor Plan Tab Content */}
+            <TabsContent value="floorplan">
+              <AsyncData loading={isLoadingMachinesFloorPlan} error={errorMachinesFloorPlan}>
+                <div className='w-[100%] lg:w-[75%] xl:w-[55%] 2xl:w-[45%]'>
+                  <FloorPlan floorplanSvg={FloorPlanSvg} machines={machinesFloorPlan} siteId={id}></FloorPlan>
+                </div>
               </AsyncData>
             </TabsContent>
           </Tabs>

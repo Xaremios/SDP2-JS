@@ -20,6 +20,7 @@ import { EmptyState } from '../GeneralTable/EmptyState';
 import { Button } from '@/components/ui/button';
 
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 // Interfaces
 // ==========
@@ -46,6 +47,8 @@ export function DataTable<TData extends HasId, TValue>({
 
 }: DataTableProps<TData, TValue>) {
 
+  const { t } = useTranslation();
+
   const table = useReactTable({
     data,
     columns,
@@ -69,7 +72,7 @@ export function DataTable<TData extends HasId, TValue>({
       <div>
         <div className="rounded-md border bg-white border-none drop-shadow-lg drop-shadow-gray-100 w-full">
           <div className="px-7 py-5 text-xl font-bold border-b text-left pb-8">
-            %%Onderhouden
+            {t('maintenances')}
           </div>
           <Table className="mb-4 overflow-x-auto">
             <DataTableHeader headerGroups={table.getHeaderGroups()} />
@@ -106,7 +109,7 @@ export function DataTable<TData extends HasId, TValue>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            %%Previous
+            {t('previous')}
           </Button>
           <Button
             className="cursor-pointer"
@@ -115,7 +118,7 @@ export function DataTable<TData extends HasId, TValue>({
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            %%Next
+            {t('next')}
           </Button>
         </div>
       </div>

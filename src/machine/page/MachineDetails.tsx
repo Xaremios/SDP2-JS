@@ -5,8 +5,18 @@ import { getById, save } from '@/api';
 import { Button } from '@/components/ui/button';
 import useSWRMutation from 'swr/mutation';
 import { Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useEnumLabel } from '@/utils/useEnumLabel';
+import { machineStatus } from '@/utils/machineStatus';
+import { productionStatus } from '@/utils/productionStatus';
+import MachinePlaceholder from '@/assets/images/machine-placeholder.jpg';
 
 export default function MachineDetails() {
+  const { t } = useTranslation();
+
+  const getMachineStatusLabel = useEnumLabel<typeof machineStatus>('machineStatus');
+  const getProductionStatusLabel = useEnumLabel<typeof productionStatus>('productionStatus');
+
   const navigate = useNavigate();
 
   const { id } = useParams();
@@ -123,7 +133,7 @@ export default function MachineDetails() {
             <button
               onClick={() => window.history.back()}
               className="text-sm text-gray-300 hover:underline cursor-pointer font-medium pb-3"
-            > ← %%Ga terug </button>
+            > ← {t('goBack')} </button>
 
             {/* Title + technician */}
             <div className="flex pb-6">
@@ -133,7 +143,7 @@ export default function MachineDetails() {
                   'HEALTHY' ? 'bg-green-500' : 'bg-red-500'}`}
               data-cy="machine_status_circle"></div>
             </div>
-            <h3 className="text-sm text-gray-700 pt-6 font-normal">%%Technieker:</h3>
+            <h3 className="text-sm text-gray-700 pt-6 font-normal">{t('technician')}:</h3>
             <div className="flex items-center space-x-2 bg-gray-100 md:bg-transparent p-4 py-3 md:p-0 mt-4 md:mt-0 
                                 rounded-xl md:rounded-none">
               <div className="w-8 h-8 bg-red-700 text-red-300 rounded-sm flex items-center 
@@ -149,17 +159,17 @@ export default function MachineDetails() {
             {/* Code */}
             <hr className="my-6 border-t border-gray-200" />
             <p className="text-sm text-gray-400">
-              <span className="font-bold">%%Code</span>: {machine?.code}
+              <span className="font-bold">{t('code')}</span>: {machine?.code}
             </p>
 
             {/* Overall information */}
             <div className="mt-6 text-sm">
               <div className="grid grid-cols-2">
-                <span className="font-bold">Site:</span>
+                <span className="font-bold">{t('site')}:</span>
                 <span>{machine?.Site?.name || '—'}</span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Locatie:</span>
+                <span className="font-bold">{t('location')}:</span>
                 <p>
                   {machine?.Site?.street ? 
                     `${machine?.Site?.street ?? ''} 
@@ -171,36 +181,36 @@ export default function MachineDetails() {
                 </p>
               </div>
               <div className="grid grid-cols-2">
-                <span className="font-bold">Status:</span>
+                <span className="font-bold">{t('status')}:</span>
                 <span className="flex items-center">
                   <span className={`w-3 h-3 rounded-full mr-2 
                       ${statusColors[machine?.status ?? '']?.split(' ')[1] || 'bg-gray-300'}`}></span>
                   <span className={`font-bold 
                       ${statusColors[machine?.status ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
-                    {machine?.status || '—'}
+                    {getMachineStatusLabel(machine?.status) || '—'}
                   </span>
                 </span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Productiestatus:</span>
+                <span className="font-bold">{t('productionStatusLabel')}:</span>
                 <span className="flex items-center">
                   <span className={`w-3 h-3 rounded-full mr-2 
                       ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[1] || 'bg-gray-300'}`}>
                   </span>
                   <span className={`font-bold 
                       ${productionStatusColors[machine?.productionstatus ?? '']?.split(' ')[0] || 'text-gray-500'}`}>
-                    {machine?.productionstatus || '—'}
+                    {getProductionStatusLabel(machine?.productionstatus) || '—'}
                   </span>
                 </span>
               </div>
               <div className="grid grid-cols-2 pb-4">
-                <span className="font-bold">Uptime:</span>
+                <span className="font-bold">{t('uptime')}:</span>
                 <span className="text-red-500 font-bold">
                   {machine?.last_downtime ? formatUptime(machine.last_downtime) : '—'}
                 </span>
               </div>
               <div className="grid grid-cols-2">
-                <span className="font-bold">Laatste onderhoud:</span>
+                <span className="font-bold">{t('lastMaintenance')}:</span>
                 <span data-cy="machine_lmdate">
                   {lastMaintenance ? formatLastMaintenanceDate(lastMaintenance.maintenancedate) : '—'}</span>
               </div>
@@ -212,13 +222,13 @@ export default function MachineDetails() {
                 onClick={handleStart} 
                 className="text-md cursor-pointer bg-green-500 hover:bg-green-400 flex-1"
                 data-cy="machine_start_button">
-                %%Starten
+                {t('start')}
               </Button>
               <Button disabled={machine?.status !== 'RUNNING'} 
                 onClick={handleStop}
                 className="text-md cursor-pointer bg-red-500 hover:bg-red-400 flex-1"
                 data-cy="machine_stop_button">
-                %%Stoppen
+                {t('stop')}
               </Button>
             </div>
           </div>
@@ -235,7 +245,7 @@ export default function MachineDetails() {
               />
             ) : (
               <img
-                src="../../../src/assets/images/machine-placeholder.jpg"
+                src={MachinePlaceholder}
                 alt="Description of image"
                 className="w-full h-full object-cover"
                 data-cy="machine_img_placeholder"
@@ -244,7 +254,7 @@ export default function MachineDetails() {
             
             {/* Info */}
             <div className="text-left mt-20 xl:mt-17 px-15 xl:px-0">
-              <p className="font-bold mb-4">%%Productinfo:</p>
+              <p className="font-bold mb-4">{t('productInfo')}:</p>
               <p>{machine?.productinfo}</p>
             </div>
 
@@ -254,17 +264,17 @@ export default function MachineDetails() {
                     pt-15 lg:pt-7 lg:pb-7 text-center">
               <div className="flex gap-4 mb-4 lg:justify-start lg:items-start items-center justify-center">
                 <Info className="w-9 h-9 lg:w-12 lg:h-12 text-gray-500" />
-                <h2 className="font-bold text-2xl mr-2">Onderhoud nodig?</h2>
+                <h2 className="font-bold text-2xl mr-2">{t('maintenanceNeeded')}?</h2>
               </div>
               <p className="mb-7">
-                De machine heeft het laatste onderhoud gekregen <span 
+                {t('theLastTimeThisMachineHadMaintenanceWas')} <span
                   className="font-bold">
                   {lastMaintenance ? countDaysSinceLastMaintenance(lastMaintenance.maintenancedate) : '???'}
-                </span> dagen geleden.
+                </span> {t('daysAgo')}
               </p>
               <Button
                 className="text-md cursor-pointer bg-blue-500 hover:bg-blue-400 w-full mb-3">
-                %%Onderhoud aanvragen
+                {t('requestMaintenance')}
               </Button>
               <Button data-cy="maintenance_view_button"
                 className="text-sm font-bold underline text-black bg-transparent 
@@ -274,7 +284,7 @@ export default function MachineDetails() {
                   e.stopPropagation();
                 }}
               >
-                %%Laatste onderhoud bekijken 
+                {t('viewLastMaintenance')}
               </Button>
             </div>
           </div>

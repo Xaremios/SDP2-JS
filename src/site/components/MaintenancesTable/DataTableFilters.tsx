@@ -2,6 +2,8 @@ import { SearchIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { maintenanceStatus } from '@/utils/maintenanceStatus';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useTranslation } from 'react-i18next';
+import { useEnumLabel } from '@/utils/useEnumLabel';
 
 type DataTableFiltersProps = {
   filterLatest: boolean
@@ -20,16 +22,19 @@ export function DataTableFilters({
   onFilterStringChange,
   onFilterMaintenanceStatusChange,
 }: DataTableFiltersProps) {
+  const { t } = useTranslation();
   const statusOptions = Object.values(maintenanceStatus);
 
   const toggleLatestFilter = (checked: boolean) => {
     onFilterLatestChange(checked);
   };
 
+  const getMaintenanceStatusLabel = useEnumLabel<typeof maintenanceStatus>('maintenanceStatus');
+
   return (
     <div className="flex items-center justify-center lg:justify-between py-4 space-x-9 flex-col lg:flex-row mb-7">
       <div className="flex items-center justify-center lg:justify-start gap-4 w-full mr-0">
-        <h1 className="text-3xl font-bold mb-0">%%Overzicht onderhouden</h1>
+        <h1 className="text-3xl font-bold mb-0">{t('overviewMaintenances')}</h1>
       </div>
       <div className="flex items-center justify-center lg:justify-end gap-4 mt-8 lg:mt-0 w-full">
         {/* Status + per machine together md and up */}
@@ -49,7 +54,7 @@ export function DataTableFilters({
           </div>
           {/* Status filter */}
           <div className="flex items-center space-x-2 w-full lg:w-auto">
-            <span className="text-sm">%%Status: </span>
+            <span className="text-sm">{t('status')}: </span>
             <select
               value={filterMaintenanceStatus}
               onChange={(e) => onFilterMaintenanceStatusChange(String(e.target.value))}
@@ -57,10 +62,10 @@ export function DataTableFilters({
                       focus:text-black w-full lg:w-auto"
               data-cy="maintenance_status_input"
             >
-              <option value="">%%Alle statussen</option>
+              <option value="">{t('allStatuses')}</option>
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {getMaintenanceStatusLabel(status)}
                 </option>
               ))}
             </select>
@@ -73,7 +78,7 @@ export function DataTableFilters({
               onCheckedChange={toggleLatestFilter}
               data-cy="maintenance_checkbox"
             />
-            <label htmlFor="per-machine" className="text-sm">%%Per machine</label>
+            <label htmlFor="per-machine" className="text-sm">{t('perMachine')}</label>
           </div>
         </div>
       </div>

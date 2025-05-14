@@ -1,13 +1,17 @@
+import { useTranslation } from 'react-i18next';
+
 export function Greeting() {
+  const { t } = useTranslation();
+
   const currentHour = new Date().getHours();
   let greeting: string;
 
   if (currentHour < 12) {
-    greeting = '%%Good morning!';
+    greeting = t('goodMorning') + '!';
   } else if (currentHour < 18) {
-    greeting = '%%Good afternoon!';
+    greeting = t('goodAfternoon') + '!';
   } else {
-    greeting = '%%Good evening!';
+    greeting = t('goodEvening') + '!';
   }
 
   return (<span>{greeting}</span>);

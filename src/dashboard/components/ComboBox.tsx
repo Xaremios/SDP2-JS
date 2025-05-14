@@ -16,6 +16,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { useTranslation } from 'react-i18next';
 
 interface Value {
   id: number;
@@ -31,6 +32,8 @@ interface Props {
 export function ComboBox({values, selectedValue, setSelectedValue}: Props) {
   const [open, setOpen] = React.useState(false);
 
+  const { t } = useTranslation();
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -42,7 +45,7 @@ export function ComboBox({values, selectedValue, setSelectedValue}: Props) {
         >
           {selectedValue?.id
             ? values.find((value) => value.id === selectedValue.id)?.name
-            : '%%Select ...'}
+            : t('select')}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
@@ -50,7 +53,7 @@ export function ComboBox({values, selectedValue, setSelectedValue}: Props) {
         <Command>
           <CommandInput placeholder="Search framework..." />
           <CommandList>
-            <CommandEmpty>%%No values found.</CommandEmpty>
+            <CommandEmpty>{t('noValuesFound')}</CommandEmpty>
             <CommandGroup>
               {values.map((value) => (
                 <CommandItem

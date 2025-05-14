@@ -11,20 +11,23 @@ import {ProductionTracking} from '@/dashboard/components/ProductionTracking.tsx'
 import {HealthStatus} from '@/dashboard/components/HealthStatus.tsx';
 import {AmountOfMachines} from '@/dashboard/components/AmountOfMachines.tsx';
 import {DowntimeTracking} from '@/dashboard/components/DowntimeTracking.tsx';
+import { useTranslation } from 'react-i18next';
 
 export function Dashboard() {
+  const { t } = useTranslation();
+
   const {
     data: sites = [],
     error: sitesError,
     isLoading: sitesLoading,
-  } = useSWR<Site[]>('sites?page=1&amount=999999&filterActive=true&filterString=', getAll);
+  } = useSWR<Site[]>('sites/overview', getAll);
 
   const [selectedSite, setSelectedSite] = useState<Site>();
   useEffect(() => {
     if (sites.length > 0 && !selectedSite) {
       setSelectedSite(sites[0]);
     }
-  }, [sitesLoading]);
+  }, [sitesLoading, selectedSite, sites]);
 
   const {
     data: machines = [],
@@ -37,7 +40,7 @@ export function Dashboard() {
     if (machines.length > 0 && !selectedMachine) {
       setSelectedMachine(machines[0]);
     }
-  }, [machinesLoading, selectedSite]);
+  }, [machinesLoading, selectedSite, selectedMachine, machines]);
 
   const siteMetricDates = useSWR<number[]>(
     selectedSite ? `/sites/${selectedSite.id}/metric/dates` : null,
@@ -70,7 +73,7 @@ export function Dashboard() {
   const downtimeRecords = useMemo(() => computeDowntimeRecords(siteMetrics), [siteMetric]);
 
   return (<>
-    <title>%%Dashboard</title>
+    <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
       {/* Filters holder */}
       <AsyncData error={sitesError} loading={sitesLoading}>

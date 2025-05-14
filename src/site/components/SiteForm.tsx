@@ -36,31 +36,36 @@ import { Site } from '@/types/site';
 import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { UserContext } from '@/contexts/Auth.context';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: 'Username must be at least 2 characters.',
-  }),
-  responsible_id: z.number({
-    required_error: 'Please select a responsible',
-  }),
-  street: z.string({
-    required_error: 'Required field',
-  }),
-  streetnumber: z.coerce.number({
-    required_error: 'Required field',
-  }),
-  box: z.string().optional(),
-  zipcode: z.coerce.number({
-    required_error: 'Required field',
-  }),
-  city: z.string({
-    required_error: 'Required field',
-  }),
-  country: z.string({
-    required_error: 'Required field',
-  }),
-});
+const getFormSchema = (t: TFunction) =>
+  z.object({
+    name: z.string({
+      required_error: t('errors.required'),
+    }).min(2, {
+      message: t('errors.usernameMinLength', { min: 2 }),
+    }),
+    responsible_id: z.number({
+      required_error: t('errors.responsibleRequired'),
+    }),
+    street: z.string({
+      required_error: t('errors.required'),
+    }),
+    streetnumber: z.coerce.number({
+      required_error: t('errors.required'),
+    }),
+    box: z.string().optional(),
+    zipcode: z.coerce.number({
+      required_error: t('errors.required'),
+    }),
+    city: z.string({
+      required_error: t('errors.required'),
+    }),
+    country: z.string({
+      required_error: t('errors.required'),
+    }),
+  });
 
 const EMPTY_SITE = {
   id: undefined,
@@ -77,10 +82,12 @@ const EMPTY_SITE = {
 
 type propsType = {
   site: typeof EMPTY_SITE | Site | undefined,
-  saveSite: TriggerWithArgs<void, unknown, 'sites', { id: number | undefined }>,
+  saveSite: TriggerWithArgs<void, unknown, 'sites', { id?: number | undefined }>,
 };
 
 export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
 
   const { user } = useContext(UserContext);
@@ -88,6 +95,8 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
   const {
     data: responsibles = [],
   } = useSWR<User[]>('users?role=responsible', getAll);
+
+  const formSchema = getFormSchema(t);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -121,7 +130,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
     <Form {...form}>
       <div className="bg-white p-6 rounded-lg shadow-md lg:w-[70%]">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-left border-b-2 pb-5">Vul onderstaande gegevens in</h2>
+          <h2 className="text-xl font-bold text-left border-b-2 pb-5">{t('formAsk')}</h2>
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="flex flex-wrap w-full gap-4">
@@ -130,7 +139,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="name"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/3">
-                  <FormLabel>%%Name<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('name')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="name_input"/>
                   </FormControl>
@@ -143,7 +152,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="responsible_id"
               render={({ field }) => (
                 <FormItem className="flex flex-col w-full lg:w-1/2">
-                  <FormLabel>%%Responsible<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('responsible')}<span className="text-red-500">*</span></FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -160,7 +169,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
                             ? responsibles.find(
                               (responsible) => responsible.id === field.value,
                             )?.firstname
-                            : 'Select responsible'}
+                            : t('responsibleSelect')}
                           <ChevronsUpDown className="opacity-50" />
                         </Button>
                       </FormControl>
@@ -210,7 +219,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="street"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/3">
-                  <FormLabel>%%Street<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('street')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="street_input"/>
                   </FormControl>
@@ -223,7 +232,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="streetnumber"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%Nr<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('nr')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input 
                       type="number"
@@ -241,7 +250,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="box"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%Box</FormLabel>
+                  <FormLabel>{t('box')}</FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="box_input"/>
                   </FormControl>
@@ -256,7 +265,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="zipcode"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/5">
-                  <FormLabel>%%Zipcode<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('zipcode')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input 
                       type="number"
@@ -274,7 +283,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="city"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%City<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('city')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="city_input"/>
                   </FormControl>
@@ -287,7 +296,7 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               name="country"
               render={({ field }) => (
                 <FormItem className="w-full lg:w-1/4">
-                  <FormLabel>%%Country<span className="text-red-500">*</span></FormLabel>
+                  <FormLabel>{t('country')}<span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input {...field} data-cy="country_input"/>
                   </FormControl>
@@ -301,14 +310,14 @@ export default function SiteForm({ site = EMPTY_SITE, saveSite }: propsType) {
               className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none" 
               data-cy="cancel_edit"
             >
-              <Link to={'/sites'}>Cancel</Link>
+              <Link to={'/sites'}>{t('cancel')}</Link>
             </Button>
             <Button 
               type="submit" 
               className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
               data-cy="confirm_site"
             >
-              Submit
+              {t('submit')}
             </Button>
           </div>
         </form>
