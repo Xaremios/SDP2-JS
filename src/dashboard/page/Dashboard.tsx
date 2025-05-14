@@ -224,8 +224,8 @@ export function Dashboard() {
           <div className={'flex gap-6 flex-wrap'}>
             <WelcomeCard/>
             <MachinesInNeed
-                count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
-                onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
+              count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
+              onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
             />
             {user.role === 'TECHNICIAN' ?
               <>
