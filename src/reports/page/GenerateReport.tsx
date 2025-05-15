@@ -3,6 +3,7 @@ import MaintenanceArchiveForm from '../components/MaintenanceArchiveForm';
 import SiteReportForm from '../components/SiteReportForm';
 import MachineStatusReport from '../components/MachineStatusReportForm';
 import { useTranslation } from 'react-i18next';
+import MaintenanceReportForm from '../components/MaintenanceReportForm';
 import ReportFormBg from '@/assets/images/reportFormBG.png';
 
 export default function GenerateReport() {
@@ -19,7 +20,7 @@ export default function GenerateReport() {
       case 'machine':
         return <MachineStatusReport />;
       case 'maintenance':
-        return <div>{t('unknowForm')}</div>;
+        return <MaintenanceReportForm />;
       default:
         return <div>{t('unknownForm')}</div>;
     }
