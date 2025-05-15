@@ -11,7 +11,7 @@
     "thisSiteHas": "This site has",
     "machine": "Machine",
     "machines": "Machines",
-    "site": "site",
+    "site": "Site",
     "downtimeHours": "downtime (hours)",
     "amountOfHours": "amount of hours",
     "hours": "h",
@@ -20,9 +20,9 @@
     "inHours": "in hours",
     "downtimeTracking": "Downtime tracking",
     "basedOnDowntime": "based on downtime",
-    "healthiestMachine": "healthiest machine",
+    "healthiestMachine": "Healthiest machine",
     "of": "of",
-    "health": "health",
+    "health": "Health",
     "ofScrapOnTheSiteToday": "of scrap on the site today",
     "personalizeDashboard": "Personalize dashboard",
     "welcome": "Welcome",
@@ -40,14 +40,14 @@
     "goBack": "Go back",
     "requestMaintenance": "Request maintenance",
     "maintenances": "Maintenances",
-    "tools": "Tools",
+    "tools": "Reports",
     "sites": "Sites",
     "needsMaintenance": "Needs maintenance",
     "failing": "Failing",
     "healthy": "Healthy",
     "allStatuses": "All statuses",
-    "productionStatus": "Production status",
-    "status": "status",
+    "productionStatusLabel": "Production status",
+    "status": "Status",
     "active": "Active",
     "start/stop": "start/stop",
     "location": "Location",
@@ -139,5 +139,59 @@
         "recalibration": "Recalibration",
         "reset": "Reset",
         "other": "Other"
-    }
+    },
+    "askLogout": "Are you sure you want to log out?",
+    "logoutAction": "You will be logged out and redirected.",
+    "logout": "Log out",
+    "floorplan": "Floor plan",
+    "rights": "All rights reserved.",
+
+    "machineStatus": {
+        "RUNNING": "Running",
+        "STOPPED_AUTO": "Stopped (Auto)",
+        "STOPPED_MANUAL": "Stopped (Manual)",
+        "STARTABLE": "Startable",
+        "IN_MAINTENANCE": "In Maintenance"
+    },
+
+    "maintenanceStatus": {
+        "COMPLETED": "Completed",
+        "IN_PROGRESS": "In progress",
+        "SCHEDULED": "Scheduled"
+    },
+
+    "productionStatus": {
+        "HEALTHY": "Healthy",
+        "NEEDS_MAINTENANCE": "Needs maintenance",
+        "FAILING": "Failing"
+    },
+
+    "role": {
+        "administrator": "Administrator",
+        "manager": "Manager",
+        "responsible": "Responsible",
+        "technician": "Technician"
+    },
+
+    "responsibleSelect": "Select responsible",
+
+    "errors": {
+        "required": "Required field",
+        "responsibleRequired": "Please select a responsible",
+        "usernameMinLength": "Username must be at least {{min}} characters.",
+        "invalidNumber": "Invalid number"
+    },
+
+    "uptime": "Uptime",
+    "lastMaintenance": "Last maintenance",
+    "generateReport": "Generate report",
+    "formAsk": "Fill in the details below",
+    "editSite": "Edit site",
+    "addSite": "Add site",
+    "selectSite": "Select a site",
+    "searchSite": "Search site...",
+    "noSite": "No site found.",
+    "selectMachine": "Select a machine",
+    "searchMachine": "Search machine...",
+    "noMachine": "No machine found."
 }

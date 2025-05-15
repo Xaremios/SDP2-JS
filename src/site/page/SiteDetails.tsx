@@ -4,7 +4,7 @@ import { DataTable as MachineTable } from '../components/MachinesTable/Table';
 import { DataTable as MaintenanceTable } from '../components/MaintenancesTable/Table';
 import { useMachineColumns } from '../components/MachinesTable/Columns';
 import { useMaintenanceColumns } from '../components/MaintenancesTable/Columns';
-//import { machineStatus } from '@/utils/machineStatus.ts';
+import { machineStatus } from '@/utils/machineStatus.ts';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FilePenIcon } from 'lucide-react';
@@ -12,20 +12,21 @@ import { useDebounce } from 'use-debounce';
 
 import AsyncData from '@/components/AsyncData.tsx';
 import useSWR from 'swr';
-import { getById, getAllWithCount } from '@/api';
+import { getById, getAllWithCount, save } from '@/api';
 import { Machine } from '@/types/machine';
 import { Maintenance } from '@/types/maintenance';
 import { useEffect, useState } from 'react';
 import { DataTableFilters as MaintenanceDataTableFilters } from '../components/MaintenancesTable/DataTableFilters';
 import { DataTableFilters as MachineDataTableFilters } from '../components/MachinesTable/DataTableFilters';
 import { useTranslation } from 'react-i18next';
+import useSWRMutation from 'swr/mutation';
 import FloorPlanSvg from '@/assets/maps/plattegrond_site1.svg?raw';
 import FloorPlan from '../components/FloorPlan';
+import SitePlaceholder from '@/assets/images/site-placeholder.jpg';
 
 export default function SiteDetails() {
   const { t } = useTranslation();
 
-  const machineColumns = useMachineColumns();
   const maintenanceColumns = useMaintenanceColumns();
   const { id } = useParams();
   const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
@@ -75,6 +76,7 @@ export default function SiteDetails() {
     data: machineData,
     isLoading: isLoadingMachines,
     error: errorMachines,
+    mutate: mutateMachines,
   } = useSWR<{items: Machine[], totalCount: number}>(
     `/machines/sites/${id}?filterActive=${filterActive}&filterString=${debouncedMachineFilterString}&
 filterStatus=${filterStatus}&filterProductionStatus=${filterProductionStatus}&page=${machinePageIndex + 1}&amount=${machinePageSize}`,
@@ -96,7 +98,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
   const totalMaintenancesCount: number = maintenanceData?.totalCount ?? 0;
   const maintenancePageCount = Math.ceil(totalMaintenancesCount / maintenancePageSize);
 
-  /*const { trigger: saveMachine, error: saveError } = useSWRMutation('machines', save);*/
+  const { trigger: saveMachine, error: saveError } = useSWRMutation<void, unknown, string, {id?: number, status: machineStatus}>('machines', save);
+
+  const machineColumns = useMachineColumns(saveMachine, mutateMachines);
 
   // this should be an api call. right now this would need fetching of every single machine, which is not recommended
   // GET /api/site/1/machine/allRunning
@@ -148,7 +152,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
   return (
     <AsyncData
       loading={isLoadingSites || isLoadingAllRunning}
-      error={errorSites || errorAllRunning}
+      error={errorSites || errorAllRunning || saveError}
     >
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
@@ -157,7 +161,7 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
               flex items-center justify-center text-gray-500">
             <img
               data-cy="site-image"
-              src="../../../src/assets/images/site-placeholder.jpg"
+              src={SitePlaceholder}
               alt="Description of image"
               className="w-full h-full object-cover"
             />
@@ -210,9 +214,9 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
         <div className="p-10 lg:w-2/3 xl:w-3/4 bg-gray-50 lg:pb-10 pb-30">
           <Tabs defaultValue="machines">
             <TabsList className="flex space-x-4 mb-4">
-              <TabsTrigger value="machines">Machines</TabsTrigger>
-              <TabsTrigger value="maintenances" data-cy="maintenance_tab">Maintenances</TabsTrigger>
-              <TabsTrigger value="floorplan">Floor plan</TabsTrigger>
+              <TabsTrigger value="machines">{t('machines')}</TabsTrigger>
+              <TabsTrigger value="maintenances" data-cy="maintenance_tab">{t('maintenances')}</TabsTrigger>
+              <TabsTrigger value="floorplan">{t('floorplan')}</TabsTrigger>
             </TabsList>
 
             {/* Machines Tab Content */}

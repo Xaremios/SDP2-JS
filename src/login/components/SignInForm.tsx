@@ -102,9 +102,10 @@ export function SignInForm() {
           className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold p-6 rounded-full cursor-pointer
           text-lg"
           type="submit"
-          disabled={loading}
-          data-cy='submit_btn'>
-          {loading ? t('loggingIn') + '...' : t('logIn')}
+          loading={loading}
+          data-cy='submit_btn'
+        >
+          {t('logIn')}
         </Button>
       </form>
     </Form>

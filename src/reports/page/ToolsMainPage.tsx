@@ -1,6 +1,12 @@
 import { useMemo } from 'react';
 import ToolCard from '../components/ToolCard';
 import { useTranslation } from 'react-i18next';
+import PdfIcon from '@/assets/images/PDF-icon.png';
+import Tools1 from '@/assets/images/tools1.png';
+import Tools2 from '@/assets/images/tools2.png';
+import Tools3 from '@/assets/images/tools3.png';
+import Tools4 from '@/assets/images/tools4.png';
+import ToolsBg from '@/assets/images/toolsBG.png';
 
 function useToolCards() {
   const { t } = useTranslation();
@@ -11,8 +17,8 @@ function useToolCards() {
       title: t('maintenanceReport'),
       description: t('reportAfterExecutingAMaintenance'),
       accentColor: '#83B9FF',
-      iconSrc: '../../../src/assets/images/PDF-icon.png',
-      bgImage: '../../../src/assets/images/tools1.png',
+      iconSrc: PdfIcon,
+      bgImage: Tools1,
       gradientFrom: '#4284F1',
       gradientTo: '#255EBB',
     },
@@ -21,8 +27,8 @@ function useToolCards() {
       title: t('machineStatusReport'),
       description: t('viewOfAllMachineInformation'),
       accentColor: '#A683FF',
-      iconSrc: '../../../src/assets/images/PDF-icon.png',
-      bgImage: '../../../src/assets/images/tools2.png',
+      iconSrc: PdfIcon,
+      bgImage: Tools2,
       gradientFrom: '#7F42F1',
       gradientTo: '#6125BB',
     },
@@ -31,8 +37,8 @@ function useToolCards() {
       title: t('siteReport'),
       description: t('viewOfAllSiteInformation'),
       accentColor: '#FF8383',
-      iconSrc: '../../../src/assets/images/PDF-icon.png',
-      bgImage: '../../../src/assets/images/tools3.png',
+      iconSrc: PdfIcon,
+      bgImage: Tools3,
       gradientFrom: '#C32829',
       gradientTo: '#721007',
     },
@@ -41,8 +47,8 @@ function useToolCards() {
       title: t('reportArchive'),
       description: t('viewOfPastMaintenances'),
       accentColor: '#8FDE75',
-      iconSrc: '../../../src/assets/images/PDF-icon.png',
-      bgImage: '../../../src/assets/images/tools4.png',
+      iconSrc: PdfIcon,
+      bgImage: Tools4,
       gradientFrom: '#65AC52',
       gradientTo: '#116214',
     },
@@ -57,7 +63,7 @@ export default function ToolsMainPage() {
   return (
     <div className="p-6 lg:p-18 bg-gray-50 flex flex-col items-start justify-start text-left"
       style={{
-        backgroundImage: 'url("../../../src/assets/images/toolsBG.png")',
+        backgroundImage: ToolsBg,
         backgroundSize: '55%',
         backgroundPosition: 'right bottom',
         backgroundRepeat: 'no-repeat',

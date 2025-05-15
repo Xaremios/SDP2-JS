@@ -1,6 +1,6 @@
 import {Smile} from 'lucide-react';
 import {useEffect, useRef} from 'react';
-import Chart from 'chart.js/auto';
+import Chart, {ChartConfiguration, ScriptableContext} from 'chart.js/auto';
 import 'chartjs-adapter-date-fns';
 import { useTranslation } from 'react-i18next';
 
@@ -40,9 +40,12 @@ export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
   </div>;
 }
 
+type DowntimeDataPoint = { x: string; y: number };
+type DowntimeChartInstance = Chart<'bar', DowntimeDataPoint[]>;
+
 function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
-  const chartRef = useRef(null);
-  const chartInstanceRef = useRef(null);
+  const chartRef = useRef<HTMLCanvasElement>(null);
+  const chartInstanceRef = useRef<DowntimeChartInstance | null>(null);
 
   const { t } = useTranslation();
 
@@ -64,7 +67,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
       return;
     }
 
-    let hoursPerDay = [];
+    let hoursPerDay: DowntimeDataPoint[] = [];
     try {
       for (const [key, value] of Object.entries(downtimeRecords)) {
         const timestamp = parseInt(key, 10);
@@ -77,7 +80,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
           console.warn(`Invalid timestamp key found: ${key}`);
         }
       }
-      hoursPerDay.sort((a, b) => new Date(a.x) - new Date(b.x));
+      hoursPerDay.sort((a, b) => new Date(a.x).getTime() - new Date(b.x).getTime());
     } catch (error) {
       console.error('Error processing data:', error);
       hoursPerDay = [];
@@ -100,7 +103,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
       }],
     };
 
-    const config = {
+    const config: ChartConfiguration<'bar', DowntimeDataPoint[]> = {
       type: 'bar',
       data: data,
       options: {
@@ -110,7 +113,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
           onComplete: () => {
             delayed = true; 
           },
-          delay: (context) => {
+          delay: (context: ScriptableContext<'bar'>) => {
             let delay = 0;
             if (context.type === 'data' && context.mode === 'default' && !delayed) {
               delay = context.dataIndex * 30 + context.datasetIndex * 100;
