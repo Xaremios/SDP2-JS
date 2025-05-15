@@ -19,7 +19,7 @@ export default function GenerateReport() {
       case 'machine':
         return <MachineStatusReport />;
       case 'maintenance':
-            return <MaintenanceReportForm />;
+        return <MaintenanceReportForm />;
       default:
         return <div>{t('unknownForm')}</div>;
     }

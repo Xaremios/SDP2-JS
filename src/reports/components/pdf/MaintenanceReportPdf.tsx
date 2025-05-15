@@ -7,7 +7,7 @@ import {
   Image,
 } from '@react-pdf/renderer';
 import type { Machine, MachineMetricWithDate } from '@/types/machine';
-import {useTranslation} from "react-i18next";
+import {useTranslation} from 'react-i18next';
 
 const styles = StyleSheet.create({
   page: { padding: 20, fontSize: 11, lineHeight: 1.4 },
