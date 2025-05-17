@@ -162,6 +162,12 @@
     "noMachine": "No machine found.",
 
     "notification": {
-        "close": "Close"
+        "drawerTitle": "Notifications",
+        "close": "Sluiten",
+        "loading": "Loading...",
+        "error": "Loading error",
+        "empty": "No notifications",
+        "viewAll": "View all notifications",
+        "new": "New"
     }
 }

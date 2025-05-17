@@ -17,6 +17,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import {useNotification} from '@/contexts/NotificationContext.tsx';
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ export default function Navbar() {
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const [unreadCount, setUnreadCount] = React.useState(0);
+  const { openPanel } = useNotification();
 
   React.useEffect(() => {
     const fetchUnreadCount = async () => {
@@ -116,17 +118,22 @@ export default function Navbar() {
           <li>
             <LanguageSwitcher />
           </li>
+          <li>
+            <LanguageSwitcher />
+          </li>
           <li className="relative">
-            <Link to="/">
-              <div className="relative">
-                <Bell className="bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold h-5 w-5 flex items-center justify-center rounded-full">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
-                )}
-              </div>
-            </Link>
+            <button
+              onClick={openPanel}
+              aria-label={t('openNotifications')}
+              className="relative focus:outline-none"
+            >
+              <Bell className="bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold h-5 w-5 flex items-center justify-center rounded-full">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </button>
           </li>
 
           <li className='items-end h-9 w-9'>
