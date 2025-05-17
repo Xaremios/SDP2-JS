@@ -160,5 +160,12 @@
   "noSite": "Geen site gevonden.",
   "selectMachine": "Selecteer een machine",
   "searchMachine": "Zoek een machine...",
-  "noMachine": "Geen machine gevonden."
+  "noMachine": "Geen machine gevonden.",
+
+  "notification": {
+    "close": "Sluiten"
+  }
 }
+
+
+

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
-import {Notif} from '@/types/Notif.ts';
+import {Notif} from '@/types/notif.ts';
 
 type NotificationCardProps = {
   notification: Notif;

@@ -6,7 +6,7 @@ import {useSearchParams} from 'react-router-dom';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
 import AsyncData from '@/components/AsyncData.tsx';
 import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
-import {Notif} from '@/types/Notif.ts';
+import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 
 export default function NotificationsPage() {

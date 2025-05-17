@@ -159,5 +159,9 @@
     "noSite": "No site found.",
     "selectMachine": "Select a machine",
     "searchMachine": "Search machine...",
-    "noMachine": "No machine found."
+    "noMachine": "No machine found.",
+
+    "notification": {
+        "close": "Close"
+    }
 }
