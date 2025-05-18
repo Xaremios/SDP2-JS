@@ -14,7 +14,7 @@ export function PlannedMaintenances({ siteName, maintenances }: Props) {
     <div className="bg-white rounded-2xl shadow p-6 flex flex-col h-full">
       <h2 className="text-xl font-bold mb-1 text-left">{t('upcomingMaintenances')}</h2>
       <div className="text-gray-400 text-sm mb-4 text-left">{t('plannedServices')}</div>
-      <div className="flex flex-col gap-3 overflow-y-auto pr-1 max-h-64">
+      <div className="flex flex-col gap-3 overflow-y-auto pr-1 max-h-72">
         {maintenances.length === 0 ? (
           <div className="text-gray-400 text-center py-8">{t('noPlannedMaintenances')}</div>
         ) : (

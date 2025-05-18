@@ -33,11 +33,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { DatePicker } from '@/dashboard/components/DatePicker';
 import { User } from '@/types/user';
 import { useTranslation } from 'react-i18next';
 import { pdf } from '@react-pdf/renderer';
 import MaintenanceReportPdf from './pdf/MaintenanceReportPdf';
+import { DatePicker } from '@/components/DatePicker';
 
 const actionsList = [
   'actions.cleanMachine',

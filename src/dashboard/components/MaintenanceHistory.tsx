@@ -13,7 +13,7 @@ export function MaintenanceHistory({ maintenances }: Props) {
     <div className="bg-white rounded-2xl shadow p-6 flex flex-col h-full">
       <h2 className="text-xl font-bold mb-1 text-left">{t('maintenanceHistory')}</h2>
       <div className="text-gray-400 text-sm mb-4 text-left">{t('recentMaintenances')}</div>
-      <div className="flex flex-col gap-3 overflow-y-auto pr-1" style={{ maxHeight: '18em' }}>
+      <div className="flex flex-col gap-3 overflow-y-auto pr-1 max-h-72">
         {maintenances.map((maintenance) => (
           <div
             key={maintenance.id}
