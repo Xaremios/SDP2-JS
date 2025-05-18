@@ -185,7 +185,6 @@
 
   "uptime": "Uptime",
   "lastMaintenance": "Laatste onderhoud",
-  "generateReport": "Rapport genereren",
   "formAsk": "Vul onderstaande gegevens in",
   "editSite": "Site bijwerken",
   "addSite": "Site toevoegen",
@@ -194,5 +193,7 @@
   "noSite": "Geen site gevonden.",
   "selectMachine": "Selecteer een machine",
   "searchMachine": "Zoek een machine...",
-  "noMachine": "Geen machine gevonden."
+  "noMachine": "Geen machine gevonden.",
+  "incorrectEmailAndPasswordCombination": "Onjuiste combinatie van e-mailadres en wachtwoord",
+  "pleaseTryAgain": "Probeer opnieuw"
 }

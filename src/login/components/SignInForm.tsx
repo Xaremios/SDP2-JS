@@ -94,7 +94,7 @@ export function SignInForm() {
           <div className="text-red-600 text-sm text-center pt-2"
             data-cy='label_input_error'>
             {t('incorrectEmailAndPasswordCombination')}.<br/>
-            {t('pleaseTryAgain')}
+            {t('pleaseTryAgain')}.
           </div>
         )}
 
