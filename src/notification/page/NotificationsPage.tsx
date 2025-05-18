@@ -8,8 +8,11 @@ import AsyncData from '@/components/AsyncData.tsx';
 import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
 import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
+import {useTranslation} from 'react-i18next';
 
 export default function NotificationsPage() {
+  const { t } = useTranslation();
+
   const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL);
 
   const [filterString, setFilterString] = useState<string>('');
@@ -73,9 +76,9 @@ export default function NotificationsPage() {
           onFilterStringChange={setFilterString}
         />
         <AsyncData loading={notificationsLoading} error={notificationsError}>
-          <div>
+          <div className="flex flex-col gap-4">
             {notifications.length === 0 && !notificationsLoading && (
-              <div className="text-gray-400 mt-8">%%Geen notificaties gevonden.</div>
+              <div className="text-gray-400 mt-8"> {t('noNotifsFound')} </div>
             )}
             {notifications.map((notification) => (
               <NotificationCard
@@ -90,17 +93,17 @@ export default function NotificationsPage() {
                 onClick={() => setPagination({ ...pagination, pageIndex: pageIndex - 1 })}
                 disabled={pageIndex === 0}
               >
-                %%Vorige
+                {t('previous')}
               </button>
               <span>
-                %%Pagina {pageIndex + 1} van {pageCount}
+                {t('page')} {pageIndex + 1} van {pageCount}
               </span>
               <button
                 className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
                 onClick={() => setPagination({ ...pagination, pageIndex: pageIndex + 1 })}
                 disabled={pageIndex >= pageCount - 1}
               >
-                %%Volgende
+                {t('next')}
               </button>
             </div>
 

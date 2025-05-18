@@ -164,11 +164,18 @@
     "notification": {
         "drawerTitle": "Notifications",
         "openNotifications": "Open Notifications",
+        "allNotifs": "All notifications",
+        "status": "Status",
+        "unread": "Unread",
+        "read": "Read",
         "close": "Sluiten",
         "loading": "Loading...",
         "error": "Loading error",
         "empty": "No notifications",
         "viewAll": "View all notifications",
-        "new": "New"
+        "new": "New",
+        "page": "Page",
+        "all": "All",
+        "noNotifsFound": "No notifications found"
     }
 }

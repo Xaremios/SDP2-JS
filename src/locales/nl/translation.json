@@ -165,12 +165,19 @@
   "notification": {
     "drawerTitle": "Notificaties",
     "openNotifications": "Open Notificaties",
+    "allNotifs": "Alle notificaties",
+    "status": "status",
+    "unread": "Ongelezen",
+    "read": "Gelezen",
     "close": "Sluiten",
     "loading": "Bezig met laden...",
     "error": "Fout bij laden",
     "empty": "Geen notificaties",
     "viewAll": "Alle notificaties bekijken",
-    "new": "Nieuw"
+    "new": "Nieuw",
+    "page": "Pagina",
+    "all": "Alle",
+    "noNotifsFound": "Geen notificaties gevonden"
   }
 }
 
