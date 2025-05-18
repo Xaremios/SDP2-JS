@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "id": 3,
+      "active": true,
+      "name": "Test Brussels",
+      "box": null,
+      "city": "Brussel",
+      "country": "België",
+      "street": "Bourgetlaan",
+      "streetnumber": 50,
+      "zipcode": 1130,
+      "responsible": {
+          "id": 3,
+          "firstname": "Responsible",
+          "lastname": "Responsible",
+          "role": "RESPONSIBLE"
+      }
+    }
+  ]
+}

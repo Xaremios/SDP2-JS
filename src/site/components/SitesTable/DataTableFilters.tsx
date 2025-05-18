@@ -53,6 +53,7 @@ DataTableFiltersProps) {
             placeholder="Filter"
             onChange={(e) => onFilterStringChange(e.target.value)}
             value={filterString}
+            data-cy="site_search_input"
             className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500
               focus:ring-0 rounded-none pr-10"
           />
