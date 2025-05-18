@@ -305,7 +305,7 @@ describe('Maintenance detail', () => {
     cy.wait('@getMaintenanceDetails');
 
     cy.get('[data-cy=maintenance_details]').should('exist');
-    cy.get('[data-cy=maintenance_details_title]').contains('Onderhoud 3');
+    cy.get('[data-cy=maintenance_details_title]').contains('Maintenance 3');
     cy.get('[data-cy=maintenance_details_date]').contains('28 maart 2025');
     cy.get('[data-cy=maintenance_details_starttime]').contains('11u00');
     cy.get('[data-cy=maintenance_details_endtime]').contains('13u00');
