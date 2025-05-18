@@ -53,7 +53,7 @@ describe('Site Details Page', () => {
             cy.wait('@getSiteDetails');
 
             cy.get('[data-cy=go-back-button]').click();
-            cy.url().should('eq', 'http://localhost:5173/sites/1?page=1&amount=10');
+            cy.url().should('eq', 'http://localhost:5173/');
         });
 
         it('should navigate to the edit page when edit button is clicked', () => {

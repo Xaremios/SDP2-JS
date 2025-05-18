@@ -19,3 +19,9 @@ export interface Machine extends Entity {
   x: number | null;
   y: number | null;
 }
+
+export interface MachineMetricWithDate {
+  date: number;
+  unitsProduced: number;
+  downtimeHours: number;
+}
