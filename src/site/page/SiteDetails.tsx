@@ -149,6 +149,13 @@ status=${filterMaintenanceStatus}&page=${maintenancePageIndex + 1}&amount=${main
     setMaintenancePagination({ pageIndex: mtPage - 1, pageSize: mtSize });
   }, []);
 
+  useEffect(() => {
+    const filterProductionStatusParam = searchParams.get('filterProductionStatus');
+    if (filterProductionStatusParam && filterProductionStatusParam !== filterProductionStatus) {
+      setFilterProductionStatus(filterProductionStatusParam);
+    }
+  }, []);
+
   return (
     <AsyncData
       loading={isLoadingSites || isLoadingAllRunning}

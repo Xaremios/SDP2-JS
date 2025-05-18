@@ -195,6 +195,17 @@
   "selectMachine": "Selecteer een machine",
   "searchMachine": "Zoek een machine...",
   "noMachine": "Geen machine gevonden.",
+  "machinesInNood": "Machines in nood",
+  "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
+  "showMachinesInNood": "Toon machines in nood",
+  "allMachineStatuses": "Alle machinestatussen",
+  "machinesOverview": "Overzicht machines",
+  "noReasonForMaintenance": "Er werd geen reden voorzien voor dit onderhoud.",
+  "maintenanceHistory": "Historie onderhouden",
+  "recentMaintenances": "Recentste onderhouden",
+  "upcomingMaintenances": "Aankomende onderhouden",
+  "plannedServices": "Geplande beurten",
+  "noPlannedMaintenances": "Geen geplande onderhouden.",
   "incorrectEmailAndPasswordCombination": "Onjuiste combinatie van e-mailadres en wachtwoord",
   "pleaseTryAgain": "Probeer opnieuw"
 }

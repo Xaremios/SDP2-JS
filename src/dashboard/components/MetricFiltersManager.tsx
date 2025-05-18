@@ -2,8 +2,8 @@ import {ComboBox} from '@/dashboard/components/ComboBox.tsx';
 import {Site} from '@/types/site.ts';
 import {Machine} from '@/types/machine.ts';
 import {DateRangePicker} from '@/dashboard/components/DateRangePicker.tsx';
-import { useTranslation } from 'react-i18next';
-import { DateRange } from 'react-day-picker';
+import {useTranslation} from 'react-i18next';
+import {DateRange} from 'react-day-picker';
 
 interface Props {
   sites: Site[];
@@ -18,7 +18,7 @@ interface Props {
   setDateRange: (dateRange: DateRange|undefined) => void;
 }
 
-export default function MetricFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, dateRange, setDateRange}: Props) {
+export default function MetricFiltersManager({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, dateRange, setDateRange}: Props) {
 
   const { t } = useTranslation();
 

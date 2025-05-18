@@ -146,6 +146,8 @@
     "logout": "Log out",
     "floorplan": "Floor plan",
     "rights": "All rights reserved.",
+    "allMachineStatuses": "All machine statuses",
+    "machinesOverview": "Machines overview",
 
     "machineStatus": {
         "RUNNING": "Running",
@@ -194,6 +196,15 @@
     "selectMachine": "Select a machine",
     "searchMachine": "Search machine...",
     "noMachine": "No machine found.",
+    "machinesInNood": "Machines in need",
+    "machinesInNoodSubtitle": "Number of machines that need maintenance.",
+    "showMachinesInNood": "Show machines in need",
+    "noReasonForMaintenance": "No reason was provided for this maintenance.",
+    "maintenanceHistory": "Maintenance history",
+    "recentMaintenances": "Most recent maintenances",
+    "upcomingMaintenances": "Upcoming maintenances",
+    "plannedServices": "Planned services",
+    "noPlannedMaintenances": "No planned maintenances.",
     "incorrectEmailAndPasswordCombination": "Incorrect email and password combination",
     "pleaseTryAgain": "Please try again"
 }
