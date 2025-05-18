@@ -120,9 +120,6 @@ export default function Navbar() {
           <li>
             <LanguageSwitcher />
           </li>
-          <li>
-            <LanguageSwitcher />
-          </li>
           <li className="relative">
             <button
               onClick={openPanel}
