@@ -3,7 +3,7 @@ import useSWR from 'swr';
 import {getAll, getAllWithCount, getById} from '@/api';
 import {Site, SiteMetric} from '@/types/site.ts';
 import {useContext, useEffect, useMemo, useState} from 'react';
-import MetricFiltersManager from '@/dashboard/components/MetricFiltersManager.tsx';
+import SiteMachineDateFilters from '@/dashboard/components/SiteMachineDateFilters.tsx';
 import AsyncData from '@/components/AsyncData.tsx';
 import {Machine} from '@/types/machine.ts';
 import {ScrapStats} from '@/dashboard/components/ScrapStats.tsx';
@@ -16,11 +16,12 @@ import {DateRange} from 'react-day-picker';
 import {MachinesInNeed} from '@/dashboard/components/MachinesInNeed.tsx';
 import {useNavigate} from 'react-router-dom';
 import {UserContext} from '@/contexts/Auth.context';
-import TechnicianFiltersManager from '@/dashboard/components/TechnicianFiltersManager.tsx';
+import SiteStatusFilters from '@/dashboard/components/SiteStatusFilters.tsx';
 import MachinesOverview from '@/dashboard/components/MachinesOverview.tsx';
 import {MaintenanceHistory} from '@/dashboard/components/MaintenanceHistory.tsx';
 import {Maintenance} from '@/types/maintenance.ts';
 import {PlannedMaintenances} from '@/dashboard/components/PlannedMaintenances';
+import {TopMachinesCard} from '@/dashboard/components/TopMachinesCard';
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -156,6 +157,14 @@ export function Dashboard() {
     getAllWithCount,
   );
 
+  const healthiestMachines = machines
+    .filter((machine) => machine.productionstatus === 'HEALTHY' && machine.status === 'RUNNING')
+    .slice(0, 5);
+
+  const failingMachines = machines
+    .filter((machine) => machine.productionstatus === 'FAILING' || machine.status !== 'RUNNING')
+    .slice(0, 5);
+
   return (<>
     <title>{t('dashboard')}</title>
     <div className={'p-10 flex gap-6 flex-col'}>
@@ -163,7 +172,7 @@ export function Dashboard() {
       <AsyncData error={sitesError} loading={sitesLoading}>
         <AsyncData error={machinesError} loading={machinesLoading}>
           <div>
-            {user?.role === 'MANAGER' ? <MetricFiltersManager
+            {user?.role === 'MANAGER' ? <SiteMachineDateFilters
               sites={sites} selectedSite={selectedSite}
               setSelectedSite={(site) => {
                 setSelectedSite(site);
@@ -172,7 +181,7 @@ export function Dashboard() {
               }} machines={machines}
               selectedMachine={selectedMachine} setSelectedMachine={setSelectedMachine}
               dateRange={dateRange} setDateRange={setDateRange}/> :
-              user?.role === 'TECHNICIAN' ? <TechnicianFiltersManager
+              user?.role === 'TECHNICIAN' || user?.role === 'RESPONSIBLE' ? <SiteStatusFilters
                 sites={sites}
                 selectedSite={selectedSite}
                 setSelectedSite={(site) => {
@@ -211,22 +220,40 @@ export function Dashboard() {
           {Object.values(downtimeRecords).length > 0 && <DowntimeTracking downtimeRecords={downtimeRecords}/>}
         </div>
       }
-      {user?.role === 'TECHNICIAN' &&
+      {(user?.role === 'TECHNICIAN' || user?.role === 'RESPONSIBLE') &&
           <div className={'flex gap-6 flex-wrap'}>
             <WelcomeCard/>
             <MachinesInNeed
               count={machines.filter((m) => m.productionstatus === 'NEEDS_MAINTENANCE').length}
               onShowMachines={() => selectedSite && navigate(`/sites/${selectedSite.id}?filterProductionStatus=NEEDS_MAINTENANCE`)}
             />
+            {user.role === 'TECHNICIAN' ?
+              <>
+                <MaintenanceHistory
+                  maintenances={technicianMaintenances.items}
+                />
+                <PlannedMaintenances
+                  siteName={selectedSite?.name ?? ''}
+                  maintenances={siteMaintenances.items
+                    .filter((maintenance) => new Date(maintenance.maintenancedate) > new Date(2020, 1, 1))}
+                />
+              </> :
+              <>
+                <TopMachinesCard
+                  title="healthiestMachines"
+                  subtitle="top5"
+                  machines={healthiestMachines}
+                  color="green"
+                />
+                <TopMachinesCard
+                  title="failingMachines"
+                  subtitle="worst5"
+                  machines={failingMachines}
+                  color="red"
+                />
+              </>
+            }
             <MachinesOverview filteredMachines={filteredMachines}/>
-            <MaintenanceHistory
-              maintenances={technicianMaintenances.items}
-            />
-            <PlannedMaintenances
-              siteName={selectedSite?.name ?? ''}
-              maintenances={siteMaintenances.items
-                .filter((maintenance) => new Date(maintenance.maintenancedate) > new Date(2020, 1, 1))}
-            />
           </div>
       }
     </div>

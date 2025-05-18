@@ -18,7 +18,7 @@ interface Props {
   setDateRange: (dateRange: DateRange|undefined) => void;
 }
 
-export default function MetricFiltersManager({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, dateRange, setDateRange}: Props) {
+export default function SiteMachineDateFilters({sites, selectedSite, setSelectedSite, machines, selectedMachine, setSelectedMachine, dateRange, setDateRange}: Props) {
 
   const { t } = useTranslation();
 

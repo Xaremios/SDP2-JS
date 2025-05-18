@@ -17,7 +17,7 @@ interface Props {
   setSelectedStatus: (status: StatusOption) => void;
 }
 
-export default function TechnicianFiltersManager({
+export default function SiteStatusFilters({
   sites,
   selectedSite,
   setSelectedSite,

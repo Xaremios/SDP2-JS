@@ -148,6 +148,11 @@
     "rights": "All rights reserved.",
     "allMachineStatuses": "All machine statuses",
     "machinesOverview": "Machines overview",
+    "healthiestMachines": "Healthiest machines",
+    "failingMachines": "Failing machines",
+    "top5": "Top 5",
+    "worst5": "Worst 5",
+    "noMachines": "No machines found.",
 
     "machineStatus": {
         "RUNNING": "Running",
@@ -206,5 +211,6 @@
     "plannedServices": "Planned services",
     "noPlannedMaintenances": "No planned maintenances.",
     "incorrectEmailAndPasswordCombination": "Incorrect email and password combination",
-    "pleaseTryAgain": "Please try again"
+    "pleaseTryAgain": "Please try again",
+    "search": "Search..."
 }
