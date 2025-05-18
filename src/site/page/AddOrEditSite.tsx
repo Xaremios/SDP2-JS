@@ -28,7 +28,7 @@ export default function AddOrEditSite() {
     <div 
       className="relative p-6 pb-20 lg:p-18 bg-gray-50"
       style={{
-        backgroundImage: SiteFormBg,
+        backgroundImage: `url(${SiteFormBg})`,
         backgroundSize: 'contain',
         backgroundPosition: 'right center',
         backgroundRepeat: 'no-repeat',
