@@ -5,8 +5,7 @@ import {Notif} from '@/types/notif.ts';
 import {useNotification} from '@/contexts/NotificationContext';
 import {useTranslation} from 'react-i18next';
 import {ArrowRight, Bell, X} from 'lucide-react';
-
-const fetcher = (url: string) => fetch(`${process.env.VITE_API_URL}/${url}`).then((res) => res.json());
+import {getAll} from '@/api';
 
 const NotificationPanel: React.FC = () => {
   const navigate = useNavigate();
@@ -14,24 +13,20 @@ const NotificationPanel: React.FC = () => {
 
   const { t } = useTranslation();
 
-  const { data, error, isLoading, mutate } = useSWR<{ items: Notif[] }>(
-    isPanelOpen ? 'notifications/recent-five' : null,
-    fetcher,
+  const { data : notifications, error, isLoading, mutate } = useSWR<Notif[]>(
+    isPanelOpen ? '/notifications/recent-five' : null,
+    getAll,
     {
       revalidateOnFocus: false,
       shouldRetryOnError: false,
     },
   );
 
-  console.log(data);
-  // Force fetch when panel opens
   useEffect(() => {
     if (isPanelOpen) {
-      mutate(); // trigger data fetch manually
+      mutate();
     }
   }, [isPanelOpen, mutate]);
-
-  const notifications = data?.items;
 
   return (
     <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
