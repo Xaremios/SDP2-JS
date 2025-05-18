@@ -31,8 +31,9 @@ export function NotificationCard({ notification, onClick }: NotificationCardProp
       onClick={onClick}
       className={clsx(
         'cursor-pointer bg-white rounded-lg shadow-lg border px-8 py-6 flex justify-between items-center hover:shadow-xl transition min-h-[140px]',
-        isRead && 'opacity-60 pointer-events-none',
+        isRead && 'opacity-60',
       )}
+
     >
       <div className="flex flex-col justify-center h-full flex-1">
         <p className="text-xs text-gray-400 text-center">{new Date(timestamp).toLocaleDateString()}</p>

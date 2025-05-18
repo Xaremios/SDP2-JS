@@ -14,6 +14,8 @@ import NotificationBackground from '@/assets/images/notificationBackground.png';
 export default function NotificationsPage() {
   const { t } = useTranslation();
 
+  const [selectedNotification, setSelectedNotification] = useState<Notif | null>(null);
+
   const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL);
 
   const [filterString, setFilterString] = useState<string>('');
@@ -80,7 +82,6 @@ export default function NotificationsPage() {
 
   return (
     <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen h-screen">
-      {/* Linkerhelft */}
       <div className="w-1/2 pr-8 h-full flex flex-col">
         <NotificationStatusFilter
           filterRead={filterRead}
@@ -97,10 +98,9 @@ export default function NotificationsPage() {
               <NotificationCard
                 key={notification.timestamp.toISOString()}
                 notification={notification}
-                onClick={() => {/*TODO*/}}
+                onClick={() => setSelectedNotification(notification)}
               />
             ))}
-            {/* Paginatie onderaan */}
             <div className="flex gap-2 items-center justify-center mt-4 self-center">
               <button
                 className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
@@ -123,15 +123,30 @@ export default function NotificationsPage() {
           </div>
         </AsyncData>
       </div>
-      {/* Rechterhelft */}
-      <div className="hidden md:flex flex-1 items-center justify-center">
-        <img
-          src={NotificationBackground}
-          alt="Notificatie illustratie"
-          className="w-full h-full object-cover"
-        />
-
+      <div className="hidden md:flex flex-1 flex-col p-6 border-l border-gray-300 bg-white overflow-auto">
+        {selectedNotification ? (
+          <>
+            <h2 className="text-xl font-semibold mb-4">{selectedNotification.title}</h2>
+            <p className="mb-2 text-gray-600">{selectedNotification.description}</p>
+            <p className="text-sm text-gray-400 mb-4">
+              {selectedNotification.timestamp.toLocaleString()}
+            </p>
+            <button
+              className="mt-auto self-start px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+              onClick={() => setSelectedNotification(null)}
+            >
+              {t('close')}
+            </button>
+          </>
+        ) : (
+          <img
+            src={NotificationBackground}
+            alt="Notificatie illustratie"
+            className="w-full h-full object-cover"
+          />
+        )}
       </div>
+
     </div>
 
   );
