@@ -11,7 +11,9 @@ interface Props {
 
 export function DowntimeTracking({iconSize = 32, downtimeRecords}: Props) {
   const downtimeRecordValues = Object.values(downtimeRecords);
-  const avgDowntime = downtimeRecordValues.reduce((sum, record) => sum + record) / downtimeRecordValues.length;
+  const avgDowntime = downtimeRecordValues.length > 0 
+    ? downtimeRecordValues.reduce((sum, record) => sum + record) / downtimeRecordValues.length 
+    : 0;
   const avgDowntimeHours = Math.floor(avgDowntime);
   const avgDowntimeMinutes = Math.round((avgDowntime - avgDowntimeHours) * 60);
 
@@ -152,7 +154,7 @@ function DowntimeChart({downtimeRecords}: Pick<Props, 'downtimeRecords'>) {
       }
     };
 
-  }, []);
+  }, [downtimeRecords]);
 
   return (
     <div style={{height: '23em'}}>

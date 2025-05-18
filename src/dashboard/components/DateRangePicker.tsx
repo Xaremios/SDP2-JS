@@ -2,6 +2,7 @@
 
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon } from 'lucide-react';
+import { DateRange } from 'react-day-picker';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -15,11 +16,11 @@ import { useTranslation } from 'react-i18next';
 import { nl, enUS } from 'date-fns/locale';
 
 interface Props {
-  date: Date|undefined;
-  setDate: (date: Date|undefined) => void;
+  dateRange: DateRange | undefined;
+  setDateRange: (dateRange: DateRange | undefined) => void;
 }
 
-export function DatePicker({date, setDate}: Props) {
+export function DateRangePicker({dateRange, setDateRange}: Props) {
   const { t, i18n } = useTranslation();
 
   const locale = i18n.language === 'nl' ? nl : enUS;
@@ -31,19 +32,30 @@ export function DatePicker({date, setDate}: Props) {
           variant={'outline'}
           className={cn(
             'justify-start text-left font-normal cursor-pointer',
-            !date && 'text-muted-foreground',
+            !dateRange && 'text-muted-foreground',
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
-          {date ? format(date, 'PPP', { locale }) : <span>{t('pickADate')}</span>}
+          {dateRange?.from ? (
+            dateRange.to ? (
+              <>
+                {format(dateRange.from, 'LLL dd, y', { locale })} - {format(dateRange.to, 'LLL dd, y', { locale })}
+              </>
+            ) : (
+              format(dateRange.from, 'LLL dd, y', { locale })
+            )
+          ) : (
+            <span>{t('pickDateRange')}</span>
+          )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0">
+      <PopoverContent className="w-auto p-0" align="start">
         <Calendar
-          mode="single"
-          selected={date}
-          onSelect={setDate}
+          mode="range"
+          selected={dateRange}
+          onSelect={setDateRange}
           initialFocus
+          numberOfMonths={2}
         />
       </PopoverContent>
     </Popover>
