@@ -9,6 +9,7 @@ import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
 import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 import {useTranslation} from 'react-i18next';
+import NotificationBackground from '@/assets/images/notificationBackground.png';
 
 export default function NotificationsPage() {
   const { t } = useTranslation();
@@ -38,10 +39,22 @@ export default function NotificationsPage() {
     getAllWithCount,
   );
 
-  const notifications: Notif[] = (data?.items ?? []).map((n) => ({
-    ...n,
-    timestamp: new Date(n.timestamp),
-  }));
+  const notificationsRaw: Notif[] = (data?.items ?? []).map((n) => {
+    const timestamp = new Date(n.timestamp);
+    const isNew = Date.now() - timestamp.getTime() < 24 * 60 * 60 * 1000;
+
+    return {
+      ...n,
+      timestamp,
+      isNew,
+    };
+  });
+
+  const notifications = notificationsRaw.filter((n) => {
+    if (filterRead === 'NEW') return n.isNew;
+    return true;
+  });
+
   const totalCount: number = data?.totalCount ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize);
 
@@ -66,9 +79,9 @@ export default function NotificationsPage() {
   }, [searchParams]);
 
   return (
-    <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen">
-      {/*links*/}
-      <div className="flex-1 max-w-lg">
+    <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen h-screen">
+      {/* Linkerhelft */}
+      <div className="w-1/2 pr-8 h-full flex flex-col">
         <NotificationStatusFilter
           filterRead={filterRead}
           filterString={filterString}
@@ -76,9 +89,9 @@ export default function NotificationsPage() {
           onFilterStringChange={setFilterString}
         />
         <AsyncData loading={notificationsLoading} error={notificationsError}>
-          <div className="flex flex-col gap-4">
+          <div className="flex-1 flex flex-col overflow-y-auto gap-4 pr-2">
             {notifications.length === 0 && !notificationsLoading && (
-              <div className="text-gray-400 mt-8"> {t('noNotifsFound')} </div>
+              <div className="text-gray-400 mt-8">{t('notification.noNotifsFound')}</div>
             )}
             {notifications.map((notification) => (
               <NotificationCard
@@ -87,7 +100,8 @@ export default function NotificationsPage() {
                 onClick={() => {/*TODO*/}}
               />
             ))}
-            <div className="flex gap-2 items-center mt-4">
+            {/* Paginatie onderaan */}
+            <div className="flex gap-2 items-center justify-center mt-4 self-center">
               <button
                 className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
                 onClick={() => setPagination({ ...pagination, pageIndex: pageIndex - 1 })}
@@ -106,18 +120,19 @@ export default function NotificationsPage() {
                 {t('next')}
               </button>
             </div>
-
           </div>
         </AsyncData>
       </div>
-      {/*rechts*/}
+      {/* Rechterhelft */}
       <div className="hidden md:flex flex-1 items-center justify-center">
         <img
-          src="/bell-illustration.svg"
+          src={NotificationBackground}
           alt="Notificatie illustratie"
-          className="max-w-xs"
+          className="w-full h-full object-cover"
         />
+
       </div>
     </div>
+
   );
 }

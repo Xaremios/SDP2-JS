@@ -19,17 +19,17 @@ export function NotificationStatusFilter({
 
   const statusOptions = [
     { value: '', label: t('notification.all') },
-    { value: 'unread', label: t('notification.unread') },
-    { value: 'read', label: t('notification.read') },
-    { value: 'new', label: t('notification.new') },
+    { value: 'UNREAD', label: t('notification.unread') },
+    { value: 'READ', label: t('notification.read') },
+    { value: 'NEW', label: t('notification.new') },
   ];
 
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-      <h1 className="text-2xl font-bold">Alle notificaties</h1>
+      <h1 className="text-2xl font-bold">{t('notification.allNotifs')}</h1>
       <div className="flex items-center gap-3">
         <div className="flex items-center space-x-2 w-full lg:w-auto">
-          <span className="text-sm">Status:</span>
+          <span className="text-sm">{t('notification.status')}:</span>
           <select
             value={filterRead}
             onChange={(e) => onFilterReadChange(e.target.value)}
