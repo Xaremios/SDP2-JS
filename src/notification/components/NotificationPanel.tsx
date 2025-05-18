@@ -21,7 +21,7 @@ const NotificationPanel: React.FC = () => {
   return (
     <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
       <div
-        className={`fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-100' : 'opacity-0'}`}
+        className={`fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-30' : 'opacity-0'}`}
         onClick={closePanel}
       />
       <aside
