@@ -184,7 +184,6 @@
 
     "uptime": "Uptime",
     "lastMaintenance": "Last maintenance",
-    "generateReport": "Generate report",
     "formAsk": "Fill in the details below",
     "editSite": "Edit site",
     "addSite": "Add site",
@@ -193,5 +192,7 @@
     "noSite": "No site found.",
     "selectMachine": "Select a machine",
     "searchMachine": "Search machine...",
-    "noMachine": "No machine found."
+    "noMachine": "No machine found.",
+    "incorrectEmailAndPasswordCombination": "Incorrect email and password combination",
+    "pleaseTryAgain": "Please try again"
 }
