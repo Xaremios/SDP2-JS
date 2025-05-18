@@ -33,7 +33,7 @@ DataTableFiltersProps) {
         <h1 className="text-3xl font-bold mb-0">{t('overviewSites')}</h1>
         {(hasRole(user, role.MANAGER.toUpperCase()) || hasRole(user, role.ADMINISTRATOR.toUpperCase())) && (
           <Link to="/sites/new">
-            <Button className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">
+            <Button data-cy="site_add_btn" className="cursor-pointer w-7.5 h-7.5 bg-red-700 text-white hover:bg-red-800">
               <PlusIcon></PlusIcon>
             </Button>
           </Link>
@@ -53,6 +53,7 @@ DataTableFiltersProps) {
             placeholder="Filter"
             onChange={(e) => onFilterStringChange(e.target.value)}
             value={filterString}
+            data-cy="site_search_input"
             className="bg-white border-0 border-b border-gray-300 focus:border-b-blue-500
               focus:ring-0 rounded-none pr-10"
           />

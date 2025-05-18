@@ -3,13 +3,13 @@ import mockSites from '../fixtures/sites.json';
 describe('Sites list', () => {
 
   beforeEach(() => {
-    cy.login('responsible@example.com', 'kaas');
+    cy.login('manager@example.com', 'kaas');
   });
 
   it('should show the sites', () => {
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
@@ -23,14 +23,20 @@ describe('Sites list', () => {
   it('should show all sites containing "test" in name', () => {
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
+    cy.intercept(
+      'GET', 
+      '/api/sites?filterActive=true&filterString=test&page=1&amount=10', 
+      { fixture: 'sites_filter_search.json' },
+    ).as('getFilteredSites');
+
     cy.visit('http://localhost:5173/sites');
     cy.wait('@getSites');
-
     cy.get('[data-cy=site_search_input]').type('test');
+    cy.wait('@getFilteredSites');
     cy.get('[data-cy=site]').should('have.length',1);
   });
 
@@ -44,7 +50,7 @@ describe('Sites list', () => {
   it('should navigate to site details when clicking a row', () => {
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
@@ -58,7 +64,7 @@ describe('Sites list', () => {
   it('should have an "Add site" button that navigates to the create form', () => {
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
@@ -72,7 +78,7 @@ describe('Sites list', () => {
   it('should filter active sites when toggle is switched', () => {
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
@@ -88,7 +94,7 @@ describe('Sites list', () => {
   it('should show a loading indicator for a very slow response', () => {
     cy.intercept(
       'GET',
-      '/api/sites',
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10',
       (req) => {
         req.on('response', (res) => {
           res.setDelay(1000);
@@ -105,7 +111,7 @@ describe('Sites list', () => {
   it('should show an error if the API call fails', () => {
     cy.intercept(
       'GET',
-      '/api/sites',
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10',
       {
         statusCode: 500,
         body: {
