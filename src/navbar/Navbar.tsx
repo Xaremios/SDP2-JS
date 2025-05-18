@@ -3,6 +3,7 @@ import {Bell, House, LogOut, Menu, X} from 'lucide-react';
 import {hasRole} from '@/lib/utils';
 import {UserContext} from '@/contexts/Auth.context';
 import * as React from 'react';
+import {useEffect} from 'react';
 import {role} from '../utils/role';
 import {Button} from '../components/ui/button';
 import {useTranslation} from 'react-i18next';
@@ -18,6 +19,8 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import {useNotification} from '@/contexts/NotificationContext.tsx';
+import {getAllWithCount} from '@/api';
+import useSWR from 'swr';
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -32,24 +35,25 @@ export default function Navbar() {
   const [unreadCount, setUnreadCount] = React.useState(0);
   const { openPanel } = useNotification();
 
-  React.useEffect(() => {
-    const fetchUnreadCount = async () => {
-      try {
-        const response = await fetch('/api/notifications/unread-count', {
-          credentials: 'include',
-        });
-        const data = await response.json();
-        setUnreadCount(data.count);
-      } catch (error) {
-        console.error('Error fetching unread notification count:', error);
-      }
-    };
+  const { data: unreadData, error } = useSWR<{ count: number }>(
+    '/notifications/unread-count',
+    getAllWithCount,
+    {
+      refreshInterval: 60000,
+    },
+  );
 
-    fetchUnreadCount();
+  useEffect(() => {
+    if (error) {
+      console.error('Error fetching unread notification count:', error);
+    }
+  }, [error]);
 
-    const interval = setInterval(fetchUnreadCount, 60000);
-    return () => clearInterval(interval);
-  }, []);
+  useEffect(() => {
+    if (unreadData) {
+      setUnreadCount(unreadData.count);
+    }
+  }, [unreadData]);
 
   const handleLogout = () => {
     window.location.href = '/logout';
