@@ -212,5 +212,6 @@
   "worst5": "Slechtste 5",
   "noMachines": "Geen machines gevonden.",
   "incorrectEmailAndPasswordCombination": "Onjuiste combinatie van e-mailadres en wachtwoord",
-  "pleaseTryAgain": "Probeer opnieuw"
+  "pleaseTryAgain": "Probeer opnieuw",
+  "search": "Zoek..."
 }

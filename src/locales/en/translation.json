@@ -211,5 +211,6 @@
     "plannedServices": "Planned services",
     "noPlannedMaintenances": "No planned maintenances.",
     "incorrectEmailAndPasswordCombination": "Incorrect email and password combination",
-    "pleaseTryAgain": "Please try again"
+    "pleaseTryAgain": "Please try again",
+    "search": "Search..."
 }

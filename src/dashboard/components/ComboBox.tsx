@@ -51,7 +51,7 @@ export function ComboBox({values, selectedValue, setSelectedValue}: Props) {
       </PopoverTrigger>
       <PopoverContent className="p-0">
         <Command>
-          <CommandInput placeholder="Search framework..." />
+          <CommandInput placeholder={t("search")} />
           <CommandList>
             <CommandEmpty>{t('noValuesFound')}</CommandEmpty>
             <CommandGroup>
