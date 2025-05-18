@@ -10,7 +10,7 @@ import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 
 export default function NotificationsPage() {
-  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL.toString());
+  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL);
 
   const [filterString, setFilterString] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
@@ -25,17 +25,25 @@ export default function NotificationsPage() {
     data,
     error: notificationsError,
     isLoading: notificationsLoading,
-  } = useSWR(
-    `notifications?${filterRead ? `status=${filterRead}&` : ''}search=${debouncedFilterString}&page=${pageIndex + 1}&amount=${pageSize}`,
+  } = useSWR<{ items: Notif[]; totalCount: number }>(
+    (() => {
+      let query = `notifications?filterString=${debouncedFilterString}&page=${pageIndex + 1}&amount=${pageSize}`;
+      if (filterRead === 'READ') query += '&isRead=true';
+      else if (filterRead === 'UNREAD') query += '&isRead=false';
+      return query;
+    })(),
     getAllWithCount,
   );
 
-  const notifications : Notif[] = data?.items ?? [];
+  const notifications: Notif[] = (data?.items ?? []).map((n) => ({
+    ...n,
+    timestamp: new Date(n.timestamp),
+  }));
   const totalCount: number = data?.totalCount ?? 0;
   const pageCount = Math.ceil(totalCount / pageSize);
 
   const [searchParams, setSearchParams] = useSearchParams();
-
+  
   useEffect(() => {
     setSearchParams({
       page: (pageIndex + 1).toString(),

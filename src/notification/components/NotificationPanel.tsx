@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import useSWR from 'swr';
 import {useNavigate} from 'react-router-dom';
 import {Notif} from '@/types/notif.ts';
@@ -6,17 +6,32 @@ import {useNotification} from '@/contexts/NotificationContext';
 import {useTranslation} from 'react-i18next';
 import {ArrowRight, Bell, X} from 'lucide-react';
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
+const fetcher = (url: string) => fetch(`${process.env.VITE_API_URL}/${url}`).then((res) => res.json());
 
 const NotificationPanel: React.FC = () => {
   const navigate = useNavigate();
   const { isPanelOpen, closePanel } = useNotification();
+
   const { t } = useTranslation();
 
-  const { data: notifications, error, isLoading } = useSWR<Notif[]>(
-    isPanelOpen ? '/api/notifications/recent-five' : null,
+  const { data, error, isLoading, mutate } = useSWR<{ items: Notif[] }>(
+    isPanelOpen ? 'notifications/recent-five' : null,
     fetcher,
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: false,
+    },
   );
+
+  console.log(data);
+  // Force fetch when panel opens
+  useEffect(() => {
+    if (isPanelOpen) {
+      mutate(); // trigger data fetch manually
+    }
+  }, [isPanelOpen, mutate]);
+
+  const notifications = data?.items;
 
   return (
     <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
@@ -42,14 +57,12 @@ const NotificationPanel: React.FC = () => {
             <X className="text-white w-5 h-5" />
           </button>
         </div>
-        {/* Notificaties */}
         <div className="overflow-y-auto p-4 space-y-4" style={{ maxHeight: 'calc(100vh - 120px)' }}>
           {isLoading && <div>{t('notification.loading')}</div>}
           {error && <div>{t('notification.error')}</div>}
           {notifications && notifications.length === 0 && <div>{t('notification.empty')}</div>}
           {notifications &&
                         notifications.map((notif) => {
-                          // Badge en styling op basis van isRead en isNew
                           let badge = null;
                           let cardStyle = '';
                           if (notif.isNew) {
@@ -96,7 +109,6 @@ const NotificationPanel: React.FC = () => {
                           );
                         })}
         </div>
-        {/* Footer */}
         <div className="p-4 border-t">
           <button
             className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"

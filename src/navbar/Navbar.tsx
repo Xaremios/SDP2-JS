@@ -35,7 +35,9 @@ export default function Navbar() {
   React.useEffect(() => {
     const fetchUnreadCount = async () => {
       try {
-        const response = await fetch('/api/notifications/unread-count');
+        const response = await fetch('/api/notifications/unread-count', {
+          credentials: 'include',
+        });
         const data = await response.json();
         setUnreadCount(data.count);
       } catch (error) {

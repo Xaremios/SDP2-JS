@@ -163,6 +163,7 @@
 
     "notification": {
         "drawerTitle": "Notifications",
+        "openNotifications": "Open Notifications",
         "close": "Sluiten",
         "loading": "Loading...",
         "error": "Loading error",

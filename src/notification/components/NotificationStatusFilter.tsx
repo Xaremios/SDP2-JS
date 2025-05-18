@@ -25,7 +25,6 @@ export function NotificationStatusFilter( {filterRead, filterString, onFilterRea
             className="border rounded px-2 py-2 bg-white cursor-pointer text-gray-400 [&>option]:text-black
           focus:text-black w-full lg:w-auto"
           >
-            <option value="">%%Alle statussen</option>
             {statusOptions.map((status) => (
               <option key={status} value={status}>
                 {status}

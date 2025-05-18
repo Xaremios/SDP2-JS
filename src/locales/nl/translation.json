@@ -164,6 +164,7 @@
 
   "notification": {
     "drawerTitle": "Notificaties",
+    "openNotifications": "Open Notificaties",
     "close": "Sluiten",
     "loading": "Bezig met laden...",
     "error": "Fout bij laden",
