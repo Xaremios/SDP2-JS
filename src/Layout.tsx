@@ -1,7 +1,10 @@
-import { Outlet, useLocation } from 'react-router-dom';
-import { AuthProvider } from './contexts/Auth.context';
+import {Outlet, useLocation} from 'react-router-dom';
+import {AuthProvider} from './contexts/Auth.context';
 import Navbar from './navbar/Navbar';
 import Footer from './footer/Footer';
+import NotificationPopup from '@/notification/components/NotificationPopup.tsx';
+import NotificationPanel from '@/notification/components/NotificationPanel.tsx';
+import {NotificationProvider} from './contexts/NotificationContext';
 
 export function Layout() {
   const location = useLocation();
@@ -12,10 +15,19 @@ export function Layout() {
   // making it so the AuthProvider is rendered within the Router context
   // which is required as AuthProvider uses `useNavigate()`
     <AuthProvider>
+
       <main className={`${!isLoginPage ? 'mt-25 bg-gray-50 min-h-[87vh]' : 'bg-gray-50 min-h-[87vh]'}`}>
-        {!isLoginPage && <Navbar />}
-        <Outlet />
-        {!isLoginPage && <Footer />}
+        <NotificationProvider>
+          {!isLoginPage && <Navbar />}
+          {!isLoginPage && (
+            <>
+              <NotificationPopup />
+              <NotificationPanel/>
+            </>
+          )}
+          <Outlet />
+          {!isLoginPage && <Footer />}
+        </NotificationProvider>
       </main>
     </AuthProvider>
   );
