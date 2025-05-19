@@ -101,7 +101,7 @@ export default function NotificationsPage() {
 
   return (
     <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen h-screen">
-      <div className="w-1/2 pr-8 h-full flex flex-col">
+      <div className="w-full md:w-1/2 pr-0 md:pr-8 h-full flex flex-col items-center md:items-start">
         <NotificationStatusFilter
           filterRead={filterRead}
           filterString={filterString}
@@ -142,11 +142,11 @@ export default function NotificationsPage() {
           </div>
         </AsyncData>
       </div>
-      <div className="hidden md:flex flex-1 flex-col p-6 border-l border-gray-300 bg-white overflow-auto">
+      <div className="hidden md:flex flex-1 items-center justify-center">
         <img
           src={NotificationBackground}
           alt="Notificatie illustratie"
-          className="w-full h-full object-cover"
+          className="max-w-full max-h-[500px] object-contain"
         />
       </div>
 

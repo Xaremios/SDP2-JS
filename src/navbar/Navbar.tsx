@@ -24,7 +24,6 @@ import useSWR from 'swr';
 
 export default function Navbar() {
   const { t } = useTranslation();
-
   const location = useLocation();
   const { user } = React.useContext(UserContext);
 
@@ -58,6 +57,10 @@ export default function Navbar() {
   const handleLogout = () => {
     window.location.href = '/logout';
   };
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   const menuItems = [
     {
@@ -179,7 +182,7 @@ export default function Navbar() {
             )}
 
             <li className='pt-5 border-t mt-5'>
-              <Link to='/' className='px-5 flex items-center space-x-2 text-blue-600'>
+              <Link to='/notifications' className='px-5 flex items-center space-x-2 text-blue-600'>
                 <Bell className='w-5 h-5' />
                 <span>Notifications</span>
               </Link>
