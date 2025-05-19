@@ -12,9 +12,12 @@ export function Layout() {
   // making it so the AuthProvider is rendered within the Router context
   // which is required as AuthProvider uses `useNavigate()`
     <AuthProvider>
-      <main className={`${!isLoginPage ? 'mt-25 bg-gray-50 min-h-[87vh]' : 'bg-gray-50 min-h-[87vh]'}`}>
+      <main style={!isLoginPage ? { minHeight: 'calc(100vh - 100px)' } : {}} 
+        className={`${!isLoginPage ? 'mt-25 bg-gray-50 flex flex-col justify-between' : 'bg-gray-50 min-h-[87vh]'}`}>
         {!isLoginPage && <Navbar />}
-        <Outlet />
+        <div className='flex-1'>
+          <Outlet />
+        </div>
         {!isLoginPage && <Footer />}
       </main>
     </AuthProvider>
