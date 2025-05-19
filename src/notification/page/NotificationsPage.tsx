@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {useDebounce} from 'use-debounce';
 import useSWR from 'swr';
-import {getAllWithCount} from '@/api';
+import {getAllWithCount, save} from '@/api';
 import {useSearchParams} from 'react-router-dom';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
 import AsyncData from '@/components/AsyncData.tsx';
@@ -11,6 +11,7 @@ import {NotificationStatusFilter} from '@/notification/components/NotificationSt
 import {useTranslation} from 'react-i18next';
 import NotificationBackground from '@/assets/images/notificationBackground.png';
 import {useNavigate} from 'react-router';
+import useSWRMutation from 'swr/mutation';
 
 export default function NotificationsPage() {
   const { t } = useTranslation();
@@ -80,6 +81,23 @@ export default function NotificationsPage() {
     );
   }, [searchParams]);
 
+  type UpdateNotificationArgs = {
+    id: number;
+    isRead: boolean;
+  };
+
+  const { trigger: markAsRead } = useSWRMutation<void, unknown, 'notifications', UpdateNotificationArgs>(
+    'notifications',
+    save,
+  );
+
+  async function handleNotificationClick(notification: Notif) {
+    if (!notification.isRead) {
+      await markAsRead({ id: notification.id, isRead: true });
+    }
+    navigate(`/sites/${notification.site_id}`);
+  }
+
   return (
     <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen h-screen">
       <div className="w-1/2 pr-8 h-full flex flex-col">
@@ -98,7 +116,7 @@ export default function NotificationsPage() {
               <NotificationCard
                 key={notification.timestamp.toISOString()}
                 notification={notification}
-                onClick={() =>  navigate(`/sites/${notification.site_id}`)}
+                onClick={() => handleNotificationClick(notification)}
               />
             ))}
             <div className="flex gap-2 items-center justify-center mt-4 self-center">

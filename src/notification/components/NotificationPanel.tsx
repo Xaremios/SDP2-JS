@@ -5,7 +5,8 @@ import {Notif} from '@/types/notif.ts';
 import {useNotification} from '@/contexts/NotificationContext';
 import {useTranslation} from 'react-i18next';
 import {ArrowRight, Bell, X} from 'lucide-react';
-import {getAll} from '@/api';
+import {getAll, save} from '@/api';
+import useSWRMutation from 'swr/mutation';
 
 const NotificationPanel: React.FC = () => {
   const navigate = useNavigate();
@@ -32,35 +33,52 @@ const NotificationPanel: React.FC = () => {
     return () => document.body.classList.remove('overflow-hidden');
   }, [isPanelOpen, mutate]);
 
-  return (
-    <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
-      <div
-        className={`fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-30' : 'opacity-0'}`}
-        onClick={closePanel}
-      />
-      <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-lg transition-transform duration-300 ${isPanelOpen ? 'translate-x-0' : 'translate-x-full'}`}
-        role="dialog"
-        aria-modal="true"
-      >
-        <div className="flex items-center justify-between p-4 border-b">
-          <div className="flex items-center gap-2">
-            <Bell className="text-black w-5 h-5" />
-            <span className="font-bold text-lg">{t('notification.drawerTitle')}</span>
+    type UpdateNotificationArgs = {
+      id: number;
+      isRead: boolean;
+    };
+
+    const { trigger: markAsRead } = useSWRMutation<void, unknown, 'notifications', UpdateNotificationArgs>(
+      'notifications',
+      save,
+    );
+
+    async function handleNotificationClick(notification: Notif) {
+      if (!notification.isRead) {
+        await markAsRead({ id: notification.id, isRead: true });
+      }
+      navigate(`/sites/${notification.site_id}`);
+    }
+
+    return (
+      <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
+        <div
+          className={`fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-30' : 'opacity-0'}`}
+          onClick={closePanel}
+        />
+        <aside
+          className={`fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-lg transition-transform duration-300 ${isPanelOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="flex items-center justify-between p-4 border-b">
+            <div className="flex items-center gap-2">
+              <Bell className="text-black w-5 h-5" />
+              <span className="font-bold text-lg">{t('notification.drawerTitle')}</span>
+            </div>
+            <button
+              aria-label={t('notification.close')}
+              className="bg-blue-500 hover:bg-blue-600 transition-colors duration-200 rounded-full p-1.5"
+              onClick={closePanel}
+            >
+              <X className="text-white w-5 h-5" />
+            </button>
           </div>
-          <button
-            aria-label={t('notification.close')}
-            className="bg-blue-500 hover:bg-blue-600 transition-colors duration-200 rounded-full p-1.5"
-            onClick={closePanel}
-          >
-            <X className="text-white w-5 h-5" />
-          </button>
-        </div>
-        <div className="overflow-y-auto p-4 space-y-4" style={{ maxHeight: 'calc(100vh - 120px)' }}>
-          {isLoading && <div>{t('notification.loading')}</div>}
-          {error && <div>{t('notification.error')}</div>}
-          {notifications && notifications.length === 0 && <div>{t('notification.empty')}</div>}
-          {notifications &&
+          <div className="overflow-y-auto p-4 space-y-4" style={{ maxHeight: 'calc(100vh - 120px)' }}>
+            {isLoading && <div>{t('notification.loading')}</div>}
+            {error && <div>{t('notification.error')}</div>}
+            {notifications && notifications.length === 0 && <div>{t('notification.empty')}</div>}
+            {notifications &&
                         notifications.map((notif) => {
                           let badge = null;
                           let cardStyle = '';
@@ -91,6 +109,7 @@ const NotificationPanel: React.FC = () => {
                               className={`w-full flex items-center justify-between bg-white rounded-xl border p-4 shadow-sm hover:bg-gray-100 transition ${cardStyle}`}
                               onClick={() => {
                                 closePanel();
+                                handleNotificationClick(notif);
                                 navigate(`/sites/${notif.site_id}`);
                               }}
                             >
@@ -106,21 +125,21 @@ const NotificationPanel: React.FC = () => {
                             </button>
                           );
                         })}
-        </div>
-        <div className="p-4 border-t">
-          <button
-            className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
-            onClick={() => {
-              closePanel();
-              navigate('/notifications');
-            }}
-          >
-            {t('notification.viewAll')}
-          </button>
-        </div>
-      </aside>
-    </div>
-  );
+          </div>
+          <div className="p-4 border-t">
+            <button
+              className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
+              onClick={() => {
+                closePanel();
+                navigate('/notifications');
+              }}
+            >
+              {t('notification.viewAll')}
+            </button>
+          </div>
+        </aside>
+      </div>
+    );
 };
 
 export default NotificationPanel;
