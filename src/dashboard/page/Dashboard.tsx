@@ -45,7 +45,7 @@ export function Dashboard() {
     data: machines = [],
     error: machinesError,
     isLoading: machinesLoading,
-  } = useSWR<Machine[]>(selectedSite?.id ? `/sites/${selectedSite.id}/machines/overview` : null, getAll);
+  } = useSWR<Machine[]>(selectedSite ? `/sites/${selectedSite.id}/machines?page=1&amount=999999&filterActive=true&filterString=&filterStatus=&filterProductionStatus=` : null, getAll);
 
   const [selectedMachine, setSelectedMachine] = useState<Machine>();
   useEffect(() => {
