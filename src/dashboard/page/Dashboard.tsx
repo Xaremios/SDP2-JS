@@ -172,7 +172,7 @@ export function Dashboard() {
       <AsyncData error={sitesError} loading={sitesLoading}>
         <AsyncData error={machinesError} loading={machinesLoading}>
           <div>
-            {user?.role === 'MANAGER' ? <SiteMachineDateFilters
+            {(user?.role === 'MANAGER' || user?.role === 'ADMINISTRATOR') ? <SiteMachineDateFilters
               sites={sites} selectedSite={selectedSite}
               setSelectedSite={(site) => {
                 setSelectedSite(site);
@@ -196,7 +196,7 @@ export function Dashboard() {
           </div>
         </AsyncData>
       </AsyncData>
-      {user?.role === 'MANAGER' &&
+      {(user?.role === 'MANAGER' || user?.role === 'ADMINISTRATOR') &&
         <div className={'flex gap-6 flex-wrap'}>
           <WelcomeCard/>
           <ScrapStats
