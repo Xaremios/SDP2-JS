@@ -101,7 +101,8 @@ export default function NotificationsPage() {
 
   return (
     <div className="flex flex-row gap-8 p-10 bg-gray-50 min-h-screen h-screen">
-      <div className="w-full md:w-1/2 pr-0 md:pr-8 h-full flex flex-col items-center md:items-start">
+      <div className="w-full md:w-1/2 pr-0 md:pr-8 h-full flex flex-col">
+
         <NotificationStatusFilter
           filterRead={filterRead}
           filterString={filterString}
@@ -149,8 +150,7 @@ export default function NotificationsPage() {
           className="max-w-full max-h-[500px] object-contain"
         />
       </div>
-
     </div>
-
   );
+
 }
