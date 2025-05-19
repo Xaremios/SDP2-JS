@@ -165,21 +165,19 @@ describe('Add or edit site', () => {
   });
 
   it('should edit a site', () => {
-    cy.intercept('PUT', '/api/sites/*', (req) => {
-      req.reply({
-        statusCode: 200,
-        body: {
-          ...req.body,
-          name: 'new name',
-        }
-      });
-    }).as('putSite');
-
     cy.get('[data-cy=site_edit_btn]').eq(0).click();
     cy.get('[data-cy=name_input]').clear()
     cy.get('[data-cy=name_input]').type('new name');
     cy.get('[data-cy=confirm_site]').click();
-    cy.wait('@putSite');
+    cy.reload();
     cy.get('[data-cy=site_name]').eq(0).contains('new name');
+
+    // Back to original name
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=name_input]').clear()
+    cy.get('[data-cy=name_input]').type('Audi Brussels');
+    cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
+    cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
   });
 });
