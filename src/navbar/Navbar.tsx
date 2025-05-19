@@ -127,7 +127,7 @@ export default function Navbar() {
           <li className="relative">
             <button
               onClick={openPanel}
-              aria-label={t('openNotifications')}
+              aria-label={t('notification.openNotifications')}
               className="relative focus:outline-none"
             >
               <Bell className="bg-blue-500 p-2.5 h-9 w-9 rounded-full text-white hover:bg-blue-600 transition-colors duration-200" />
