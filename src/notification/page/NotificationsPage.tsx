@@ -3,7 +3,6 @@ import {useDebounce} from 'use-debounce';
 import useSWR, {mutate} from 'swr';
 import {getAllWithCount, save} from '@/api';
 import {useSearchParams} from 'react-router-dom';
-import {notificationStatus} from '@/utils/notificationStatus.ts';
 import AsyncData from '@/components/AsyncData.tsx';
 import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
 import {Notif} from '@/types/notif.ts';
@@ -17,7 +16,7 @@ export default function NotificationsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL);
+  const [filterRead, setFilterRead] = useState<string>(t('notifications.all'));
 
   const [filterString, setFilterString] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
