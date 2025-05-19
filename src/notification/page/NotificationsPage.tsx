@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {useDebounce} from 'use-debounce';
-import useSWR from 'swr';
+import useSWR, {mutate} from 'swr';
 import {getAllWithCount, save} from '@/api';
 import {useSearchParams} from 'react-router-dom';
 import {notificationStatus} from '@/utils/notificationStatus.ts';
@@ -94,6 +94,7 @@ export default function NotificationsPage() {
   async function handleNotificationClick(notification: Notif) {
     if (!notification.isRead) {
       await markAsRead({ id: notification.id, isRead: true });
+      mutate('/notifications/unread-count');
     }
     navigate(`/sites/${notification.site_id}`);
   }

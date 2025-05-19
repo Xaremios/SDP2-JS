@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import useSWR from 'swr';
+import useSWR, {mutate} from 'swr';
 import {useNavigate} from 'react-router-dom';
 import {Notif} from '@/types/notif.ts';
 import {useNotification} from '@/contexts/NotificationContext';
@@ -14,7 +14,7 @@ const NotificationPanel: React.FC = () => {
 
   const { t } = useTranslation();
 
-  const { data : notifications, error, isLoading, mutate } = useSWR<Notif[]>(
+  const { data : notifications, error, isLoading, mutate: mutateNotifications  } = useSWR<Notif[]>(
     isPanelOpen ? '/notifications/recent-five' : null,
     getAll,
     {
@@ -26,12 +26,12 @@ const NotificationPanel: React.FC = () => {
   useEffect(() => {
     if (isPanelOpen) {
       document.body.classList.add('overflow-hidden');
-      mutate();
+      mutateNotifications();
     }else {
       document.body.classList.remove('overflow-hidden');
     }
     return () => document.body.classList.remove('overflow-hidden');
-  }, [isPanelOpen, mutate]);
+  }, [isPanelOpen, mutateNotifications]);
 
     type UpdateNotificationArgs = {
       id: number;
@@ -46,6 +46,7 @@ const NotificationPanel: React.FC = () => {
     async function handleNotificationClick(notification: Notif) {
       if (!notification.isRead) {
         await markAsRead({ id: notification.id, isRead: true });
+        mutate('/notifications/unread-count');
       }
       navigate(`/sites/${notification.site_id}`);
     }
