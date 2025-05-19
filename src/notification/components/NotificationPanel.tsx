@@ -24,8 +24,12 @@ const NotificationPanel: React.FC = () => {
 
   useEffect(() => {
     if (isPanelOpen) {
+      document.body.classList.add('overflow-hidden');
       mutate();
+    }else {
+      document.body.classList.remove('overflow-hidden');
     }
+    return () => document.body.classList.remove('overflow-hidden');
   }, [isPanelOpen, mutate]);
 
   return (
