@@ -107,12 +107,12 @@ describe('Add or edit site', () => {
     cy.get('[data-cy=streetnumber_input]')
       .parent()
       .find('[data-slot=form-message]')
-      .should('contain', 'Expected number, received nan');
+      .should('contain', 'Invalid number');
 
     cy.get('[data-cy=zipcode_input]')
       .parent()
       .find('[data-slot=form-message]')
-      .should('contain', 'Expected number, received nan');
+      .should('contain', 'Invalid number');
   });
 
   it('should add a site', () => {
@@ -141,7 +141,7 @@ describe('Add or edit site', () => {
 
     cy.intercept(
       'GET', 
-      '/api/sites', 
+      '/api/sites?filterActive=true&filterString=&page=1&amount=10', 
       { fixture: 'sites.json' },
     ).as('getSites');
 
@@ -166,16 +166,18 @@ describe('Add or edit site', () => {
 
   it('should edit a site', () => {
     cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear();
+    cy.get('[data-cy=name_input]').clear()
     cy.get('[data-cy=name_input]').type('new name');
     cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
     cy.get('[data-cy=site_name]').eq(0).contains('new name');
 
-    // back to original name
+    // Back to original name
     cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear();
+    cy.get('[data-cy=name_input]').clear()
     cy.get('[data-cy=name_input]').type('Audi Brussels');
     cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
     cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
   });
 });

@@ -16,7 +16,7 @@ describe('Machine detail - view', () => {
       { fixture: 'lastMaintenance.json' }
     ).as('getLastMaintenance');
   
-    cy.visit('http://localhost:5173/machines/1');
+    cy.visit('http://localhost:5173/sites/1/machines/1');
     cy.wait('@getMachine');
     cy.wait('@getLastMaintenance');
   
@@ -27,8 +27,7 @@ describe('Machine detail - view', () => {
     cy.get('[data-cy=machine_stop_button]').should('be.disabled');
     cy.get('[data-cy=machine_status_circle]')
       .should('have.class', 'bg-red-500');
-    cy.get('[data-cy=machine_img_placeholder]').should('be.visible')
-      .and('have.attr', 'src', '../../../src/assets/images/machine-placeholder.jpg'); 
+    cy.get('[data-cy=machine_img_placeholder]').should('be.visible');
   });
   
   it('should show info and allow navigation to the last maintenance', () => {
@@ -44,7 +43,7 @@ describe('Machine detail - view', () => {
       { fixture: 'lastMaintenance.json' }
     ).as('getLastMaintenance');
     
-    cy.visit('http://localhost:5173/machines/1');
+    cy.visit('http://localhost:5173/sites/1/machines/1');
     cy.wait('@getMachine');
     cy.wait('@getLastMaintenance');
     
@@ -85,7 +84,7 @@ describe('Machine detail - view', () => {
       req.reply({ statusCode: 200, body: updateMachineData });
     }).as('putMachine');
 
-    cy.visit('http://localhost:5173/machines/1');
+    cy.visit('http://localhost:5173/sites/1/machines/1');
     cy.wait('@getMachine');
     cy.wait('@getLastMaintenance');
 

@@ -8,7 +8,7 @@ describe('Authentication success and fail', () => {
   it('should login with success - valid credentials', () => {
     cy.login('admin@example.com', 'kaas');
 
-    cy.url().should('eq', 'http://localhost:5173/');
+    cy.url().should('eq', 'http://localhost:5173/dashboard');
 
     // Check if JWT token is set in localStorage
     cy.window()
@@ -17,21 +17,34 @@ describe('Authentication success and fail', () => {
       .and('not.be.empty');
   });
 
+  // Checking expired token
+
+  it('should log out and display error when JWT token has expired', () => {
+    cy.login('admin@example.com', 'kaas');
+    
+    cy.window().then((win) => {
+      win.localStorage.setItem('jwtToken', 'expired-token');
+    });
+
+    cy.get('[data-cy=expired_label_error]', { timeout: 10000 })
+      .contains('Your session has expired. Please log in again.');
+  });
+
   // Checking false credentials
 
   it('should not login - wrong email', () => {
     cy.login('test@test.com', 'kaas');
-    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Incorrect email and password combination.');
   });
 
   it('should not login - wrong password', () => {
     cy.login('admin@example.com', 'falsePassword');
-    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Incorrect email and password combination.');
   });
 
   it('should not login - wrong username and password', () => {
     cy.login('falseEmail@false.com', 'falsePassword');
-    cy.get('[data-cy=label_input_error]').contains('Login failed. Please check credentials.');
+    cy.get('[data-cy=label_input_error]').contains('Incorrect email and password combination.');
   });
 
   // Checking invalid inputs
@@ -55,20 +68,5 @@ describe('Authentication success and fail', () => {
     cy.get('[data-cy=submit_btn]').click();
 
     cy.get('[data-cy=password_error]').contains('Password cannot be empty');
-  });
-
-  // Checking expired token
-
-  it('should log out and display error when JWT token has expired', () => {
-    cy.login('admin@example.com', 'kaas');
-    
-    cy.window().then((win) => {
-      win.localStorage.setItem('jwtToken', 'expired-token');
-    });
-
-    cy.visit('http://localhost:5173/');
-
-    cy.get('[data-cy=expired_label_error]', { timeout: 10000 })
-      .contains('Your session has expired. Please log in again.');
   });
 })

@@ -22,7 +22,7 @@ export function HealthStatus({
         <p className="text-sm text-gray-400 mb-4">{t('of')} {t('site')}</p>
       </div>
       <div className='flex flex-col'>
-        <button className="text-sm text-blue-500 text-left">{t('healthiestMachine')}</button>
+        <span className="text-sm text-blue-500 text-left">{t('healthiestMachine')}</span>
         <span className="text-sm text-gray-700 mt-1 font-bold">{healthiestMachineCode}</span>
       </div>
     </div>

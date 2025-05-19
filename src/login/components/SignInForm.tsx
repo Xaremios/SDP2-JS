@@ -94,7 +94,7 @@ export function SignInForm() {
           <div className="text-red-600 text-sm text-center pt-2"
             data-cy='label_input_error'>
             {t('incorrectEmailAndPasswordCombination')}.<br/>
-            {t('pleaseTryAgain')}
+            {t('pleaseTryAgain')}.
           </div>
         )}
 
@@ -102,9 +102,10 @@ export function SignInForm() {
           className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold p-6 rounded-full cursor-pointer
           text-lg"
           type="submit"
-          disabled={loading}
-          data-cy='submit_btn'>
-          {loading ? t('loggingIn') + '...' : t('logIn')}
+          loading={loading}
+          data-cy='submit_btn'
+        >
+          {t('logIn')}
         </Button>
       </form>
     </Form>
