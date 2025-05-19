@@ -51,7 +51,7 @@ export default function Navbar() {
       label: t('sites'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.TECHNICIAN.toUpperCase())) && {
-      to: '/tools',
+      to: '/reports',
       label: t('tools'),
     },
     (!hasRole(user, role.RESPONSIBLE.toUpperCase()) && !hasRole(user, role.MANAGER.toUpperCase())) && {

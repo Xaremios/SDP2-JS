@@ -126,7 +126,7 @@ export default function MaintenanceArchiveForm() {
             </div>
             <div className="flex justify-end mt-10">
               <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
-                <Link to={'/tools'}>{t('cancel')}</Link>
+                <Link to={'/reports'}>{t('cancel')}</Link>
               </Button>
               <Button
                 type="submit"

@@ -17,31 +17,40 @@ import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 import Logout from './navbar/Logout.tsx';
 import i18n from './i18n.ts';
 import { I18nextProvider } from 'react-i18next';
+import NotAuthorized from '@/errorPages/NotAuthorized.tsx';
+import NotFound from '@/errorPages/NotFound.tsx';
+import { Navigate } from 'react-router-dom';
+import { role } from '@/utils/role';
 
 const router = createBrowserRouter([
   {
     element: <Layout/>,
     children: [
       {
-        element: <PrivateRoute />,
-        children: [
-          {
-            path: '/',
-            element: <Dashboard />,
-          },
-          {
-            path: '/dashboard',
-            element: <Dashboard />,
-          },
-        ],
+        path: '/',
+        element: <Navigate replace to="/dashboard" />,
       },
       {
         path: '/login',
         element: <LoginPage />,
       },
       {
-        path: '/sites',
+        path: '/logout',
+        element: <Logout />,
+      },
+      {
+        path: '/dashboard',
         element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <Dashboard />,
+          },
+        ],
+      },
+      {
+        path: '/sites',
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR,role.MANAGER,role.RESPONSIBLE]}/>,
         children: [
           {
             index: true,
@@ -49,7 +58,13 @@ const router = createBrowserRouter([
           },
           {
             path: 'new',
-            element: <AddOrEditSite />,
+            element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]} />,
+            children: [
+              {
+                index: true,
+                element: <AddOrEditSite />,
+              },
+            ],
           },
           {
             path: ':id',
@@ -61,23 +76,29 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <AddOrEditSite />,
+                element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]} />,
+                children: [
+                  {
+                    index: true,
+                    element: <AddOrEditSite />,
+                  },
+                ],
               },
-            ],
-          },
-        ],
-      },
-      {
-        path: 'sites/:siteId/machines',
-        element: <PrivateRoute />,
-        children: [
-          {
-            path: ':id',
-            element: <PrivateRoute />,
-            children: [
               {
-                index: true,
-                element: <MachineDetails />,
+                path: 'machines',
+                element: <PrivateRoute />,
+                children: [
+                  {
+                    path: ':id',
+                    element: <PrivateRoute />,
+                    children: [
+                      {
+                        index: true,
+                        element: <MachineDetails />,
+                      },
+                    ],
+                  },
+                ],
               },
             ],
           },
@@ -85,27 +106,27 @@ const router = createBrowserRouter([
       },
       {
         path: '/maintenances',
-        element: <PrivateRoute />,
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.TECHNICIAN]}/>,
         children: [
           {
             index: true,
             element: <MaintenancesOverview />,
           },
+        ],
+      },
+      {
+        path: '/maintenances/:id',
+        element: <PrivateRoute />,
+        children: [
           {
-            path: ':id',
-            element: <PrivateRoute />,
-            children: [
-              {
-                index: true,
-                element: <MaintenanceDetails />,
-              },
-            ],
+            index: true,
+            element: <MaintenanceDetails />,
           },
         ],
       },
       {
-        path: '/tools',
-        element: <PrivateRoute />,
+        path: '/reports',
+        element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]}/>,
         children: [
           {
             index: true,
@@ -124,8 +145,12 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: '/logout',
-        element: <Logout />,
+        path: '/not-authorized', 
+        element: <NotAuthorized />,
+      },
+      { 
+        path: '*', 
+        element: <NotFound />,
       },
     ],
   },

@@ -2,6 +2,10 @@ import {Navigate, Outlet, useLocation} from 'react-router-dom';
 import {useAuth} from '../contexts/auth';
 import Loader from '@/components/Loader';
 
+type PrivateRouteProps = {
+  requiredRole?: string[];
+};
+
 /**
  * A component that protects routes requiring authentication.
  *
@@ -11,8 +15,8 @@ import Loader from '@/components/Loader';
  * preserving the originally requested path in the 'redirect' query parameter.
  * If the authentication status is not yet ready, it displays a loading indicator.
  */
-export default function PrivateRoute() {
-  const { isAuthed, ready } = useAuth();
+export default function PrivateRoute({ requiredRole } : PrivateRouteProps) {
+  const { isAuthed, ready, user } = useAuth();
   // Get the current location object to preserve the path during redirect
   const location = useLocation();
 
@@ -21,7 +25,9 @@ export default function PrivateRoute() {
   }
 
   if (isAuthed) {
-    return <Outlet />; // Renders the component defined in the child route
+    if (!requiredRole || requiredRole.includes(user?.role.toLowerCase() || ''))
+      return <Outlet />; // Renders the component defined in the child route
+    else return <Navigate replace to = {'/not-authorized'} />;
   }
 
   // Encode the redirect path to handle special characters in the URL safely.
