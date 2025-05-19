@@ -91,7 +91,7 @@ const NotificationPanel: React.FC = () => {
                               className={`w-full flex items-center justify-between bg-white rounded-xl border p-4 shadow-sm hover:bg-gray-100 transition ${cardStyle}`}
                               onClick={() => {
                                 closePanel();
-                                navigate(`/notifications/${notif.id}`);
+                                navigate(`/sites/${notif.site_id}`);
                               }}
                             >
                               <div className="flex flex-col text-left">

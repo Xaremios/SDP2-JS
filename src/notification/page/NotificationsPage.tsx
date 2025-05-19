@@ -10,11 +10,11 @@ import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 import {useTranslation} from 'react-i18next';
 import NotificationBackground from '@/assets/images/notificationBackground.png';
+import {useNavigate} from 'react-router';
 
 export default function NotificationsPage() {
   const { t } = useTranslation();
-
-  const [selectedNotification, setSelectedNotification] = useState<Notif | null>(null);
+  const navigate = useNavigate();
 
   const [filterRead, setFilterRead] = useState<string>(notificationStatus.ALL);
 
@@ -98,7 +98,7 @@ export default function NotificationsPage() {
               <NotificationCard
                 key={notification.timestamp.toISOString()}
                 notification={notification}
-                onClick={() => setSelectedNotification(notification)}
+                onClick={() =>  navigate(`/sites/${notification.site_id}`)}
               />
             ))}
             <div className="flex gap-2 items-center justify-center mt-4 self-center">
@@ -110,7 +110,7 @@ export default function NotificationsPage() {
                 {t('previous')}
               </button>
               <span>
-                {t('page')} {pageIndex + 1} van {pageCount}
+                {t('notification.page')} {pageIndex + 1} van {pageCount}
               </span>
               <button
                 className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
@@ -124,27 +124,11 @@ export default function NotificationsPage() {
         </AsyncData>
       </div>
       <div className="hidden md:flex flex-1 flex-col p-6 border-l border-gray-300 bg-white overflow-auto">
-        {selectedNotification ? (
-          <>
-            <h2 className="text-xl font-semibold mb-4">{selectedNotification.title}</h2>
-            <p className="mb-2 text-gray-600">{selectedNotification.description}</p>
-            <p className="text-sm text-gray-400 mb-4">
-              {selectedNotification.timestamp.toLocaleString()}
-            </p>
-            <button
-              className="mt-auto self-start px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-              onClick={() => setSelectedNotification(null)}
-            >
-              {t('close')}
-            </button>
-          </>
-        ) : (
-          <img
-            src={NotificationBackground}
-            alt="Notificatie illustratie"
-            className="w-full h-full object-cover"
-          />
-        )}
+        <img
+          src={NotificationBackground}
+          alt="Notificatie illustratie"
+          className="w-full h-full object-cover"
+        />
       </div>
 
     </div>
