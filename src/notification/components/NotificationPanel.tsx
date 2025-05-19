@@ -82,7 +82,7 @@ const NotificationPanel: React.FC = () => {
                                 {t('notification.read')}
                               </span>
                             );
-                            cardStyle = 'opacity-50 pointer-events-none';
+                            cardStyle = 'opacity-50';
                           }
 
                           return (
@@ -93,7 +93,6 @@ const NotificationPanel: React.FC = () => {
                                 closePanel();
                                 navigate(`/notifications/${notif.id}`);
                               }}
-                              disabled={notif.isRead}
                             >
                               <div className="flex flex-col text-left">
                                 <div className="text-xs text-gray-400">{new Date(notif.timestamp).toLocaleDateString()}</div>
