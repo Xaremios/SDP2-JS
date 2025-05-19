@@ -29,7 +29,7 @@ export default function GenerateReport() {
   return (
     <div className="p-6 lg:p-18 bg-gray-50 flex flex-col items-start justify-start text-left"
       style={{
-        backgroundImage: ReportFormBg,
+        backgroundImage: `url(${ReportFormBg})`,
         backgroundSize: '40%',
         backgroundPosition: 'right bottom',
         backgroundRepeat: 'no-repeat',
