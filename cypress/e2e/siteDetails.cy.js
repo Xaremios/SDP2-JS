@@ -6,7 +6,7 @@ describe('Site Details Page', () => {
     const SITE_PAGE_PATH = `/sites/${SITE_ID}`;
 
     beforeEach(() => {
-        cy.login('responsible@example.com', 'kaas');
+        cy.login('manager@example.com', 'kaas');
 
         cy.intercept('GET', SITE_API_PATH, {fixture: 'siteDetails.json'}).as('getSiteDetails');
 
@@ -53,7 +53,7 @@ describe('Site Details Page', () => {
             cy.wait('@getSiteDetails');
 
             cy.get('[data-cy=go-back-button]').click();
-            cy.url().should('eq', 'http://localhost:5173/');
+            cy.url().should('eq', 'http://localhost:5173/dashboard');
         });
 
         it('should navigate to the edit page when edit button is clicked', () => {

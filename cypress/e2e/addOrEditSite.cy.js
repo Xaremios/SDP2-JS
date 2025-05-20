@@ -115,6 +115,23 @@ describe('Add or edit site', () => {
       .should('contain', 'Invalid number');
   });
 
+  it('should edit a site', () => {
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=name_input]').clear()
+    cy.get('[data-cy=name_input]').type('new name');
+    cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
+    cy.get('[data-cy=site_name]').eq(0).contains('new name');
+
+    // Back to original name
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=name_input]').clear()
+    cy.get('[data-cy=name_input]').type('Audi Brussels');
+    cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
+    cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
+  });
+
   it('should add a site', () => {
     const newSiteData = {
       id: 1000,
@@ -162,22 +179,5 @@ describe('Add or edit site', () => {
 
     cy.visit('http://localhost:5173/sites');
     cy.get('[data-cy=site_name]').last().contains('Test Brussels');
-  });
-
-  it('should edit a site', () => {
-    cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear()
-    cy.get('[data-cy=name_input]').type('new name');
-    cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
-    cy.get('[data-cy=site_name]').eq(0).contains('new name');
-
-    // Back to original name
-    cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear()
-    cy.get('[data-cy=name_input]').type('Audi Brussels');
-    cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
-    cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
   });
 });
