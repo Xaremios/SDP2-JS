@@ -16,7 +16,7 @@ export default function NotificationsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const [filterRead, setFilterRead] = useState<string>(t('notifications.all'));
+  const [filterRead, setFilterRead] = useState<string>('');
 
   const [filterString, setFilterString] = useState<string>('');
   const [debouncedFilterString] = useDebounce(filterString, 300);
