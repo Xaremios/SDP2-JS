@@ -6,7 +6,8 @@ interface NotificationContextProps {
   showNotification: (notif: Notif) => void;
   hideNotification: () => void;
   isPanelOpen: boolean;
-  setIsPanelOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  openPanel: () => void;
+  closePanel: () => void;
 }
 
 const NotificationContext = createContext<NotificationContextProps | undefined>(undefined);
@@ -22,14 +23,18 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const hideNotification = () => setNotification(null);
 
+  const openPanel = () => setIsPanelOpen(true);
+  const closePanel = () => setIsPanelOpen(false);
+
   return (
     <NotificationContext.Provider
       value={{
         notification,
         showNotification,
         hideNotification,
-        isPanelOpen,
-        setIsPanelOpen,
+        isPanelOpen: isPanelOpen,
+        openPanel: openPanel,
+        closePanel: closePanel,
       }}
     >
       {children}
@@ -39,8 +44,6 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
 export const useNotification = () => {
   const context = useContext(NotificationContext);
-  if (!context) {
-    throw new Error('useNotification must be used within a NotificationProvider');
-  }
+  if (!context) throw new Error('useNotification must be used within a NotificationProvider');
   return context;
 };
