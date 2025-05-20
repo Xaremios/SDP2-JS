@@ -20,19 +20,18 @@ export default function MachineDetails() {
   const navigate = useNavigate();
 
   const { id } = useParams();
-  const numericId = id && !isNaN(Number(id)) ? Number(id) : null;
   
   const { 
     data: machine, 
     isLoading: isLoadingMachine, 
     error: errorMachine, 
-  } = useSWR(numericId ? `machines/${id}` : null, getById);
+  } = useSWR(id ? `machines/${id}` : null, getById);
 
   const { 
     data: lastMaintenance, 
     isLoading: isLoadingLastMaintenance, 
     error: errorLastMaintenance, 
-  } = useSWR(numericId ? `machines/${id}/maintenances/lastMaintenance` : null, getById);
+  } = useSWR(id ? `machines/${id}/maintenances/lastMaintenance` : null, getById);
 
   const { 
     trigger: saveMachine, 
@@ -109,13 +108,13 @@ export default function MachineDetails() {
   });
 
   const handleStart = async () => {
-    if (!numericId || !machine) return;
+    if (!id || !machine) return;
     await saveMachine({ id: machine.id, ...buildMachineData('RUNNING') });
     mutate(`machines/${id}`);
   };
   
   const handleStop = async () => {
-    if (!numericId || !machine) return;
+    if (!id || !machine) return;
     await saveMachine({ id: machine.id, ...buildMachineData('STOPPED_MANUAL') });
     mutate(`machines/${id}`);
   };

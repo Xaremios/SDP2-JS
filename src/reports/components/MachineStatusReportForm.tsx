@@ -64,7 +64,7 @@ export default function MachineStatusReportForm() {
     data: machines = [],
     error: machinesError,
     isLoading: machinesLoading,
-  } = useSWR<Machine[]>(selectedSite ? `/machines/sites/${selectedSite.id}/overview` : null, getAll);
+  } = useSWR<Machine[]>(selectedSite ? `/sites/${selectedSite.id}/machines/overview` : null, getAll);
 
   const [selectedMachine, setSelectedMachine] = useState<Machine>();
   useEffect(() => {
@@ -231,7 +231,7 @@ export default function MachineStatusReportForm() {
               </div>
               <div className="flex justify-end mt-10">
                 <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
-                  <Link to={'/tools'}>{t('cancel')}</Link>
+                  <Link to={'/reports'}>{t('cancel')}</Link>
                 </Button>
                 <Button
                   type="submit"
