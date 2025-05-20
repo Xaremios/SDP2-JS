@@ -1,7 +1,7 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import './index.css';
-import {createBrowserRouter, RouterProvider} from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import {LoginPage} from '@/login/page/LoginPage.tsx';
 import {Layout} from '@/Layout.tsx';
 import PrivateRoute from '@/components/PrivateRoute.tsx';
@@ -15,7 +15,6 @@ import MaintenanceDetails from './maintenances/page/MaintenanceDetails.tsx';
 import MaintenancesOverview from './maintenances/page/MaintenancesOverview.tsx';
 import {Dashboard} from '@/dashboard/page/Dashboard.tsx';
 import Logout from './navbar/Logout.tsx';
-import NotificationsPage from '@/notification/page/NotificationsPage.tsx';
 import i18n from './i18n.ts';
 import { I18nextProvider } from 'react-i18next';
 import NotAuthorized from '@/errorPages/NotAuthorized.tsx';
@@ -142,16 +141,6 @@ const router = createBrowserRouter([
                 element: <GenerateReport />,
               },
             ],
-          },
-        ],
-      },
-      {
-        path: '/notifications',
-        element: <PrivateRoute />,
-        children: [
-          {
-            index: true,
-            element: <NotificationsPage/>,
           },
         ],
       },

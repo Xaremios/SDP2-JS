@@ -1,25 +1,43 @@
-import {zodResolver} from '@hookform/resolvers/zod';
-import {useForm} from 'react-hook-form';
-import {z} from 'zod';
-import {Check, ChevronsUpDown} from 'lucide-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { Check, ChevronsUpDown } from 'lucide-react';
 import useSWR from 'swr';
-import {getAll} from '@/api';
-import type {User} from '@/types/user';
+import { getAll } from '@/api';
+import type { User } from '@/types/user';
 
-import {Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList} from '@/components/ui/command';
-import {cn, hasRole} from '@/lib/utils';
-import {Button} from '@/components/ui/button';
-import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from '@/components/ui/form';
-import {Input} from '@/components/ui/input';
-import {Popover, PopoverContent, PopoverTrigger} from '@/components/ui/popover';
-import {useNavigate} from 'react-router';
-import {TriggerWithArgs} from 'swr/mutation';
-import {Site} from '@/types/site';
-import {Link} from 'react-router-dom';
-import {useContext} from 'react';
-import {UserContext} from '@/contexts/Auth.context';
-import {useTranslation} from 'react-i18next';
-import type {TFunction} from 'i18next';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
+import { cn, hasRole } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { useNavigate } from 'react-router';
+import { TriggerWithArgs } from 'swr/mutation';
+import { Site } from '@/types/site';
+import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { UserContext } from '@/contexts/Auth.context';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 const getFormSchema = (t: TFunction) =>
   z.object({

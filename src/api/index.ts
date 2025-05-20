@@ -40,11 +40,7 @@ axios.interceptors.response.use(
   },
 );
 
-export async function save<T extends { id?: number }>(
-  url: string,
-  { arg }: { arg: T },
-) {
-  const { id, ...data } = arg;
+export async function save(url: string, { arg: { id, ...data } }: {arg: { id?: number }}) {
   await axios({
     method: id ? 'PUT' : 'POST',
     url: `${url}/${id ?? ''}`,

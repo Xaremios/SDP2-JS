@@ -206,25 +206,6 @@
   "selectMachine": "Selecteer een machine",
   "searchMachine": "Zoek een machine...",
   "noMachine": "Geen machine gevonden.",
-
-  "notification": {
-    "drawerTitle": "Notificaties",
-    "openNotifications": "Open Notificaties",
-    "allNotifs": "Alle notificaties",
-    "status": "status",
-    "unread": "Ongelezen",
-    "read": "Gelezen",
-    "close": "Sluiten",
-    "loading": "Bezig met laden...",
-    "error": "Fout bij laden",
-    "empty": "Geen notificaties",
-    "viewAll": "Alle notificaties bekijken",
-    "new": "Nieuw",
-    "page": "Pagina",
-    "all": "Alle",
-    "noNotifsFound": "Geen notificaties gevonden"
-  },
-
   "machinesInNood": "Machines in nood",
   "machinesInNoodSubtitle": "Aantal machines die een onderhoud nodig hebben.",
   "showMachinesInNood": "Toon machines in nood",
@@ -244,8 +225,4 @@
   "incorrectEmailAndPasswordCombination": "Onjuiste combinatie van e-mailadres en wachtwoord",
   "pleaseTryAgain": "Probeer opnieuw",
   "search": "Zoek..."
-
 }
-
-
-
