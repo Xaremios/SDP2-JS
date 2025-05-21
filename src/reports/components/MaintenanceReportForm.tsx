@@ -82,7 +82,7 @@ export default function MaintenanceReportForm() {
   }, [sites, selectedSite]);
 
   const { data: machines = [] } = useSWR<Machine[]>(
-    selectedSite ? `machines/sites/${selectedSite.id}/overview` : null,
+    selectedSite ? `/sites/${selectedSite.id}/machines/overview` : null,
     getAll,
   );
   const [selectedMachine, setSelectedMachine] = useState<Machine>();
