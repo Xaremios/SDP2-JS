@@ -38,6 +38,7 @@ import { useTranslation } from 'react-i18next';
 import { pdf } from '@react-pdf/renderer';
 import MaintenanceReportPdf from './pdf/MaintenanceReportPdf';
 import { DatePicker } from '@/components/DatePicker';
+import { Link } from 'react-router-dom';
 
 const actionsList = [
   'actions.cleanMachine',
@@ -405,7 +406,9 @@ export default function MaintenanceReportForm() {
           />
 
           <div className="lg:col-span-2 flex justify-end space-x-4 mt-4">
-            <Button variant="outline">{t('cancel')}</Button>
+            <Button variant="outline">
+              <Link to={'/reports'}>{t('cancel')}</Link>
+            </Button>
             <Button type="submit">{t('generate')}</Button>
           </div>
         </form>
