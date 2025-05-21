@@ -7,18 +7,12 @@ describe('Add or edit site', () => {
     cy.get('h1').should('exist');
   });
 
-  it('should go back', () => {
-    cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=cancel_edit]').click();
-    cy.url().should('include', '/sites');
-  });
-
   it('should edit a site', () => {
     cy.get('[data-cy=site_edit_btn]').eq(0).click();
     cy.get('[data-cy=name_input]').clear()
     cy.get('[data-cy=name_input]').type('new name');
     cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
+    cy.visit('http://localhost:5173/sites');
     cy.get('[data-cy=site_name]').eq(0).contains('new name');
 
     // Back to original name
@@ -26,8 +20,14 @@ describe('Add or edit site', () => {
     cy.get('[data-cy=name_input]').clear()
     cy.get('[data-cy=name_input]').type('Audi Brussels');
     cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
+    cy.visit('http://localhost:5173/sites');
     cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
+  });
+
+  it('should go back', () => {
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=cancel_edit]').click();
+    cy.url().should('include', '/sites');
   });
 
   it('should show error for invalid name (too short)', () => {
