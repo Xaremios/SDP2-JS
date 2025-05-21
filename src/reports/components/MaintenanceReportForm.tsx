@@ -405,11 +405,16 @@ export default function MaintenanceReportForm() {
             )}
           />
 
-          <div className="lg:col-span-2 flex justify-end space-x-4 mt-4">
-            <Button variant="outline">
+          <div className="flex justify-end mt-10">
+            <Button className="bg-transparent text-black hover:text-blue-500 hover:bg-transparent shadow-none">
               <Link to={'/reports'}>{t('cancel')}</Link>
             </Button>
-            <Button type="submit">{t('generate')}</Button>
+            <Button
+              type="submit"
+              className="cursor-pointer bg-red-700 text-white hover:bg-red-800"
+            >
+              {t('submit')}
+            </Button>
           </div>
         </form>
       </div>
