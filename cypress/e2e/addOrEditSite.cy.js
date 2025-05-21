@@ -13,6 +13,23 @@ describe('Add or edit site', () => {
     cy.url().should('include', '/sites');
   });
 
+  it('should edit a site', () => {
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=name_input]').clear()
+    cy.get('[data-cy=name_input]').type('new name');
+    cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
+    cy.get('[data-cy=site_name]').eq(0).contains('new name');
+
+    // Back to original name
+    cy.get('[data-cy=site_edit_btn]').eq(0).click();
+    cy.get('[data-cy=name_input]').clear()
+    cy.get('[data-cy=name_input]').type('Audi Brussels');
+    cy.get('[data-cy=confirm_site]').click();
+    cy.reload();
+    cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
+  });
+
   it('should show error for invalid name (too short)', () => {
     cy.get('[data-cy=site_add_btn]').eq(0).click();
     cy.get('[data-cy=name_input]').type('A');
@@ -113,23 +130,6 @@ describe('Add or edit site', () => {
         .parent()
         .find('[data-slot=form-message]')
         .should('contain', 'Invalid number');
-  });
-
-  it('should edit a site', () => {
-    cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear()
-    cy.get('[data-cy=name_input]').type('new name');
-    cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
-    cy.get('[data-cy=site_name]').eq(0).contains('new name');
-
-    // Back to original name
-    cy.get('[data-cy=site_edit_btn]').eq(0).click();
-    cy.get('[data-cy=name_input]').clear()
-    cy.get('[data-cy=name_input]').type('Audi Brussels');
-    cy.get('[data-cy=confirm_site]').click();
-    cy.reload();
-    cy.get('[data-cy=site_name]').eq(0).contains('Audi Brussels');
   });
 
   it('should add a site', () => {

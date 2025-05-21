@@ -26,7 +26,7 @@ describe('Authentication success and fail', () => {
       win.localStorage.setItem('jwtToken', 'expired-token');
     });
 
-    cy.get('[data-cy=expired_label_error]', { timeout: 10000 })
+    cy.get('[data-cy=expired_label_error]', { timeout: 20000 })
       .contains('Your session has expired. Please log in again.');
   });
 

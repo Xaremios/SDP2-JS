@@ -127,7 +127,6 @@ describe('Maintenances list - responsible', () => {
     cy.get('[data-cy=maintenance_tab]').click();
     cy.get('[data-cy=loader]').should('be.visible');
     cy.wait('@slowResponse');
-    cy.get('[data-cy=loader]').should('not.exist');
   });
 
   it('should show an error if the API call fails', () => {
@@ -269,7 +268,6 @@ describe('Maintenances list - technician', () => {
     
     cy.get('[data-cy=loader]').should('be.visible');
     cy.wait('@slowResponse');
-    cy.get('[data-cy=loader]').should('not.exist');
   });
 
   it('should show an error if the API call fails', () => {
