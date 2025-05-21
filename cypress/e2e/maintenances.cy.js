@@ -5,9 +5,9 @@ describe('Maintenances list - responsible', () => {
 
   it('should show the maintenances', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      { fixture: 'maintenances.json' }
+        'GET',
+        '/api/sites/1/maintenances*',
+        { fixture: 'maintenances.json' }
     ).as('getMaintenances');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
@@ -21,15 +21,15 @@ describe('Maintenances list - responsible', () => {
 
   it('should show all maintenances containing "haas" in machinename', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      { fixture: 'maintenances.json' }
+        'GET',
+        '/api/sites/1/maintenances*',
+        { fixture: 'maintenances.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/sites/1/maintenances?filterLatest=false&filterString=haas&status=&page=1&amount=10',
-      { fixture: 'maintenances_filter_search.json' }
+        { fixture: 'maintenances_filter_search.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
@@ -47,15 +47,15 @@ describe('Maintenances list - responsible', () => {
 
   it('should show all maintenances with status "in progress"', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      { fixture: 'maintenances.json' }
+        'GET',
+        '/api/sites/1/maintenances*',
+        { fixture: 'maintenances.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/sites/1/maintenances?filterLatest=false&filterString=&status=IN_PROGRESS&page=1&amount=10',
-      { fixture: 'maintenances_filter_status.json' }
+        { fixture: 'maintenances_filter_status.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
@@ -69,15 +69,15 @@ describe('Maintenances list - responsible', () => {
 
   it('should show all latest maintenances of each machine', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      { fixture: 'maintenances.json' }
+        'GET',
+        '/api/sites/1/maintenances*',
+        { fixture: 'maintenances.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/sites/1/maintenances?filterLatest=true&filterString=&status=&page=1&amount=10',
-      { fixture: 'maintenances_filter_machine.json' }
+        { fixture: 'maintenances_filter_machine.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
@@ -100,13 +100,13 @@ describe('Maintenances list - responsible', () => {
 
   it('should navigate to maintenance details when clicking a row', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      { fixture: 'maintenances.json' }
+        'GET',
+        '/api/sites/1/maintenances*',
+        { fixture: 'maintenances.json' }
     ).as('getMaintenances');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
-    cy.wait('@getMaintenances');    
+    cy.wait('@getMaintenances');
     cy.get('[data-cy=maintenance_tab]').click();
     cy.get('table tbody tr').eq(0).click();
     cy.url().should('include', '/maintenances/3');
@@ -114,14 +114,14 @@ describe('Maintenances list - responsible', () => {
 
   it('should show a loading indicator for a very slow response', () => {
     cy.intercept(
-      'GET', 
-      '/api/sites/1/maintenances*', 
-      (req) => {
-      req.reply((res) => {
-        res.delay = 5000; // in ms
-        res.fixture = 'maintenances.json';
-      });
-    }).as('slowResponse');
+        'GET',
+        '/api/sites/1/maintenances*',
+        (req) => {
+          req.reply((res) => {
+            res.delay = 5000; // in ms
+            res.fixture = 'maintenances.json';
+          });
+        }).as('slowResponse');
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
     cy.get('[data-cy=maintenance_tab]').click();
@@ -131,14 +131,14 @@ describe('Maintenances list - responsible', () => {
 
   it('should show an error if the API call fails', () => {
     cy.intercept(
-      'GET',
-      '/api/sites/1/maintenances*',
-      {
-        statusCode: 500,
-        body: {
-          error: 'Internal server error',
+        'GET',
+        '/api/sites/1/maintenances*',
+        {
+          statusCode: 500,
+          body: {
+            error: 'Internal server error',
+          },
         },
-      },
     );
 
     cy.visit('http://localhost:5173/sites/1?page=1&amount=10');
@@ -154,9 +154,9 @@ describe('Maintenances list - technician', () => {
 
   it('should show the maintenances', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      { fixture: 'maintenances_technician.json' }
+        'GET',
+        '/api/users/me/maintenances*',
+        { fixture: 'maintenances_technician.json' }
     ).as('getMaintenances');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
@@ -168,15 +168,15 @@ describe('Maintenances list - technician', () => {
 
   it('should show all maintenances containing "haas" in machinename', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      { fixture: 'maintenances_technician.json' }
+        'GET',
+        '/api/users/me/maintenances*',
+        { fixture: 'maintenances_technician.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/users/me/maintenances?filterLatest=false&filterString=haas&status=&page=1&amount=10',
-      { fixture: 'maintenances_technician_search.json' }
+        { fixture: 'maintenances_technician_search.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
@@ -192,15 +192,15 @@ describe('Maintenances list - technician', () => {
 
   it('should show all maintenances with status "in progress"', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      { fixture: 'maintenances_technician.json' }
+        'GET',
+        '/api/users/me/maintenances*',
+        { fixture: 'maintenances_technician.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/users/me/maintenances?filterLatest=false&filterString=&status=IN_PROGRESS&page=1&amount=10',
-      { fixture: 'maintenances_technician_status.json' }
+        { fixture: 'maintenances_technician_status.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
@@ -213,15 +213,15 @@ describe('Maintenances list - technician', () => {
 
   it('should show all latest maintenances of each machine', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      { fixture: 'maintenances_technician.json' }
+        'GET',
+        '/api/users/me/maintenances*',
+        { fixture: 'maintenances_technician.json' }
     ).as('getMaintenances');
 
     cy.intercept(
         'GET',
         '/api/users/me/maintenances?filterLatest=true&filterString=&status=&page=1&amount=10',
-      { fixture: 'maintenances_technician_machine.json' }
+        { fixture: 'maintenances_technician_machine.json' }
     ).as('getFilteredMaintenances');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
@@ -242,44 +242,44 @@ describe('Maintenances list - technician', () => {
 
   it('should navigate to maintenance details when clicking a row', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      { fixture: 'maintenances_technician.json' }
+        'GET',
+        '/api/users/me/maintenances*',
+        { fixture: 'maintenances_technician.json' }
     ).as('getMaintenances');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
-    cy.wait('@getMaintenances');    
+    cy.wait('@getMaintenances');
     cy.get('table tbody tr').eq(0).click();
     cy.url().should('include', '/maintenances/54');
   });
 
   it('should show a loading indicator for a very slow response', () => {
     cy.intercept(
-      'GET', 
-      '/api/users/me/maintenances*',
-      (req) => {
-      req.reply((res) => {
-        res.delay = 5000; // in ms
-        res.fixture = 'maintenances_technician.json';
-      });
-    }).as('slowResponse');
+        'GET',
+        '/api/users/me/maintenances*',
+        (req) => {
+          req.reply((res) => {
+            res.delay = 5000; // in ms
+            res.fixture = 'maintenances_technician.json';
+          });
+        }).as('slowResponse');
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
-    
+
     cy.get('[data-cy=loader]').should('be.visible');
     cy.wait('@slowResponse');
   });
 
   it('should show an error if the API call fails', () => {
     cy.intercept(
-      'GET',
-      '/api/users/me/maintenances*',
-      {
-        statusCode: 500,
-        body: {
-          error: 'Internal server error',
+        'GET',
+        '/api/users/me/maintenances*',
+        {
+          statusCode: 500,
+          body: {
+            error: 'Internal server error',
+          },
         },
-      },
     );
 
     cy.visit('http://localhost:5173/maintenances?page=1&amount=10');
@@ -294,9 +294,9 @@ describe('Maintenance detail', () => {
 
   it('should show the maintenance details', () => {
     cy.intercept(
-      'GET',
-      '/api/maintenances/3',
-      { fixture: 'one_maintenance.json' }
+        'GET',
+        '/api/maintenances/3',
+        { fixture: 'one_maintenance.json' }
     ).as('getMaintenanceDetails');
 
     cy.visit('http://localhost:5173/maintenances/3');
