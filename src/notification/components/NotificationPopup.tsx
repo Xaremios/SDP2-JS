@@ -12,7 +12,7 @@ const NotificationPopup: React.FC = () => {
     <div className="fixed top-6 right-6 z-50 w-full max-w-sm">
       <div className="relative bg-white border border-gray-200 rounded-lg shadow-lg p-4 transition-all animate-fade-in">
         <button
-          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+          className="cursor-pointer absolute top-2 right-2 text-gray-400 hover:text-gray-600"
           onClick={hideNotification}
           aria-label={t('notification.close', 'Sluiten')}
         >

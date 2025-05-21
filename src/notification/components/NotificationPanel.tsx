@@ -54,7 +54,7 @@ const NotificationPanel: React.FC = () => {
     return (
       <div className={`fixed inset-0 z-50 ${isPanelOpen ? '' : 'pointer-events-none'}`}>
         <div
-          className={`fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-30' : 'opacity-0'}`}
+          className={`cursor-pointer fixed inset-0 bg-black bg-opacity-30 transition-opacity duration-300 ${isPanelOpen ? 'opacity-30' : 'opacity-0'}`}
           onClick={closePanel}
         />
         <aside
@@ -69,7 +69,7 @@ const NotificationPanel: React.FC = () => {
             </div>
             <button
               aria-label={t('notification.close')}
-              className="bg-blue-500 hover:bg-blue-600 transition-colors duration-200 rounded-full p-1.5"
+              className="cursor-pointer bg-blue-500 hover:bg-blue-600 transition-colors duration-200 rounded-full p-1.5"
               onClick={closePanel}
             >
               <X className="text-white w-5 h-5" />
@@ -107,7 +107,7 @@ const NotificationPanel: React.FC = () => {
                           return (
                             <button
                               key={notif.id}
-                              className={`w-full flex items-center justify-between bg-white rounded-xl border p-4 shadow-sm hover:bg-gray-100 transition ${cardStyle}`}
+                              className={`cursor-pointer w-full flex items-center justify-between bg-white rounded-xl border p-4 shadow-sm hover:bg-gray-100 transition ${cardStyle}`}
                               onClick={() => {
                                 closePanel();
                                 handleNotificationClick(notif);
@@ -129,7 +129,7 @@ const NotificationPanel: React.FC = () => {
           </div>
           <div className="p-4 border-t">
             <button
-              className="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
+              className="cursor-pointer w-full bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition"
               onClick={() => {
                 closePanel();
                 navigate('/notifications');
