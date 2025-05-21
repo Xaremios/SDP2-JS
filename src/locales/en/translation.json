@@ -212,6 +212,26 @@
     "selectMachine": "Select a machine",
     "searchMachine": "Search machine...",
     "noMachine": "No machine found.",
+
+    "notification": {
+        "drawerTitle": "Notifications",
+        "openNotifications": "Open Notifications",
+        "allNotifs": "All notifications",
+        "status": "Status",
+        "unread": "Unread",
+        "read": "Read",
+        "close": "Sluiten",
+        "loading": "Loading...",
+        "error": "Loading error",
+        "empty": "No notifications",
+        "viewAll": "View all notifications",
+        "new": "New",
+        "page": "Page",
+        "all": "All",
+        "noNotifsFound": "No notifications found"
+
+    },
+  
     "machinesInNood": "Machines in need",
     "machinesInNoodSubtitle": "Number of machines that need maintenance.",
     "showMachinesInNood": "Show machines in need",
