@@ -8,7 +8,7 @@ import {NotificationCard} from '@/notification/components/NotificationCard.tsx';
 import {Notif} from '@/types/notif.ts';
 import {NotificationStatusFilter} from '@/notification/components/NotificationStatusFilter.tsx';
 import {useTranslation} from 'react-i18next';
-import NotificationBackground from '@/assets/images/notificationBackground.png';
+import NotificationBackground from '@/assets/images/NotificationBackground.png';
 import {useNavigate} from 'react-router';
 import useSWRMutation from 'swr/mutation';
 
