@@ -77,7 +77,7 @@ const router = createBrowserRouter([
               },
               {
                 path: 'edit',
-                element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER]} />,
+                element: <PrivateRoute requiredRole={[role.ADMINISTRATOR, role.MANAGER, role.RESPONSIBLE]} />,
                 children: [
                   {
                     index: true,
